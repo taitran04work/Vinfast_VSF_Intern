@@ -4,6 +4,7 @@
  *
  * Ảnh lớn (rộng > 2560px hoặc > 300 KB) được thu nhỏ còn tối đa 2560px và nén lại bằng sharp,
  * định dạng theo đuôi file cục bộ (vd. PNG gốc lưu thành .webp).
+ * Quy ước `ten.png.webp` / `ten.jpg.webp`: tải `ten.png` / `ten.jpg` trên CDN rồi đổi sang WebP.
  *
  * Code chỉ trỏ tới đường dẫn cục bộ `/images/vinfast/<path>`; script tìm mọi đường dẫn đó trong
  * src/ và messages/ (kể cả tên file truyền vào helper img()/${CMS} của src/data) rồi tải file
@@ -64,8 +65,15 @@ async function collect() {
   return [...found].filter((p) => IMAGE_EXT.test(p)).sort();
 }
 
+/** Tên file trên CDN ứng với đường dẫn cục bộ. */
+function remoteName(rel) {
+  if (REMOTE_NAME[rel]) return REMOTE_NAME[rel];
+  const converted = rel.match(/^(.+\.(?:png|jpe?g))\.webp$/i);
+  return converted ? converted[1] : rel;
+}
+
 async function download(rel) {
-  const remote = `${CDN}/${REMOTE_NAME[rel] ?? rel}`;
+  const remote = `${CDN}/${remoteName(rel)}`;
   const res = await fetch(remote);
   if (!res.ok) throw new Error(`${res.status} ${remote}`);
   const type = res.headers.get("content-type") ?? "";
@@ -82,7 +90,7 @@ async function optimize(input, rel) {
   const ext = path.extname(rel).toLowerCase();
   if (![".jpg", ".jpeg", ".png", ".webp"].includes(ext)) return input;
   const { width = 0 } = await sharp(input).metadata();
-  const sameFormat = path.extname(REMOTE_NAME[rel] ?? rel).toLowerCase() === ext;
+  const sameFormat = path.extname(remoteName(rel)).toLowerCase() === ext;
   if (sameFormat && width <= MAX_WIDTH && input.length <= OPTIMIZE_ABOVE) return input;
 
   const image = sharp(input).resize({ width: MAX_WIDTH, withoutEnlargement: true });

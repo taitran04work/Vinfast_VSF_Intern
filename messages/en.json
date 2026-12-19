@@ -449,6 +449,22 @@
       "locations": "Find showrooms & chargers"
     }
   },
+  "Viewer": {
+    "roleDescription": "3D viewer",
+    "label": "3D model of {name}, {color}",
+    "imageAlt": "{name} in {color}",
+    "loading": "Loading 3D model",
+    "hint": "Drag to rotate",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Reset view",
+    "pause": "Pause auto-rotate",
+    "play": "Auto-rotate",
+    "optin": "View 3D model (about 1 MB)",
+    "fallback": "3D is not supported on this device, showing images",
+    "error": "Could not load the 3D model, showing images",
+    "credit": "3D model: {author} · CC BY 4.0"
+  },
   "Auth": {
     "account": "Account",
     "greeting": "Hello, {name}",

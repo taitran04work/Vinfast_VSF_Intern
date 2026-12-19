@@ -449,6 +449,22 @@
       "locations": "Tìm showroom & trạm sạc"
     }
   },
+  "Viewer": {
+    "roleDescription": "trình xem 3D",
+    "label": "Mô hình 3D {name}, màu {color}",
+    "imageAlt": "{name} màu {color}",
+    "loading": "Đang tải mô hình 3D",
+    "hint": "Kéo để xoay xe",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "reset": "Đặt lại góc nhìn",
+    "pause": "Dừng tự xoay",
+    "play": "Tự xoay",
+    "optin": "Xem mô hình 3D (khoảng 1 MB)",
+    "fallback": "Thiết bị không hỗ trợ 3D, đang hiển thị ảnh",
+    "error": "Không tải được mô hình 3D, đang hiển thị ảnh",
+    "credit": "Mô hình 3D: {author} · CC BY 4.0"
+  },
   "Auth": {
     "account": "Tài khoản",
     "greeting": "Xin chào, {name}",

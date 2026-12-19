@@ -31,15 +31,23 @@ const nextConfig: NextConfig = {
     const api = process.env.API_INTERNAL_URL ?? "http://localhost:8000";
     return [{ source: "/api/v1/:path*", destination: `${api}/api/v1/:path*` }];
   },
-  // Chặn index cả với file không phải HTML (ảnh, PDF...) bằng header, bổ sung cho meta robots
   async headers() {
+    // Model 3D và bộ giải nén Draco nặng, ít đổi: cho trình duyệt giữ 7 ngày (tên file không có hash
+    // nên không để immutable; đổi model thì dùng lại sau tối đa 7 ngày hoặc đổi tên file)
+    const longCache = [
+      { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+    ];
+    const assets = [
+      { source: "/models/:path*", headers: longCache },
+      { source: "/draco/:path*", headers: longCache },
+    ];
+    // Chặn index cả với file không phải HTML (ảnh, PDF...) bằng header, bổ sung cho meta robots
     return allowIndexing
-      ? []
-      : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
-  },
-  images: {
-    // Ảnh lấy tạm từ CDN của VinFast; T-11 sẽ tải về public/images rồi bỏ dòng này
-    remotePatterns: [new URL("https://static-cms-prod.vinfastauto.com/**")],
+      ? assets
+      : [
+          ...assets,
+          { source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+        ];
   },
   cacheComponents: true,
   partialPrefetching: true,

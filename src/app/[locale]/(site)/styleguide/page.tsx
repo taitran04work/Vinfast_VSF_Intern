@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { StyleguideDemo } from "./demo";
+import { ViewerDemo } from "./viewer-demo";
 
 export const metadata: Metadata = {
   title: "Styleguide — VinFast Web Clone",
@@ -53,6 +54,11 @@ export default function StyleguidePage() {
         <p className="text-lead">Chuẩn D-SUV mới dành cho gia đình Việt · text-lead 20</p>
         <p>Chữ thân 16/24 màu body. Quãng đường di chuyển được tính theo NEDC.</p>
         <p className="text-sm text-muted">Chú thích 14px màu muted.</p>
+      </section>
+
+      <section className="space-y-4" id="viewer-3d">
+        <h2 className="text-title">VehicleViewer 3D (T-12)</h2>
+        <ViewerDemo />
       </section>
 
       <StyleguideDemo />

@@ -26,3 +26,9 @@ Cả hai model dùng giấy phép [Creative Commons Attribution 4.0 (CC BY 4.0)]
 - Màu sơn thân xe được đổi khi hiển thị (vật liệu `Blue_Car_Paint.001` của VF 3, `Car_Paint.002` của VF 9).
 
 File gốc tải từ Sketchfab (cần đăng nhập) đặt tại `assets-src/models/` với tên mặc định của Sketchfab, không commit.
+
+## Thư viện chép vào `public`
+
+| Thư mục        | Nguồn                                                                                                                | Giấy phép  |
+| -------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `public/draco` | Bộ giải nén [Draco](https://github.com/google/draco) của Google, chép nguyên từ `three/examples/jsm/libs/draco/gltf` | Apache-2.0 |
