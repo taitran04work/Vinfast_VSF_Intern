@@ -1,0 +1,23 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+appsettings.*.local.json
+
+# Node
+node_modules/
+dist/
+
+# Env / editor
+.env
+.env.local
+.idea/
+.DS_Store
+
+# SQLite (dev)
+*.db
+*.db-shm
+*.db-wal

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="VinFast.Api/VinFast.Api.csproj" />
+  <Project Path="VinFast.Application/VinFast.Application.csproj" />
+  <Project Path="VinFast.Domain/VinFast.Domain.csproj" />
+  <Project Path="VinFast.Infrastructure/VinFast.Infrastructure.csproj" />
+  <Project Path="VinFast.Tests/VinFast.Tests.csproj" />
+</Solution>

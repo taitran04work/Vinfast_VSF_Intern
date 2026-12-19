@@ -1,0 +1,129 @@
+# Deploy lên Azure Container Apps khi push vào main.
+#
+# Secrets cần tạo (Settings → Secrets and variables → Actions):
+#   AZURE_CREDENTIALS   JSON service principal (az ad sp create-for-rbac --sdk-auth ...)
+# Variables (vars):
+#   AZURE_RESOURCE_GROUP    vd: rg-vinfast
+#   ACA_SERVER_APP          vd: vinfast-server
+#   ACA_CLIENT_APP          vd: vinfast-client
+#
+# Cấu hình runtime của container (đặt 1 lần trên Azure, KHÔNG để trong repo):
+#   server: ASPNETCORE_ENVIRONMENT=Production, Database__Provider=Postgres,
+#           ConnectionStrings__Default=secretref:db-connection, Admin__ApiKey=secretref:admin-api-key,
+#           Cors__AllowedOrigins__0=https://<domain client>, ForwardedHeaders__Enabled=true
+#   client: API_UPSTREAM=https://<FQDN nội bộ của app server>
+#
+# Migration DB: server tự chạy EF Core MigrateAsync() khi khởi động với Database__Provider=Postgres,
+# nên chỉ cần cập nhật image. Job cũng xuất script SQL idempotent làm artifact để DBA review / chạy tay nếu muốn.
+# GHCR: nếu package để private, cấu hình registry credentials cho Container Apps (az containerapp registry set).
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  SERVER_IMAGE: ghcr.io/${{ github.repository_owner }}/vinfast-server
+  CLIENT_IMAGE: ghcr.io/${{ github.repository_owner }}/vinfast-client
+
+jobs:
+  migration-script:
+    name: EF migration script (artifact)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet tool install --global dotnet-ef --version "10.0.*"
+      - name: Generate idempotent SQL
+        working-directory: server
+        run: |
+          dotnet ef migrations script --idempotent \
+            --project VinFast.Infrastructure --startup-project VinFast.Api \
+            --output ../artifacts/migrations.sql
+      - uses: actions/upload-artifact@v7
+        with:
+          name: migrations-sql
+          path: artifacts/migrations.sql
+
+  build-push:
+    name: Build & push images (GHCR)
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.vars.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: vars
+        run: echo "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Server image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: server/Dockerfile
+          push: true
+          tags: |
+            ${{ env.SERVER_IMAGE }}:${{ steps.vars.outputs.tag }}
+            ${{ env.SERVER_IMAGE }}:latest
+          cache-from: type=gha,scope=server
+          cache-to: type=gha,mode=max,scope=server
+      - name: Client image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: client/Dockerfile
+          push: true
+          tags: |
+            ${{ env.CLIENT_IMAGE }}:${{ steps.vars.outputs.tag }}
+            ${{ env.CLIENT_IMAGE }}:latest
+          cache-from: type=gha,scope=client
+          cache-to: type=gha,mode=max,scope=client
+
+  deploy:
+    name: Deploy to Azure Container Apps
+    runs-on: ubuntu-latest
+    needs: [build-push, migration-script]
+    environment: production
+    steps:
+      - uses: azure/login@v3
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - name: Update server (chạy migration khi khởi động)
+        run: |
+          az containerapp update \
+            --name "${{ vars.ACA_SERVER_APP }}" \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --image "${{ env.SERVER_IMAGE }}:${{ needs.build-push.outputs.tag }}"
+      - name: Update client
+        run: |
+          az containerapp update \
+            --name "${{ vars.ACA_CLIENT_APP }}" \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --image "${{ env.CLIENT_IMAGE }}:${{ needs.build-push.outputs.tag }}"
+      - name: Smoke test
+        run: |
+          fqdn=$(az containerapp show --name "${{ vars.ACA_CLIENT_APP }}" \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --query properties.configuration.ingress.fqdn -o tsv)
+          for i in $(seq 1 20); do
+            if curl -fsS "https://${fqdn}/health"; then exit 0; fi
+            sleep 10
+          done
+          echo "Health check thất bại" && exit 1

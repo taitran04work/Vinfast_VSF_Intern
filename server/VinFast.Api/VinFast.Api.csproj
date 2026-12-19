@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <UserSecretsId>vinfast-api-dev</UserSecretsId>
+  </PropertyGroup>
+
+  <!-- SQLite dev DB: không watch (tránh dotnet watch restart), không publish -->
+  <ItemGroup>
+    <Watch Remove="*.db;*.db-shm;*.db-wal" />
+    <None Remove="*.db;*.db-shm;*.db-wal" />
+    <Content Remove="*.db;*.db-shm;*.db-wal" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VinFast.Infrastructure\VinFast.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+  </ItemGroup>
+
+</Project>

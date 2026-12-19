@@ -1,0 +1,21 @@
+# Build context = thư mục gốc repo (dùng chung cho server/Dockerfile và client/Dockerfile)
+.git
+.github
+.vs
+.vscode
+.idea
+**/node_modules
+**/dist
+**/bin
+**/obj
+**/TestResults
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/appsettings.*.local.json
+**/*.user
+.env
+.env.*
+!.env.example
+docs
+README.md
