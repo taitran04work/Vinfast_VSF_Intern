@@ -291,5 +291,150 @@
     "urbanBus": "City bus",
     "smallFamily": "Small family car",
     "luxuryFamily": "Premium family car"
+  },
+  "Listing": {
+    "cars": {
+      "metaTitle": "VinFast electric cars - Buy online",
+      "metaDescription": "See prices, compare and reserve VinFast electric cars online: VF 3, VF 5, VF 6, VF 7, VF 8, VF 9 and commercial models.",
+      "title": "VinFast electric cars - Buy online",
+      "catalogTitle": "Featured models",
+      "catalogBody": "A choice for every kind of journey"
+    },
+    "scooters": {
+      "metaTitle": "VinFast electric scooters - Buy online",
+      "metaDescription": "See prices and reserve VinFast electric scooters online: premium, mid-range and essential models.",
+      "title": "VinFast electric scooters - Buy online",
+      "catalogTitle": "Every segment, every need",
+      "catalogBody": "From school and work to everyday rides, find the VinFast electric scooter that fits your needs and budget."
+    },
+    "nav": {
+      "label": "On this page",
+      "products": "Products",
+      "about": "About",
+      "support": "Buying support",
+      "process": "Buying process"
+    },
+    "catalog": {
+      "filterLabel": "Filter by group",
+      "all": "All",
+      "search": "Search models",
+      "clearSearch": "Clear search",
+      "sortLabel": "Sort",
+      "sortAsc": "Price: Low to high",
+      "sortDesc": "Price: High to low",
+      "priceFrom": "From {price}",
+      "quote": "Get a quote",
+      "deposit": "Reserve",
+      "isNew": "New",
+      "empty": "No matching models. Try another keyword or choose \"All\".",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "resultCount": "{count, plural, one {# model} other {# models}}"
+    },
+    "o2o": {
+      "title": "VinFast's official online-to-offline sales platform",
+      "stats": {
+        "customers": {
+          "value": "85,000+",
+          "label": "Customers who chose us"
+        },
+        "products": {
+          "value": "Cars & scooters",
+          "label": "A wide range of products"
+        },
+        "online": {
+          "value": "Online transactions",
+          "label": "Transparent, secure and fully automated"
+        },
+        "delivery": {
+          "value": "Nationwide delivery (*)",
+          "label": "Delivered to your home or a Vincom mall"
+        }
+      },
+      "note": "(*) Home delivery in Hanoi, Ho Chi Minh City and Hai Phong, depending on the model. Leave your details for more information."
+    },
+    "tools": {
+      "title": "Buying made easier",
+      "body": "Research and estimate the cost of owning a vehicle with online tools that save you time and help you choose with confidence.",
+      "items": {
+        "compare": "Compare models",
+        "rollingCost": "On-the-road cost",
+        "installment": "Loan estimate",
+        "usageCost": "E-scooter running cost",
+        "testDrive": "Book a test drive"
+      }
+    },
+    "testDrive": {
+      "title": "Test drive at home – on your terms",
+      "points": {
+        "free": "Completely free",
+        "flexible": "Choose your own time and place",
+        "nationwide": "Available in the North, Centre and South"
+      },
+      "cta": "Book a test drive",
+      "imageAlt": "A VinFast advisor presents a VF 7 to a customer outside their home"
+    },
+    "values": {
+      "title": "Smart connections, complete journeys",
+      "body": "VinFast O2O pioneers a complete online EV buying journey, making it easy to own a green vehicle, enjoy official services and move towards a sustainable future.",
+      "cta": "Get advice",
+      "items": {
+        "safe": {
+          "title": "Secure transactions",
+          "body": "Transparent prices and offers, payment directly to VinFast and protected customer data."
+        },
+        "fast": {
+          "title": "Streamlined process",
+          "body": "Nationwide stock, fewer formalities and faster handover."
+        },
+        "quality": {
+          "title": "Great vehicles",
+          "body": "Modern technology for every kind of journey. Every vehicle is inspected at the factory before delivery."
+        },
+        "support": {
+          "title": "End-to-end support",
+          "body": "Advice from choosing to handover, plus the right banking and insurance options."
+        },
+        "afterSales": {
+          "title": "Excellent after-sales",
+          "body": "Official warranty and after-sales service at VinFast workshops nationwide."
+        }
+      }
+    },
+    "process": {
+      "title": "Online buying process",
+      "pay": {
+        "title": "Paying in full",
+        "body": "A streamlined online process, from deposit to contract and payment."
+      },
+      "loan": {
+        "title": "Paying in instalments",
+        "body": "Trusted finance partners, attractive offers and fast application approval."
+      },
+      "cta": "See details"
+    },
+    "lead": {
+      "title": "Get a quote & offers for you",
+      "body": "Leave your details to get advice on models, offers and ownership options.",
+      "name": "Full name",
+      "namePlaceholder": "Enter your full name",
+      "phone": "Phone number",
+      "phonePlaceholder": "Enter your phone number",
+      "email": "Email",
+      "emailPlaceholder": "Email address",
+      "model": "Model of interest",
+      "modelPlaceholder": "Choose a model",
+      "consent": "I agree that VinFast may process my personal data and other information I provide for the purposes and in the ways described in the <link>Personal Data Protection Policy</link>.",
+      "submit": "Send",
+      "success": "Thank you! VinFast will contact you shortly.",
+      "error": "We couldn't send that. Please try again in a few minutes.",
+      "fixErrors": "Please check the highlighted fields.",
+      "errors": {
+        "nameRequired": "Please enter your full name.",
+        "phoneInvalid": "Phone numbers have 10 digits and start with 0, e.g. 0912345678.",
+        "emailInvalid": "Please enter a valid email, e.g. name@gmail.com.",
+        "consentRequired": "Please accept the policy so VinFast can contact you."
+      }
+    }
   }
 }

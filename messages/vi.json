@@ -291,5 +291,150 @@
     "urbanBus": "Xe bus đô thị",
     "smallFamily": "Xe gia đình cỡ nhỏ",
     "luxuryFamily": "Xe gia đình hạng sang"
+  },
+  "Listing": {
+    "cars": {
+      "metaTitle": "Ô tô điện VinFast - Mua xe trực tuyến",
+      "metaDescription": "Xem giá, so sánh và đặt cọc ô tô điện VinFast trực tuyến: VF 3, VF 5, VF 6, VF 7, VF 8, VF 9 và dòng xe dịch vụ.",
+      "title": "Ô tô điện VinFast - Mua xe trực tuyến",
+      "catalogTitle": "Dòng xe nổi bật",
+      "catalogBody": "Đa dạng lựa chọn cho mọi nhu cầu di chuyển"
+    },
+    "scooters": {
+      "metaTitle": "Xe máy điện VinFast - Mua xe trực tuyến",
+      "metaDescription": "Xem giá và đặt cọc xe máy điện VinFast trực tuyến: phân khúc cao cấp, trung cấp và phổ thông.",
+      "title": "Xe máy điện VinFast - Mua xe trực tuyến",
+      "catalogTitle": "Linh hoạt phân khúc - Đa dạng nhu cầu",
+      "catalogBody": "Từ đi học, đi làm đến di chuyển hằng ngày, dễ dàng tìm mẫu xe máy điện VinFast phù hợp với nhu cầu và ngân sách của bạn."
+    },
+    "nav": {
+      "label": "Mục trong trang",
+      "products": "Sản phẩm",
+      "about": "Giới thiệu",
+      "support": "Hỗ trợ mua xe",
+      "process": "Quy trình mua xe"
+    },
+    "catalog": {
+      "filterLabel": "Lọc theo nhóm",
+      "all": "Tất cả",
+      "search": "Tìm kiếm mẫu xe",
+      "clearSearch": "Xoá từ khoá",
+      "sortLabel": "Sắp xếp",
+      "sortAsc": "Giá từ: Thấp - Cao",
+      "sortDesc": "Giá từ: Cao - Thấp",
+      "priceFrom": "Giá từ {price}",
+      "quote": "Nhận báo giá",
+      "deposit": "Đặt cọc",
+      "isNew": "Mới",
+      "empty": "Không tìm thấy mẫu xe phù hợp. Thử từ khoá khác hoặc chọn \"Tất cả\".",
+      "showMore": "Xem thêm",
+      "showLess": "Thu gọn",
+      "resultCount": "{count, plural, other {# mẫu xe}}"
+    },
+    "o2o": {
+      "title": "Nền tảng bán xe từ trực tuyến đến trực tiếp chính hãng VinFast",
+      "stats": {
+        "customers": {
+          "value": "85.000 +",
+          "label": "Khách hàng tin tưởng lựa chọn"
+        },
+        "products": {
+          "value": "Ô tô & xe máy",
+          "label": "Cung cấp đa dạng sản phẩm"
+        },
+        "online": {
+          "value": "Giao dịch trực tuyến",
+          "label": "Minh bạch, bảo mật, tự động hóa toàn trình"
+        },
+        "delivery": {
+          "value": "Giao xe toàn quốc (*)",
+          "label": "Nhận xe tại nhà / Trung tâm thương mại Vincom"
+        }
+      },
+      "note": "(*) Hình thức giao xe tại nhà (Hà Nội, TP.HCM, Hải Phòng). Áp dụng tùy dòng xe. Vui lòng để lại thông tin để được tư vấn chi tiết."
+    },
+    "tools": {
+      "title": "Mua xe dễ dàng hơn",
+      "body": "Chủ động tìm hiểu và dự toán chi phí sở hữu xe với các công cụ hỗ trợ trực tuyến, giúp Khách hàng tiết kiệm thời gian và dễ dàng đưa ra lựa chọn phù hợp.",
+      "items": {
+        "compare": "So sánh xe",
+        "rollingCost": "Chi phí lăn bánh ô tô",
+        "installment": "Dự toán vay trả góp",
+        "usageCost": "Tính chi phí sử dụng xe máy điện",
+        "testDrive": "Đăng ký lái thử"
+      }
+    },
+    "testDrive": {
+      "title": "Lái thử tại nhà – Chủ động mọi trải nghiệm",
+      "points": {
+        "free": "Hoàn toàn miễn phí",
+        "flexible": "Chủ động lựa chọn thời gian, địa điểm",
+        "nationwide": "Có mặt tại 3 miền Bắc - Trung - Nam"
+      },
+      "cta": "Đăng ký lái thử",
+      "imageAlt": "Tư vấn viên VinFast giới thiệu VF 7 cho khách hàng trước nhà"
+    },
+    "values": {
+      "title": "Kết nối thông minh - Hành trình trọn vẹn",
+      "body": "VinFast O2O tự hào tiên phong kiến tạo hành trình mua xe điện trực tuyến toàn diện, giúp Quý khách hàng thuận tiện sở hữu phương tiện xanh, tận hưởng dịch vụ chính hãng và hướng tới tương lai bền vững.",
+      "cta": "Đăng ký tư vấn",
+      "items": {
+        "safe": {
+          "title": "Giao dịch an tâm",
+          "body": "Giá, ưu đãi minh bạch, thanh toán trực tiếp qua VinFast và bảo mật thông tin khách hàng."
+        },
+        "fast": {
+          "title": "Quy trình tối ưu",
+          "body": "Chủ động nguồn xe toàn quốc, tinh gọn thủ tục và rút ngắn thời gian bàn giao."
+        },
+        "quality": {
+          "title": "Xe tốt",
+          "body": "Ứng dụng công nghệ hiện đại, đáp ứng đa dạng nhu cầu di chuyển. Mỗi xe được kiểm định tại nhà máy trước khi đến tay khách hàng."
+        },
+        "support": {
+          "title": "Hỗ trợ toàn trình",
+          "body": "Tư vấn từ lựa chọn đến nhận xe, kết nối giải pháp ngân hàng và bảo hiểm phù hợp."
+        },
+        "afterSales": {
+          "title": "Hậu mãi cực tốt",
+          "body": "Hưởng chính sách bảo hành, hậu mãi chính hãng tại hệ thống Xưởng dịch vụ VinFast trên toàn quốc."
+        }
+      }
+    },
+    "process": {
+      "title": "Quy trình mua xe trực tuyến",
+      "pay": {
+        "title": "Quy trình mua xe trả thẳng",
+        "body": "Quy trình trực tuyến tinh gọn, từ đặt cọc đến hoàn tất hợp đồng và thanh toán."
+      },
+      "loan": {
+        "title": "Quy trình mua xe trả góp",
+        "body": "Kết nối các đơn vị tài chính uy tín, ưu đãi hấp dẫn và thủ tục phê duyệt hồ sơ nhanh chóng."
+      },
+      "cta": "Xem chi tiết"
+    },
+    "lead": {
+      "title": "Nhận báo giá & Ưu đãi dành cho bạn",
+      "body": "Để lại thông tin để nhận tư vấn về dòng xe, chính sách ưu đãi và phương án sở hữu phù hợp.",
+      "name": "Họ và tên",
+      "namePlaceholder": "Nhập họ tên",
+      "phone": "Số điện thoại",
+      "phonePlaceholder": "Nhập số điện thoại",
+      "email": "Email",
+      "emailPlaceholder": "Địa chỉ email",
+      "model": "Dòng xe quan tâm",
+      "modelPlaceholder": "Chọn mẫu xe",
+      "consent": "Tôi đồng ý cho phép VinFast xử lý dữ liệu cá nhân của tôi và các thông tin khác do tôi cung cấp cho mục đích và theo phương thức được mô tả chi tiết tại <link>Chính sách Bảo vệ Dữ liệu cá nhân</link>.",
+      "submit": "Gửi thông tin",
+      "success": "Cảm ơn Quý khách! VinFast sẽ liên hệ tư vấn trong thời gian sớm nhất.",
+      "error": "Chưa gửi được, vui lòng thử lại sau ít phút.",
+      "fixErrors": "Vui lòng kiểm tra lại các trường được đánh dấu.",
+      "errors": {
+        "nameRequired": "Vui lòng nhập họ tên.",
+        "phoneInvalid": "Số điện thoại gồm 10 số, bắt đầu bằng 0. Ví dụ: 0912345678.",
+        "emailInvalid": "Email chưa đúng định dạng, ví dụ: ten@gmail.com.",
+        "consentRequired": "Vui lòng đồng ý với chính sách để VinFast liên hệ tư vấn."
+      }
+    }
   }
 }
