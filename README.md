@@ -40,6 +40,14 @@ docker compose --profile app up --build   # app + db, http://localhost:3000
 
 Image dùng output `standalone` của Next.js, chạy bằng user không phải root.
 
+Bản build production chạy bằng `node .next/standalone/server.js` (Dockerfile đã làm sẵn); `next start` báo không hợp với `standalone`.
+
+## Banner thực tập và chặn máy tìm kiếm
+
+- Mọi trang có banner "Dự án thực tập — không phải website chính thức của VinFast". Người xem đóng được, mở trình duyệt lại (phiên mới) thì banner hiện lại.
+- Site mặc định **không cho index**: thẻ meta `robots`, `/robots.txt` chặn toàn bộ và header `X-Robots-Tag: noindex, nofollow`.
+- Biến `ALLOW_INDEXING=true` bỏ chặn, và phải đặt **lúc build** vì trang được render tĩnh. Với bài tập này không nên bật.
+
 ## Đa ngôn ngữ (vi/en)
 
 - Mọi trang nằm dưới `src/app/[locale]/`; URL luôn có tiền tố `/vi` hoặc `/en`. `/` chuyển về `/vi` (xem `src/proxy.ts`).

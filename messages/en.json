@@ -6,6 +6,7 @@
   },
   "InternBanner": {
     "text": "Internship project — not the official VinFast website.",
+    "label": "Project notice",
     "close": "Dismiss notice"
   },
   "LocaleSwitcher": {

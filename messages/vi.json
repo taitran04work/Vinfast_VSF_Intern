@@ -6,6 +6,7 @@
   },
   "InternBanner": {
     "text": "Dự án thực tập — không phải website chính thức của VinFast.",
+    "label": "Thông báo về dự án",
     "close": "Đóng thông báo"
   },
   "LocaleSwitcher": {

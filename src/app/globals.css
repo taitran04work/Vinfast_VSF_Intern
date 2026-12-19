@@ -69,6 +69,11 @@
 }
 
 @layer base {
+  /* Banner thực tập đã đóng trong phiên này (xem components/layout/intern-banner.tsx) */
+  html[data-intern-banner="hidden"] [data-intern-banner-root] {
+    display: none;
+  }
+
   html {
     -webkit-tap-highlight-color: transparent;
     /* Header dính không che phần tử đang focus / anchor (#...) — WCAG 2.2 focus-not-obscured */

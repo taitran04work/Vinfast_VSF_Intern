@@ -33,7 +33,6 @@ export default function Home({ params }: PageProps<"/[locale]">) {
           </dd>
         </div>
       </dl>
-      <p className="mt-6 text-xs text-subtle">{t("InternBanner.text")}</p>
     </main>
   );
 }
