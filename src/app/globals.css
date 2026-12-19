@@ -1,7 +1,149 @@
 @import "tailwindcss";
 
-/* Design tokens đầy đủ được thêm ở T-02 */
-body {
-  color: #3c3c3c;
-  background: #ffffff;
+/*
+ * Design tokens (T-02). Giá trị đo trực tiếp từ vinfastauto.com ngày 19/12/2026:
+ * font Mulish, màu chính #1464F4, chữ thân #3C3C3C, tiêu đề #0B0B0B,
+ * nút cao 48px / padding 12x24 / bo góc 3–4px, input cao 48px viền #E6E6E6,
+ * header cao ~74px, container 1170px + 15px padding.
+ */
+@theme {
+  /* Font */
+  --font-sans: var(--font-mulish), "Helvetica Neue", Arial, sans-serif;
+
+  /* Màu thương hiệu */
+  --color-brand: #1464f4;
+  --color-brand-hover: #0f52cc;
+  --color-brand-active: #0b44ad;
+  --color-brand-50: #eaf1fe;
+  --color-brand-100: #d0e0fd;
+  --color-navy: #1f2f48;
+
+  /* Màu chữ */
+  --color-ink: #0b0b0b; /* tiêu đề, link menu */
+  --color-body: #3c3c3c; /* chữ thân */
+  --color-muted: #727272; /* chú thích */
+  --color-subtle: #8a8a8a; /* placeholder, disabled */
+
+  /* Nền & viền */
+  --color-surface: #f5f5f5;
+  --color-surface-2: #f8f9fa;
+  --color-line: #e6e6e6;
+  --color-line-strong: #cccccc;
+
+  /* Trạng thái */
+  --color-danger: #dc3545;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+
+  /* Bo góc */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+
+  /* Typography: tên = vai trò */
+  --text-display: 3rem; /* 48px – tiêu đề section */
+  --text-display--line-height: 1.2;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 300;
+
+  --text-hero: 3rem; /* 48px – tên xe trên hero */
+  --text-hero--line-height: 1.25;
+  --text-hero--letter-spacing: -0.02em;
+  --text-hero--font-weight: 400;
+
+  --text-title: 1.875rem; /* 30px – chỉ số, tiêu đề khối */
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 500;
+
+  --text-lead: 1.25rem; /* 20px – mô tả dưới tiêu đề */
+  --text-lead--line-height: 1.6;
+
+  /* Layout */
+  --spacing-header: 74px;
+  --container-site: 1200px;
+
+  /* Chuyển động */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-white font-sans text-base text-body;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-site);
+  padding-inline: 1rem;
+  @variant md {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Tiêu đề section co theo màn hình: 32px mobile → 48px desktop */
+@utility heading-section {
+  @apply text-[2rem] leading-tight font-light tracking-[-0.02em] text-ink md:text-display;
+}
+
+/* Animation dùng bởi components/ui */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    /* chỉ scale: vị trí giữa màn hình do thuộc tính `translate` của Tailwind đảm nhận */
+    transform: scale(0.97);
+  }
+}
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes expand {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes collapse {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
