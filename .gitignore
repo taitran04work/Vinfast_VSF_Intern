@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Skill Claude Code cài cục bộ (xem README > Skill cho Claude Code)
 /.claude/skills/
+
+# file goc model 3D (tai tu Sketchfab, nang, khong commit) - xem scripts/optimize-models.mjs
+/assets-src/
