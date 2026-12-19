@@ -1,6 +1,6 @@
 # VinFast Web Clone 3D — Đặc tả sản phẩm (SPEC)
 
-> Phiên bản 1.0 · 19/12/2026 · Bài tập thực tập
+> Phiên bản 1.2 · 20/12/2026 · Bài tập thực tập (1.2: backend là service FastAPI riêng, viết lại §5 và §6)
 > Nguồn: khảo sát trực tiếp vinfastauto.com/vn_vi và shop.vinfastauto.com/vn_vi (đã đăng nhập) ngày 19/12/2026.
 > Mỗi yêu cầu có mã (`F-xx`, `NF-xx`) để PLAN và ticket tham chiếu.
 
@@ -38,35 +38,36 @@ Dựng lại website bán hàng VinFast Việt Nam (giới thiệu sản phẩm,
 
 Tiền tố `/[locale]` = `/vi` hoặc `/en`. Cột **Ưu tiên**: M = Must, S = Should, C = Could.
 
-| #   | Route                                | Trang                                                                  | Nguồn gốc                                    | Ưu tiên |
-| --- | ------------------------------------ | ---------------------------------------------------------------------- | -------------------------------------------- | ------- |
-| 1   | `/`                                  | Trang chủ                                                              | `/vn_vi`                                     | M       |
-| 2   | `/o-to`                              | Danh sách ô tô (mua trực tuyến)                                        | `/mua-xe-o-to-dien-truc-tuyen`               | M       |
-| 3   | `/o-to/[slug]`                       | Chi tiết ô tô + **3D**                                                 | `/dat-coc-xe-vf8`…                           | M       |
-| 4   | `/xe-may-dien`                       | Danh sách xe máy điện                                                  | `/mua-xe-may-dien-truc-tuyen`                | M       |
-| 5   | `/xe-may-dien/[slug]`                | Chi tiết xe máy + **3D**                                               | `/xe-may-dien-vinfast-rasad`…                | M       |
-| 6   | `/dat-coc/o-to`                      | Đặt cọc ô tô (3 bước)                                                  | shop `/dat-coc-o-to-dien-vinfast.html`       | M       |
-| 7   | `/dat-coc/xe-may-dien`               | Đặt mua xe máy                                                         | shop `/dat-mua-xe-may-dien-vinfast`          | S       |
-| 8   | `/dat-coc/ket-qua`                   | Kết quả thanh toán                                                     | —                                            | M       |
-| 9   | `/lai-thu`                           | Đăng ký lái thử                                                        | shop `/dang-ky-lai-thu.html`                 | M       |
-| 10  | `/dat-lich-dich-vu`                  | Đặt lịch dịch vụ bảo dưỡng                                             | shop `/dat-lich-dich-vu-bao-duong.html`      | M       |
-| 11  | `/showroom-tram-sac`                 | Tìm showroom & trạm sạc (bản đồ)                                       | `/tim-kiem-showroom-tram-sac`                | M       |
-| 12  | `/so-sanh`                           | So sánh xe                                                             | shop `/so-sanh-xe-vinfast`                   | S       |
-| 13  | `/du-toan/lan-banh`                  | Dự toán chi phí lăn bánh                                               | shop `/chi-phi-lan-banh`                     | S       |
-| 14  | `/du-toan/tra-gop`                   | Dự toán trả góp                                                        | shop `/du-toan-chi-phi-tra-gop`              | S       |
-| 15  | `/du-toan/xe-may-dien`               | Tính chi phí sử dụng xe máy điện                                       | `/tinh-chi-phi-su-dung-xmd`                  | C       |
-| 16  | `/pin-tram-sac/[slug]`               | Trạm sạc ô tô, thuê pin, tủ đổi pin… (nội dung)                        | `/tram-sac-oto-dien`, `/thue-pin-o-to-dien`… | S       |
-| 17  | `/hau-mai/[slug]`                    | Bảo hành, bảo dưỡng, sửa chữa, cứu hộ, tài liệu (ô tô / xe máy / ebus) | `/chinh-sach-bao-hanh-oto`…                  | S       |
-| 18  | `/phu-kien`                          | Danh mục phụ kiện (chỉ xem)                                            | shop `/phu-kien`                             | C       |
-| 19  | `/tin-tuc`, `/tin-tuc/[slug]`        | Tin tức                                                                | `/tin-tuc/*`                                 | C       |
-| 20  | `/gioi-thieu`                        | Về VinFast                                                             | `/ve-chung-toi`                              | S       |
-| 21  | `/dieu-khoan`, `/chinh-sach-bao-mat` | Pháp lý                                                                | `/dieu-khoan-phap-ly`…                       | S       |
-| 22  | `/tai-khoan/xe-cua-toi`              | Xe của tôi                                                             | shop `/tai-khoan/xe-cua-toi`                 | M       |
-| 23  | `/tai-khoan/lich-su-giao-dich`       | Lịch sử giao dịch                                                      | shop `/lich-su-don-hang`                     | M       |
-| 24  | `/tai-khoan/thong-tin`               | Thông tin cá nhân, đổi mật khẩu, email marketing                       | shop `/thong-tin-ca-nhan`                    | M       |
-| 25  | `/tai-khoan/ho-tro`                  | Yêu cầu hỗ trợ                                                         | shop `/tai-khoan/yeu-cau-ho-tro`             | S       |
-| 26  | `/tai-khoan/lien-he`                 | Liên hệ                                                                | shop `/tai-khoan/lien-he`                    | C       |
-| 27  | `/admin`                             | Quản trị tối giản                                                      | —                                            | C       |
+| #   | Route                                            | Trang                                                                  | Nguồn gốc                                    | Ưu tiên |
+| --- | ------------------------------------------------ | ---------------------------------------------------------------------- | -------------------------------------------- | ------- |
+| 1   | `/`                                              | Trang chủ                                                              | `/vn_vi`                                     | M       |
+| 2   | `/o-to`                                          | Danh sách ô tô (mua trực tuyến)                                        | `/mua-xe-o-to-dien-truc-tuyen`               | M       |
+| 3   | `/o-to/[slug]`                                   | Chi tiết ô tô + **3D**                                                 | `/dat-coc-xe-vf8`…                           | M       |
+| 4   | `/xe-may-dien`                                   | Danh sách xe máy điện                                                  | `/mua-xe-may-dien-truc-tuyen`                | M       |
+| 5   | `/xe-may-dien/[slug]`                            | Chi tiết xe máy + **3D**                                               | `/xe-may-dien-vinfast-rasad`…                | M       |
+| 6   | `/dat-coc/o-to`                                  | Đặt cọc ô tô (3 bước)                                                  | shop `/dat-coc-o-to-dien-vinfast.html`       | M       |
+| 7   | `/dat-coc/xe-may-dien`                           | Đặt mua xe máy                                                         | shop `/dat-mua-xe-may-dien-vinfast`          | S       |
+| 8   | `/dat-coc/thanh-toan/[code]`, `/dat-coc/ket-qua` | Cổng thanh toán giả lập, kết quả thanh toán                            | —                                            | M       |
+| 9   | `/lai-thu`                                       | Đăng ký lái thử                                                        | shop `/dang-ky-lai-thu.html`                 | M       |
+| 10  | `/dat-lich-dich-vu`                              | Đặt lịch dịch vụ bảo dưỡng                                             | shop `/dat-lich-dich-vu-bao-duong.html`      | M       |
+| 11  | `/showroom-tram-sac`                             | Tìm showroom & trạm sạc (bản đồ)                                       | `/tim-kiem-showroom-tram-sac`                | M       |
+| 12  | `/so-sanh`                                       | So sánh xe                                                             | shop `/so-sanh-xe-vinfast`                   | S       |
+| 13  | `/du-toan/lan-banh`                              | Dự toán chi phí lăn bánh                                               | shop `/chi-phi-lan-banh`                     | S       |
+| 14  | `/du-toan/tra-gop`                               | Dự toán trả góp                                                        | shop `/du-toan-chi-phi-tra-gop`              | S       |
+| 15  | `/du-toan/xe-may-dien`                           | Tính chi phí sử dụng xe máy điện                                       | `/tinh-chi-phi-su-dung-xmd`                  | C       |
+| 16  | `/pin-tram-sac/[slug]`                           | Trạm sạc ô tô, thuê pin, tủ đổi pin… (nội dung)                        | `/tram-sac-oto-dien`, `/thue-pin-o-to-dien`… | S       |
+| 17  | `/hau-mai/[slug]`                                | Bảo hành, bảo dưỡng, sửa chữa, cứu hộ, tài liệu (ô tô / xe máy / ebus) | `/chinh-sach-bao-hanh-oto`…                  | S       |
+| 18  | `/phu-kien`                                      | Danh mục phụ kiện (chỉ xem)                                            | shop `/phu-kien`                             | C       |
+| 19  | `/tin-tuc`, `/tin-tuc/[slug]`                    | Tin tức                                                                | `/tin-tuc/*`                                 | C       |
+| 20  | `/gioi-thieu`                                    | Về VinFast                                                             | `/ve-chung-toi`                              | S       |
+| 21  | `/dieu-khoan`, `/chinh-sach-bao-mat`             | Pháp lý                                                                | `/dieu-khoan-phap-ly`…                       | S       |
+| 22  | `/tai-khoan/xe-cua-toi`                          | Xe của tôi                                                             | shop `/tai-khoan/xe-cua-toi`                 | M       |
+| 23  | `/tai-khoan/lich-su-giao-dich`                   | Lịch sử giao dịch                                                      | shop `/lich-su-don-hang`                     | M       |
+| 24  | `/tai-khoan/thong-tin`                           | Thông tin cá nhân, đổi mật khẩu, email marketing                       | shop `/thong-tin-ca-nhan`                    | M       |
+| 25  | `/tai-khoan/ho-tro`                              | Yêu cầu hỗ trợ                                                         | shop `/tai-khoan/yeu-cau-ho-tro`             | S       |
+| 26  | `/tai-khoan/lien-he`                             | Liên hệ                                                                | shop `/tai-khoan/lien-he`                    | C       |
+| 27  | `/admin`                                         | Quản trị tối giản                                                      | —                                            | C       |
+| 28  | `/dat-lai-mat-khau?token=`                       | Đặt lại mật khẩu (từ link quên mật khẩu, F-03)                         | —                                            | M       |
 
 ---
 
@@ -183,7 +184,7 @@ Bố cục 2 cột: **trái** là xe (3D/ảnh, chỉ số, nút Ngoại thất/
 - Tóm tắt đơn: xe, phiên bản, màu, pin, showroom, ưu đãi, giá, **số tiền cọc** (cấu hình theo mẫu xe).
 - Chọn phương thức: thẻ ATM / thẻ quốc tế / QR. Tất cả đều đi tới **cổng thanh toán giả lập**.
 - Checkbox đồng ý "Điều khoản thỏa thuận đặt cọc"*. Nút "Thanh toán".
-- Cổng giả lập có 2 nút: Thành công / Thất bại → `/dat-coc/ket-qua?status=…`.
+- Cổng giả lập `/dat-coc/thanh-toan/[code]` có 2 nút: Thành công / Thất bại → `/dat-coc/ket-qua?code=…` (quy tắc ở §6.8).
 - Thành công: tạo `Order(status=paid)`, hiện mã đơn, đơn xuất hiện ở F-41.
 - Thất bại: `Order(status=failed)`, có nút thử lại.
 
@@ -272,64 +273,326 @@ Nút nổi góc phải "VinFast AI". Có thể dùng FAQ tĩnh hoặc gọi LLM 
 
 ## 5. Mô hình dữ liệu
 
+Dữ liệu chia làm hai nhóm, đọc ở hai nơi khác nhau (lý do ở §6.1). Tên bảng và cột dưới đây viết dạng logic; trong Python và DB dùng snake_case.
+
+- **Danh mục**: xe, phiên bản, màu, pin, tỉnh/phường, địa điểm, biểu phí, gói vay. Nguồn gốc là file JSON trong repo (`data/catalog/*.json`); Next.js đọc thẳng từ đó lúc build. Seed của API chép sang DB để các bảng giao dịch có khoá ngoại và để admin join được.
+- **Giao dịch**: người dùng, đơn đặt cọc, lịch hẹn, yêu cầu hỗ trợ, lead, đăng ký nhận tin. Chỉ nằm trong PostgreSQL.
+
+Khoá chính dùng UUID v4, trừ những chỗ ghi khác. Mọi bảng giao dịch có `createdAt`; bảng có sửa thì thêm `updatedAt`.
+
 ```
-User(id, name, email UNIQUE, phone, passwordHash, role[user|admin], newsletter bool, createdAt)
+# Danh mục (seed từ repo, upsert theo slug/code mỗi lần deploy)
 VehicleModel(id, slug UNIQUE, type[car|scooter|bus], segment, group[personal|service|ice|premium|mid|basic],
              name, seats, tagline, basePrice, rangeKm, powerKw, warranty, depositAmount,
-             modelUrl?, brochureUrl?, specs JSON, faq JSON, i18n JSON, order)
-Variant(id, modelId, name, price, specs JSON)
-Color(id, modelId, name, hex, tier[basic|premium], surcharge, imageUrl, type[exterior|interior])
+             modelUrl?, brochureUrl?, specs JSON, faq JSON, i18n JSON, order, active bool)
+Variant(id, modelId, slug, name, price, specs JSON)                 UNIQUE(modelId, slug)
+Color(id, modelId, slug, name, hex, tier[basic|premium], surcharge, imageUrl, type[exterior|interior])
 BatteryOption(id, modelId, kind[included|rental], priceDelta, note)
-Province(id, code, name)                   Ward(id, provinceId, name)
-Location(id, type[10 loại F-23], name, address, provinceId, wardId?, lat, lng, phone?, openHours?)
-Voucher(code PK, discount, type[amount|percent], validFrom, validTo, modelIds[])
-Order(id, code UNIQUE, userId, modelId, variantId, extColorId, intColorId, batteryOptionId,
-      customerType, fullName, phone, idNumberMasked, email, companyName?, taxCode?,
-      provinceId, showroomId, voucherCode?, salesCode?, price, depositAmount,
-      paymentMethod, status[pending|paid|failed|cancelled], paidAt?, createdAt)
+Province(code PK, name)                     Ward(code PK, provinceCode, name)
+Location(id, slug UNIQUE, type[10 loại F-23], name, address, provinceCode, wardCode?, lat, lng, phone?, openHours?)
+FeeConfig(provinceCode PK, registrationTaxPct, plateFee, inspectionFee, roadFee, insuranceFee)
+LoanConfig(bankId PK, name, rate, maxTermMonths, maxLtvPct)
+
+# Giao dịch
+User(id, name, email UNIQUE (lưu chữ thường), phone?, birthDate?, address?, passwordHash,
+     role[user|admin], newsletter bool, sessionVersion int default 0, createdAt, updatedAt)
+PasswordResetToken(id, userId, tokenHash UNIQUE, expiresAt, usedAt?, createdAt)
+Voucher(code PK, discount, type[amount|percent], maxDiscount?, validFrom, validTo,
+        modelIds String[], usageLimit?, usedCount int default 0, active bool)
+Order(id, code UNIQUE, userId, modelId, variantId, extColorId, intColorId, batteryOptionId?,
+      customerType[individual|business], fullName, phone, idNumberMasked, email, companyName?, taxCode?,
+      provinceCode, showroomId, promotionId?, voucherCode?, salesCode?,
+      priceBreakdown JSON, totalPrice, depositAmount, paymentMethod[atm|card|qr]?,
+      status[pending|paid|failed|cancelled], expiresAt, paidAt?, createdAt, updatedAt)
 Booking(id, userId?, kind[test_drive|service], modelId, fullName, phone, email?,
-        date, timeslot, provinceId, address?, locationId?, odoKm?, licensePlate?,
-        services JSON?, note?, status[new|confirmed|done|cancelled], createdAt)
-SupportTicket(id, userId, title, sector, vehicle, subject, provinceId?, locationId?,
-              detail, attachmentUrl?, contactChannel, licensePlate?, status, createdAt)
-Lead(id, source, fullName, phone, email?, modelId?, payload JSON, createdAt)
-FeeConfig(provinceId, registrationTaxPct, plateFee, inspectionFee, roadFee, insuranceFee)
-LoanConfig(bankId, name, rate, maxTermMonths, maxLtvPct)
+        date, timeslot, provinceCode, address?, locationId?, odoKm?, licensePlate?,
+        services JSON?, note?, staffCode?, status[new|confirmed|done|cancelled], createdAt, updatedAt)
+SupportTicket(id, userId, title, sector?, vehicle, subject, provinceCode?, locationId?, detail,
+              attachmentPath?, fullName, phone, email, contactChannel[email|phone|both], licensePlate?,
+              status[new|in_progress|closed], createdAt, updatedAt)
+Lead(id, source, locale, fullName, phone, email?, modelSlug?, payload JSON, createdAt)
+Subscriber(email PK, locale, source, unsubscribedAt?, unsubscribeReason?, createdAt, updatedAt)
 ```
 
-## 6. API (Next.js Route Handlers / Server Actions)
+Ghi chú:
 
-| Method   | Path                                                                               | Auth     | Mô tả                      |
-| -------- | ---------------------------------------------------------------------------------- | -------- | -------------------------- |
-| POST     | `/api/auth/register`, `/login`, `/logout`, `/forgot`, `/reset`, `/change-password` | — / user | Xác thực                   |
-| GET      | `/api/models?type=&group=` · `/api/models/[slug]`                                  | —        | Danh mục xe                |
-| GET      | `/api/locations?type=&province=&ward=&q=&bbox=`                                    | —        | Showroom / trạm sạc        |
-| POST     | `/api/vouchers/validate`                                                           | user     | Kiểm tra mã ưu đãi         |
-| POST     | `/api/orders` · GET `/api/orders` · GET `/api/orders/[code]`                       | user     | Đặt cọc                    |
-| POST     | `/api/payments/mock/[orderCode]`                                                   | user     | Kết quả thanh toán giả lập |
-| POST     | `/api/bookings` (lái thử / dịch vụ) · GET (của tôi)                                | — / user | Đặt lịch                   |
-| POST/GET | `/api/support-tickets`                                                             | user     | Hỗ trợ                     |
-| POST     | `/api/leads`, `/api/newsletter`                                                    | —        | Lead, đăng ký tin          |
-| PATCH    | `/api/me`                                                                          | user     | Cập nhật thông tin         |
-| *        | `/api/admin/*`                                                                     | admin    | Quản trị                   |
+- `Order.priceBreakdown` lưu lại cách tính giá lúc đặt (giá phiên bản, phụ phí màu, chênh lệch pin, giảm giá), để giá trong lịch sử giao dịch không đổi khi bảng giá đổi.
+- `Order.idNumberMasked` chỉ lưu dạng `********1234`. Số CCCD đầy đủ được kiểm tra định dạng rồi bỏ đi, không ghi vào DB hay log.
+- `User.sessionVersion` tăng khi đổi hoặc đặt lại mật khẩu, làm mọi phiên đăng nhập cũ hết hiệu lực (§6.4).
+- Index: `Order(userId, createdAt)`, `Booking(userId, date)`, `SupportTicket(userId, status)`, `Location(provinceCode, type)`.
 
-Mọi input validate bằng **Zod** dùng chung cho client và server; lỗi trả về `{ error: { code, message, fields } }`.
+---
+
+## 6. Backend
+
+### 6.1 Kiến trúc
+
+Backend là một **service Python riêng (FastAPI)**, nằm trong cùng repo ở thư mục `backend/`. Frontend Next.js chỉ lo giao diện. Cả hai chạy chung một domain nhờ Caddy, nên không cần xử lý CORS.
+
+```
+Trình duyệt ──HTTPS──▶ Caddy ($DOMAIN)
+                         ├── /api/v1/*  ──▶ api:8000   FastAPI (Python 3.12)  ──▶ db:5432 PostgreSQL 17
+                         └── còn lại    ──▶ app:3000   Next.js (giao diện)
+                                               │
+                                               └── Server Component gọi http://api:8000/api/v1/...
+                                                   (mạng nội bộ Docker, chuyển tiếp cookie của người dùng)
+```
+
+- **Trình duyệt** gọi thẳng `/api/v1/*` (cùng origin) cho mọi thao tác ghi: đăng nhập, đặt cọc, đặt lịch, gửi form.
+- **Next.js trên server** gọi API qua `API_INTERNAL_URL` để lấy dữ liệu của người dùng khi render trang tài khoản, kết quả thanh toán…, có chuyển tiếp header `Cookie`. Next.js không kết nối DB.
+- **Danh mục** (xe, phiên bản, màu, pin, tỉnh, địa điểm, phí, vay) là file JSON trong `data/catalog/*.json` ở gốc repo. Next.js import lúc build để prerender trang công khai: lúc build không có DB hay API, nên trang công khai không được gọi API. FastAPI dùng chính các file đó để seed DB và tính giá. Hai bên luôn dùng chung một nguồn dữ liệu.
+- `src/data/{home,listing}.ts` hiện có sẽ chuyển dần sang `data/catalog`, rồi đọc qua `src/lib/catalog`.
+
+Cấu trúc `backend/`:
+
+```
+backend/
+  pyproject.toml, uv.lock, Dockerfile, alembic.ini
+  alembic/versions/            # migration
+  app/
+    main.py                    # tạo app, gắn router, middleware, xử lý lỗi
+    config.py                  # đọc biến môi trường (pydantic-settings)
+    db.py                      # engine, session SQLAlchemy
+    models/                    # bảng (SQLAlchemy 2.0, kiểu Mapped[])
+    schemas/                   # Pydantic: dữ liệu vào/ra của từng endpoint
+    routers/                   # auth, me, orders, bookings, tickets, leads, locations, admin
+    services/                  # nghiệp vụ: pricing, orders, vouchers (hàm thuần, test được không cần DB)
+    security.py                # hash mật khẩu, JWT, dependency current_user / require_admin
+    ratelimit.py, catalog.py, seed.py
+  tests/                       # pytest
+```
+
+Quy tắc giữa các lớp:
+
+1. Router chỉ đọc input (schema Pydantic), gọi dependency kiểm tra quyền, gọi service, trả schema đầu ra. Không viết nghiệp vụ trong router.
+2. Response luôn là schema Pydantic khai báo rõ trường (`response_model`), không trả thẳng đối tượng ORM, để không bao giờ lộ `password_hash` hay `token_hash`.
+3. Quy tắc tính giá và chuyển trạng thái đơn là hàm thuần trong `services/`.
+
+### 6.2 Công nghệ
+
+| Hạng mục          | Chọn                                                           | Ghi chú                                                                                 |
+| ----------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Ngôn ngữ          | Python 3.12, quản lý gói bằng **uv**                           | `uv sync`, `uv run …`; khoá phiên bản trong `uv.lock`                                   |
+| Web framework     | **FastAPI** + Uvicorn                                          | Tự sinh OpenAPI ở `/api/v1/docs`; chạy **1 worker** (rate-limit nằm trong bộ nhớ, §6.9) |
+| Validate          | Pydantic v2 (+ `email-validator`)                              | Nguồn chuẩn của quy tắc dữ liệu                                                         |
+| ORM / migration   | SQLAlchemy 2.0 (đồng bộ) + **Alembic**, driver `psycopg` 3     | Đồng bộ cho đơn giản; tải của bài tập không cần async                                   |
+| Mật khẩu          | `bcrypt`, cost 10                                              |                                                                                         |
+| Phiên             | JWT HS256 (`PyJWT`) trong cookie `httpOnly`                    | §6.4                                                                                    |
+| Upload            | `python-multipart`                                             | File đính kèm F-43                                                                      |
+| Kiểm thử          | `pytest` + `httpx` (TestClient), DB test là Postgres trong CI  | Lint bằng `ruff`                                                                        |
+| Kiểu cho frontend | `openapi-typescript` sinh `src/lib/api/schema.d.ts` từ OpenAPI | `npm run api:types`; commit file sinh ra để frontend build không cần API                |
+
+### 6.3 Cách frontend dùng API
+
+- `src/lib/api/client.ts` (chạy trên trình duyệt): bọc `fetch` cho `/api/v1/*`, gửi JSON, gửi kèm cookie (`credentials: "same-origin"`), trả `{ data } | { error }` theo §6.6.
+- `src/lib/api/server.ts` (`import "server-only"`): gọi `API_INTERNAL_URL` từ Server Component, chuyển tiếp `Cookie`, `cache: "no-store"`. Chỉ gọi trong `<Suspense>`, vì đọc `cookies()` ngoài Suspense là lỗi build khi bật Cache Components.
+- Form dùng component client: validate nhẹ ngay khi nhập (bắt buộc, độ dài, cùng regex với §6.6) cho trải nghiệm tốt. **Server mới là nơi quyết định**: lỗi theo từng trường từ API được dịch qua `messages/{vi,en}.json` và hiện dưới ô nhập.
+- Hai Server Action đang có (`submitLead`, `subscribeNewsletter`) chuyển thành gọi `/api/v1/leads` và `/api/v1/newsletter` từ client. Mã lỗi giữ nguyên để không phải dịch lại.
+- Sau khi ghi thành công, trang cần dữ liệu mới thì gọi `router.refresh()`.
+- Dev: `next.config.ts` thêm rewrite `/api/v1/:path*` → `http://localhost:8000/api/v1/:path*`, **chỉ khi chạy dev**. Production do Caddy chuyển.
+
+### 6.4 Xác thực và phiên đăng nhập
+
+| Việc           | Quy tắc                                                                                                                                                                                                                                                                                                           |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Đăng ký        | Validate (F-03), email chuyển chữ thường. Email đã có → lỗi `emailTaken`. Hash bcrypt, tạo user, đặt cookie (đăng nhập luôn). Tick "nhận tin" thì `newsletter = true` và upsert `Subscriber`.                                                                                                                     |
+| Đăng nhập      | Sai email hay sai mật khẩu đều trả cùng một lỗi `invalidCredentials`. Email không tồn tại vẫn chạy `bcrypt.checkpw` với một hash giả để thời gian phản hồi như nhau.                                                                                                                                              |
+| Cookie         | `vf_session`, `HttpOnly`, `Secure` (production), `SameSite=Lax`, `Path=/`. Có "Ghi nhớ tài khoản" → `Max-Age` 30 ngày; không có → cookie phiên, token vẫn hết hạn sau 1 ngày.                                                                                                                                     |
+| Nội dung token | `{ sub: userId, role, ver: sessionVersion, exp }`, ký HS256 bằng `AUTH_SECRET` (≥ 32 byte). Không chứa tên, email hay dữ liệu cá nhân.                                                                                                                                                                            |
+| Kiểm tra phiên | Dependency `current_user`: xác minh chữ ký và hạn → đọc user từ DB → so `ver` với `session_version`. Lệch thì trả 401.                                                                                                                                                                                            |
+| Đăng xuất      | `POST /auth/logout` xoá cookie.                                                                                                                                                                                                                                                                                   |
+| Đổi mật khẩu   | Cần mật khẩu cũ. Thành công → tăng `session_version` (đăng xuất mọi thiết bị khác) rồi cấp cookie mới cho phiên hiện tại.                                                                                                                                                                                         |
+| Quên mật khẩu  | Luôn trả 202 "Kiểm tra email". Có user thì tạo token ngẫu nhiên 32 byte (`secrets.token_urlsafe`), lưu **SHA-256** của token, hạn 30 phút, dùng một lần. Link `/[locale]/dat-lai-mat-khau?token=…` được log ra server; khi `ENV != production` thì trả thêm trong response để màn hình demo hiện được (F-03, §9). |
+| Đặt lại        | Token hợp lệ, chưa dùng, chưa hết hạn → đặt mật khẩu mới, đánh dấu `used_at`, tăng `session_version`.                                                                                                                                                                                                             |
+
+**Chống CSRF.** Cookie là `SameSite=Lax`. Mọi request `POST/PUT/PATCH/DELETE` phải có header `Origin` trùng `SITE_URL`, sai hoặc thiếu thì trả 403 `invalidOrigin`. Request có body phải là `application/json` hoặc `multipart/form-data` (upload), sai thì trả 415 `unsupportedMediaType`. Next.js gọi từ server thì tự đặt `Origin` (`src/lib/api/server.ts`).
+
+### 6.5 Phân quyền
+
+- **Ở Next.js (`proxy.ts`), lọc sơ bộ:** vào `/[locale]/tai-khoan/*` hoặc `/[locale]/admin/*` mà không có cookie `vf_session` thì chuyển về trang chủ kèm `?login=1&next=<đường dẫn>` để mở modal F-03. Bước này chỉ để trải nghiệm tốt hơn, không phải kiểm tra quyền.
+- **Ở API, kiểm tra thật:** endpoint cần đăng nhập khai báo `Depends(current_user)`, endpoint admin khai báo `Depends(require_admin)`.
+- **Quyền sở hữu:** đơn, lịch hẹn và ticket luôn truy vấn kèm điều kiện `user_id = current_user.id`. Bản ghi của người khác trả **404** (không trả 403, để không lộ bản ghi có tồn tại).
+- **Admin:** `role = admin`, chỉ tạo bằng seed.
+
+### 6.6 Validate, lỗi và ghi log
+
+- Mọi body và query đều có schema Pydantic. Trường thừa bị từ chối (`extra="forbid"`). Không nhận giá tiền từ client.
+- **Định dạng lỗi thống nhất.** Ghi đè handler mặc định của FastAPI (kể cả lỗi 422 validation) để mọi lỗi có dạng:
+  `{ "error": { "code": "invalidInput", "message": "...", "fields": { "phone": "phoneInvalid" } } }`
+  Mã lỗi theo trường dùng tên camelCase giống frontend đang dùng (`nameRequired`, `phoneInvalid`, `emailInvalid`, `consentRequired`…).
+- Mã HTTP:
+
+  | Mã  | Khi nào                             |
+  | --- | ----------------------------------- |
+  | 400 | Dữ liệu sai                         |
+  | 401 | Chưa đăng nhập                      |
+  | 403 | Sai `Origin`, hoặc không phải admin |
+  | 404 | Không thấy, hoặc không có quyền xem |
+  | 409 | Xung đột trạng thái                 |
+  | 413 | File quá lớn                        |
+  | 415 | Body không phải JSON hoặc multipart |
+  | 429 | Vượt rate-limit                     |
+  | 500 | Lỗi khác                            |
+
+- JSON dùng camelCase (alias của Pydantic). Trong Python và DB dùng snake_case.
+- Log dạng JSON một dòng ra stdout: `{ ts, level, request_id, path, status, ms }`. Lỗi không lường trước thì log kèm stack trace ở server, client chỉ nhận `500 internalError`. Không log mật khẩu, CCCD, token, cookie.
+- Quy tắc định dạng (giống nhau ở Pydantic và phần kiểm tra nhẹ phía client):
+  - SĐT: bỏ dấu cách, chấm, gạch; `+84` → `0`; khớp `^0\d{9}$`.
+  - Email: chữ thường, tối đa 254 ký tự.
+  - CCCD: `^\d{12}$`.
+  - Mật khẩu: tối thiểu 8 ký tự, có chữ và số, tối đa 72 byte (giới hạn của bcrypt).
+  - Biển số: chữ hoa, khớp dạng `^\d{2}[A-Z]{1,2}-?\d{3,5}(\.\d{2})?$`.
+  - Mã số thuế: 10 hoặc 13 số.
+  - Ngày hẹn: tính theo giờ `Asia/Ho_Chi_Minh`, không nhỏ hơn hôm nay, không quá 60 ngày tới. Khung giờ phải thuộc danh sách cấu hình.
+
+### 6.7 Danh sách endpoint
+
+Tiền tố chung `/api/v1`. Auth: `—` công khai, `user` cần đăng nhập, `admin` cần quyền admin.
+
+| Method | Path                                              | Auth  | Mô tả                                                                           | Spec             |
+| ------ | ------------------------------------------------- | ----- | ------------------------------------------------------------------------------- | ---------------- |
+| GET    | `/health`                                         | —     | `{ status, db }`; DB không trả lời trong 2 giây thì 503                         | Deploy           |
+| POST   | `/auth/register` · `/auth/login` · `/auth/logout` | —     | Đăng ký, đăng nhập (đặt cookie), đăng xuất                                      | F-03             |
+| POST   | `/auth/forgot-password` · `/auth/reset-password`  | —     | Quên, đặt lại mật khẩu                                                          | F-03             |
+| POST   | `/auth/change-password`                           | user  | Đổi mật khẩu                                                                    | F-03, F-42       |
+| GET    | `/me` · PATCH `/me`                               | user  | Thông tin cá nhân, cập nhật                                                     | F-42             |
+| PUT    | `/me/newsletter`                                  | user  | `{ subscribed, reason? }`                                                       | F-42             |
+| GET    | `/me/vehicles`                                    | user  | Xe của tôi (đơn `paid`) + lịch bảo dưỡng tiếp theo                              | F-40             |
+| POST   | `/vouchers/validate`                              | user  | `{ code, modelSlug, variantSlug }` → `{ valid, discount }` (chỉ xem trước)      | F-20             |
+| POST   | `/orders/quote`                                   | —     | Tính giá theo lựa chọn (trả `priceBreakdown`), để kiểm tra số hiển thị ở bước 1 | F-20             |
+| POST   | `/orders`                                         | user  | Tạo đơn `pending`, trả `{ code }`                                               | F-20             |
+| GET    | `/orders` · `/orders/{code}`                      | user  | Lịch sử, chi tiết (của chính mình)                                              | F-41, F-20       |
+| POST   | `/orders/{code}/mock-payment`                     | user  | `{ outcome: "success" \| "failure", method }` → trạng thái mới                  | F-20             |
+| POST   | `/orders/{code}/retry`                            | user  | Đơn `failed` quay về `pending`                                                  | F-20             |
+| POST   | `/bookings`                                       | —     | Lái thử / dịch vụ (`kind`); có cookie hợp lệ thì gắn `userId`                   | F-21, F-22       |
+| GET    | `/bookings`                                       | user  | Lịch của tôi                                                                    | F-41             |
+| POST   | `/support-tickets` (multipart) · GET              | user  | Tạo, xem danh sách ticket                                                       | F-43             |
+| GET    | `/support-tickets/{id}/attachment`                | user  | Tải file đính kèm (chủ ticket hoặc admin)                                       | F-43             |
+| POST   | `/leads` · `/contact` · `/newsletter`             | —     | Lead, liên hệ, đăng ký nhận tin                                                 | F-04, F-44, F-02 |
+| GET    | `/locations?type=&province=&ward=&q=&bbox=`       | —     | Showroom, trạm sạc, xưởng (`Cache-Control: public, max-age=3600`)               | F-23             |
+| GET    | `/admin/{orders\|bookings\|tickets\|leads}`       | admin | Danh sách có phân trang (`?page=&status=`)                                      | F-50             |
+| PATCH  | `/admin/{orders\|bookings\|tickets}/{id}`         | admin | Đổi trạng thái                                                                  | F-50             |
+| GET    | `/admin/export/{table}.csv`                       | admin | Xuất CSV                                                                        | F-50             |
+
+`/api/health` của Next.js giữ nguyên để `deploy.sh` kiểm tra container app. API có health riêng ở `/api/v1/health`.
+
+### 6.8 Quy tắc nghiệp vụ
+
+**Đặt cọc (F-20)**
+
+1. **Giá luôn tính lại trên server** (`services/pricing.py`) từ slug phiên bản, màu, pin mà client gửi lên:
+   `total = variant.price + ext_color.surcharge + battery.price_delta − discount`, trong đó `discount` lấy từ voucher (loại `percent` bị chặn bởi `max_discount`) và tổng không nhỏ hơn 0.
+   Bước 1 hiển thị giá tính ngay trên client từ catalog JSON (cùng công thức) cho nhanh. Số tiền trong đơn luôn là số server tính.
+2. Kiểm tra tính nhất quán: phiên bản, màu và pin phải thuộc đúng mẫu xe; showroom phải có `type = Showroom ô tô` và nằm trong tỉnh đã chọn.
+3. **Voucher:** còn `active`, trong khoảng `valid_from..valid_to`, áp dụng cho mẫu xe (`model_ids` rỗng nghĩa là áp dụng mọi xe), chưa hết `usage_limit`. `/vouchers/validate` chỉ xem trước. `POST /orders` kiểm tra lại và tăng `used_count` **trong cùng transaction** với lệnh tạo đơn (`UPDATE … WHERE used_count < usage_limit`, không có dòng nào được cập nhật thì trả 409 `voucherExhausted`).
+4. **Mã đơn:** `VF` + `yyMMdd` + `-` + 4 ký tự base32 không dễ nhầm (bỏ `0 O 1 I`), ví dụ `VF261220-K7Q2`. Trùng thì sinh lại, tối đa 3 lần.
+5. **Số tiền cọc** = `deposit_amount` của mẫu xe, chụp lại vào đơn lúc tạo, cùng với `price_breakdown`.
+6. **Trạng thái đơn:**
+
+   ```
+   pending ──mock-payment(success)──▶ paid
+      │  └──mock-payment(failure)──▶ failed ──retry──▶ pending
+      └──quá expires_at (15 phút)──▶ cancelled   (xét khi đọc đơn, không cần job chạy nền)
+   ```
+
+   `mock-payment` cập nhật có điều kiện: `UPDATE orders SET status=… WHERE code=:code AND user_id=:uid AND status='pending' AND expires_at > now()`. Nếu không có dòng nào được cập nhật thì trả 409. Nhờ vậy bấm hai lần không thanh toán hai lần. `paid` và `cancelled` là trạng thái cuối. Đơn chuyển sang `cancelled` thì hoàn lại lượt voucher.
+
+7. **Trang kết quả** (`/dat-coc/ket-qua?code=`) lấy trạng thái từ `GET /orders/{code}`, không tin tham số trên URL.
+8. **"Xe của tôi" (F-40)** = các đơn `paid`. "Lịch bảo dưỡng tiếp theo" = lịch dịch vụ sắp tới nếu có, nếu không thì gợi ý `paid_at + 6 tháng`.
+
+**Đặt lịch (F-21, F-22)**
+
+- Không bắt buộc đăng nhập. Có cookie hợp lệ thì gắn `user_id` để lịch hiện trong F-41.
+- `modelSlug` phải là xe đang bán. Riêng lịch dịch vụ: `locationId` phải là xưởng dịch vụ trong tỉnh đã chọn, `services` chỉ chứa mã có trong cây dịch vụ cấu hình (ít nhất 1 mã), `odoKm` từ 0 đến 1.000.000.
+
+**Hỗ trợ (F-43)**
+
+- File đính kèm: tối đa 1 file, ≤ 5 MB, chỉ JPG, PNG hoặc PDF (kiểm tra cả đuôi file và magic bytes). Lưu vào volume `/data/uploads` với tên ngẫu nhiên.
+- Trạng thái `new → in_progress → closed`, chỉ admin đổi được.
+
+**Lead, liên hệ, nhận tin (F-04, F-44, F-02)**
+
+- Lưu `Lead` với `source` là đường dẫn trang gửi (frontend gửi kèm).
+- Nhận tin: upsert `Subscriber` theo email. Email đã đăng ký vẫn trả "thành công", để không lộ email nào đã có. Huỷ đăng ký thì ghi `unsubscribed_at` và lý do (F-42).
+
+### 6.9 Chống lạm dụng
+
+| Đối tượng                                                  | Giới hạn        | Khoá đếm    |
+| ---------------------------------------------------------- | --------------- | ----------- |
+| Đăng nhập                                                  | 5 lần / 15 phút | IP + email  |
+| Đăng ký                                                    | 3 lần / giờ     | IP          |
+| Quên mật khẩu                                              | 3 lần / giờ     | IP và email |
+| Form công khai (lead, lái thử, dịch vụ, liên hệ, nhận tin) | 5 lần / 10 phút | IP          |
+| Kiểm tra voucher                                           | 10 lần / phút   | userId      |
+| Tạo đơn, ticket                                            | 10 lần / giờ    | userId      |
+
+- Bộ đếm cửa sổ trượt nằm trong bộ nhớ process, nên Uvicorn chạy 1 worker. Nếu cần nhiều worker thì chuyển bộ đếm sang bảng Postgres.
+- IP lấy từ `X-Forwarded-For` do Caddy đặt. Chỉ tin header này khi request đến từ Caddy: Uvicorn chạy với `--proxy-headers --forwarded-allow-ips` là IP của container Caddy. Container API không publish cổng ra ngoài.
+- Vượt giới hạn: trả 429 `rateLimited` kèm `Retry-After`.
+- Form công khai có thêm một ô ẩn làm bẫy bot (honeypot, trường `website`). Ô đó có giá trị thì bỏ qua yêu cầu nhưng vẫn trả 201. SPEC §1.2 đã chốt không dùng reCAPTCHA thật.
+
+### 6.10 Migration, seed và triển khai
+
+- Migration bằng **Alembic** trong `backend/alembic/versions`, commit cùng code. Tạo bằng `uv run alembic revision --autogenerate -m "<tên>"`, đọc lại file sinh ra trước khi commit.
+- **Seed** (`uv run python -m app.seed`) chạy lại bao nhiêu lần cũng ra cùng kết quả (upsert):
+  - danh mục từ `data/catalog/*.json`;
+  - voucher demo: `VFDEMO5` giảm 5%, tối đa 20.000.000đ; `INTERN10M` giảm 10.000.000đ;
+  - 2 tài khoản: `demo@vfast.local` và `admin@vfast.local`. Mật khẩu lấy từ biến môi trường `SEED_DEMO_PASSWORD` và `SEED_ADMIN_PASSWORD`; thiếu biến thì không tạo tài khoản.
+- **Docker:** `backend/Dockerfile` dựa trên `python:3.12-slim` với uv, cài theo `uv.lock`, chép `app/`, `alembic/` và `data/catalog/` (build context là gốc repo). Chạy bằng user không phải root.
+- **Compose production** (`deploy/compose.yml`) thêm service `api`:
+  - image `ghcr.io/<repo>-api:<sha>`, `env_file: .env`, không publish cổng;
+  - volume `uploads:/data/uploads`;
+  - `depends_on: db (healthy)`;
+  - healthcheck `GET /api/v1/health`.
+- **Caddyfile:** thêm `handle /api/v1/* { reverse_proxy api:8000 }` trước `reverse_proxy app:3000`.
+- **Workflow:** build và đẩy thêm image `-api`. Job CI mới cho `backend/`: `ruff check`, `pytest` với service Postgres.
+- **`deploy.sh`**, theo thứ tự:
+  1. kéo image mới;
+  2. `docker compose run --rm api alembic upgrade head`; lỗi thì dừng, giữ bản cũ;
+  3. chạy seed;
+  4. đổi container `api`, đợi `/api/v1/health`;
+  5. đổi container `app` như hiện tại.
+- Next.js build không cần API hay DB (§6.1). `API_INTERNAL_URL=http://api:8000` chỉ đọc lúc chạy.
+
+### 6.11 Biến môi trường
+
+| Biến                                        | Dùng ở     | Bắt buộc | Ghi chú                                                                          |
+| ------------------------------------------- | ---------- | -------- | -------------------------------------------------------------------------------- |
+| `DATABASE_URL`                              | api        | Có       | Dạng `postgresql+psycopg://user:pass@db:5432/vinfast`                            |
+| `AUTH_SECRET`                               | api        | Có       | ≥ 32 byte. Production thiếu hoặc vẫn để giá trị mặc định thì API không khởi động |
+| `SITE_URL`                                  | api        | Có       | Origin hợp lệ để chống CSRF, và dùng để dựng link đặt lại mật khẩu               |
+| `ENV`                                       | api        | Có       | `development` / `production`                                                     |
+| `SEED_DEMO_PASSWORD`, `SEED_ADMIN_PASSWORD` | api (seed) | Không    |                                                                                  |
+| `UPLOAD_DIR`                                | api        | Không    | Mặc định `/data/uploads`                                                         |
+| `API_INTERNAL_URL`                          | app        | Có       | `http://api:8000` (compose) / `http://localhost:8000` (dev)                      |
+
+Next.js không còn cần `DATABASE_URL` hay `AUTH_SECRET`.
+
+### 6.12 Kiểm thử và nghiệm thu backend
+
+- **pytest:**
+  - `services/pricing` (đủ tổ hợp phiên bản, màu nâng cao, thuê pin, voucher % có trần);
+  - chuyển trạng thái đơn (kể cả chuyển không hợp lệ);
+  - schema (SĐT, CCCD, biển số, ngày quá khứ);
+  - API test qua TestClient với Postgres thật: đăng ký → đăng nhập → tạo đơn → thanh toán; xem đơn của người khác → 404; thanh toán hai lần → 409; sai `Origin` → 403.
+- **Kiểm thử tay theo SPEC §10 tiêu chí 3–5**, thêm: sửa giá trong request bằng DevTools thì đơn vẫn đúng giá; đổi mật khẩu thì phiên ở trình duyệt khác bị đăng xuất; đăng nhập sai 6 lần bị chặn.
+- Tài liệu API tự sinh ở `/api/v1/docs`. Chỉ bật khi `ENV != production`, hoặc chỉ admin xem được.
 
 ---
 
 ## 7. Yêu cầu phi chức năng
 
-| Mã    | Yêu cầu                                                                                                                                            |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NF-01 | Responsive 375 / 768 / 1024 / 1440px; mobile-first                                                                                                 |
-| NF-02 | Lighthouse Performance ≥ 85 (trang có 3D ≥ 70), SEO ≥ 90, A11y ≥ 90                                                                                |
-| NF-03 | LCP < 2.5s trên trang chủ; ảnh dạng `next/image` (AVIF/WebP), lazy-load                                                                            |
-| NF-04 | i18n: toàn bộ chuỗi UI trong `messages/{vi,en}.json`; dữ liệu xe có trường i18n; định dạng tiền `1.079.000.000 ₫` (vi) / `VND 1,079,000,000` (en)  |
-| NF-05 | Bảo mật: mật khẩu bcrypt, cookie session `httpOnly` `secure`, CSRF (Server Actions), rate-limit cho auth và form, CCCD lưu dạng che `********1234` |
-| NF-06 | A11y: điều hướng bằng bàn phím trong mega menu và stepper, `aria-*` cho tab/accordion, tương phản AA                                               |
-| NF-07 | SEO: metadata theo trang, OG image, sitemap.xml; **`noindex` trên môi trường deploy** (bài tập)                                                    |
-| NF-08 | Trình duyệt: Chrome, Edge, Safari, Firefox bản mới nhất; iOS Safari 16+                                                                            |
-| NF-09 | Mã nguồn: TypeScript strict, ESLint + Prettier, CI build pass                                                                                      |
+| Mã    | Yêu cầu                                                                                                                                                                      |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NF-01 | Responsive 375 / 768 / 1024 / 1440px; mobile-first                                                                                                                           |
+| NF-02 | Lighthouse Performance ≥ 85 (trang có 3D ≥ 70), SEO ≥ 90, A11y ≥ 90                                                                                                          |
+| NF-03 | LCP < 2.5s trên trang chủ; ảnh dạng `next/image` (AVIF/WebP), lazy-load                                                                                                      |
+| NF-04 | i18n: toàn bộ chuỗi UI trong `messages/{vi,en}.json`; dữ liệu xe có trường i18n; định dạng tiền `1.079.000.000 ₫` (vi) / `VND 1,079,000,000` (en)                            |
+| NF-05 | Bảo mật: mật khẩu bcrypt, cookie session `httpOnly` `secure`, CSRF (kiểm tra `Origin` + `SameSite=Lax`, §6.4), rate-limit cho auth và form, CCCD lưu dạng che `********1234` |
+| NF-06 | A11y: điều hướng bằng bàn phím trong mega menu và stepper, `aria-*` cho tab/accordion, tương phản AA                                                                         |
+| NF-07 | SEO: metadata theo trang, OG image, sitemap.xml; **`noindex` trên môi trường deploy** (bài tập)                                                                              |
+| NF-08 | Trình duyệt: Chrome, Edge, Safari, Firefox bản mới nhất; iOS Safari 16+                                                                                                      |
+| NF-09 | Mã nguồn: TypeScript strict, ESLint + Prettier; backend Python có type hint, `ruff`, `pytest`; CI pass                                                                       |
 
 ## 8. Nội dung & tài sản
 
