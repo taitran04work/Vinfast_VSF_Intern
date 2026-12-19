@@ -2,34 +2,50 @@
 
 Tài liệu này vừa là hướng dẫn chạy, vừa giải thích **vì sao** làm từng bước. Làm lần lượt; mỗi bước có phần "Kiểm tra" để biết đã đúng chưa trước khi đi tiếp.
 
+Thông số hiện tại:
+
+| Mục        | Giá trị                                                  |
+| ---------- | -------------------------------------------------------- |
+| VPS        | Azure, Ubuntu 24.04, 2 CPU, 4 GB RAM, IP `20.243.162.80` |
+| Tên miền   | `vfast.japaneast.cloudapp.azure.com`                     |
+| SSH        | user `azureuser`, alias `vinfast-vps`                    |
+| Thư mục    | `/opt/vinfast`                                           |
+| Image GHCR | `ghcr.io/taitran04work/vinfast-web:<commit-sha>`         |
+
 ## 1. Bức tranh tổng thể
 
 ```
- Trình duyệt ──HTTPS:443──► nginx (đã có sẵn trên VPS) ──HTTP──► 127.0.0.1:3100 ──► container "app" (Next.js)
-                              │ chứng chỉ Let's Encrypt (certbot)                      │
+ Trình duyệt ──HTTPS:443──► container "caddy" ──HTTP (mạng nội bộ Docker)──► container "app" (Next.js :3000)
+                              │ tự xin/gia hạn chứng chỉ Let's Encrypt                  │
                                                                                       ▼
                                                                          container "db" (PostgreSQL, không mở ra ngoài)
 
  git push ──► GitHub Actions: CI (lint, typecheck, build) ──► build image ──► GHCR ──SSH──► VPS: deploy.sh kéo image, khởi động lại
 ```
 
-| Khái niệm                 | Hiểu ngắn gọn                                                              | Trong dự án                                                        |
-| ------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| **Docker image**          | "Bản đóng gói" chứa sẵn Node, code đã build, chạy giống nhau ở mọi máy     | `Dockerfile` (multi-stage: cài deps → build → runtime gọn ~200 MB) |
-| **Container**             | Một image đang chạy                                                        | `app`, `db`                                                        |
-| **Docker Compose**        | File mô tả nhiều container chạy cùng nhau, mạng nội bộ, volume             | `deploy/compose.yml`                                               |
-| **Volume**                | Ổ dữ liệu nằm ngoài container, xoá container không mất dữ liệu             | `db-data` giữ dữ liệu Postgres                                     |
-| **Reverse proxy**         | Cửa ngõ nhận request từ Internet rồi chuyển vào app; lo HTTPS              | nginx (VPS đã có) hoặc Caddy                                       |
-| **HTTPS / Let's Encrypt** | Chứng chỉ miễn phí, xác minh bạn sở hữu tên miền qua cổng 80               | `certbot --nginx`                                                  |
-| **sslip.io**              | Tên miền miễn phí tự trỏ về IP: `20-243-162-80.sslip.io` → `20.243.162.80` | Không cần mua domain                                               |
-| **GHCR**                  | Kho chứa image của GitHub (ghcr.io)                                        | `ghcr.io/taitran04work/vinfast-web:<sha>`                          |
-| **GitHub Actions**        | Máy ảo của GitHub chạy theo file YAML mỗi khi push                         | `.github/workflows/ci.yml`, `deploy.yml`                           |
+| Khái niệm                 | Hiểu ngắn gọn                                                                 | Trong dự án                                                        |
+| ------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **Docker image**          | "Bản đóng gói" chứa sẵn Node, code đã build, chạy giống nhau ở mọi máy        | `Dockerfile` (multi-stage: cài deps → build → runtime gọn ~200 MB) |
+| **Container**             | Một image đang chạy                                                           | `app`, `db`, `caddy`                                               |
+| **Docker Compose**        | File mô tả nhiều container chạy cùng nhau, mạng nội bộ, volume                | `deploy/compose.yml`                                               |
+| **Volume**                | Ổ dữ liệu nằm ngoài container, xoá container không mất dữ liệu                | `db-data` (Postgres), `caddy-data` (chứng chỉ)                     |
+| **Reverse proxy**         | Cửa ngõ nhận request từ Internet rồi chuyển vào app; lo HTTPS                 | Caddy (`deploy/Caddyfile`)                                         |
+| **HTTPS / Let's Encrypt** | Chứng chỉ miễn phí, xác minh bạn sở hữu tên miền qua cổng 80                  | Caddy tự làm, không cần certbot                                    |
+| **DNS name label**        | Azure cho Public IP một tên miền miễn phí `<label>.<vùng>.cloudapp.azure.com` | `vfast` → `vfast.japaneast.cloudapp.azure.com`                     |
+| **GHCR**                  | Kho chứa image của GitHub (ghcr.io)                                           | `ghcr.io/taitran04work/vinfast-web:<sha>`                          |
+| **GitHub Actions**        | Máy ảo của GitHub chạy theo file YAML mỗi khi push                            | `.github/workflows/ci.yml`, `deploy.yml`                           |
 
-Vì sao app chỉ nghe ở `127.0.0.1:3100`? Để không ai vào thẳng app bằng HTTP không mã hoá; mọi truy cập phải qua reverse proxy có HTTPS. Postgres thì không mở cổng nào ra ngoài.
+Một cổng chỉ do một tiến trình giữ. Caddy giữ 80/443; app chỉ nghe ở `127.0.0.1:3100` (để health check bằng `curl` trong máy) và Caddy gọi app qua mạng nội bộ của Compose bằng tên `app:3000`. Postgres không mở cổng nào ra ngoài.
 
-## 2. Mở cổng trên Azure (Network Security Group)
+## 2. Tên miền và tường lửa trên Azure
 
-Azure có tường lửa riêng ngoài VPS. Vào **Azure Portal → Virtual machine → Networking → Inbound port rules**, cần có:
+**Tên miền:** Azure Portal → Public IP address của VM → **Configuration** → **DNS name label** = `vfast` → Save. Kiểm tra trên máy bạn:
+
+```bash
+nslookup vfast.japaneast.cloudapp.azure.com     # phải ra 20.243.162.80
+```
+
+**Tường lửa (Network Security Group):** VM → **Networking → Inbound port rules**:
 
 | Cổng | Dùng cho                      | Nguồn nên cho phép                 |
 | ---- | ----------------------------- | ---------------------------------- |
@@ -37,106 +53,119 @@ Azure có tường lửa riêng ngoài VPS. Vào **Azure Portal → Virtual mach
 | 80   | HTTP + Let's Encrypt xác minh | Any                                |
 | 443  | HTTPS                         | Any                                |
 
-**Kiểm tra** (trên máy bạn): `ssh <user>@20.243.162.80 'echo ok'` in ra `ok`.
+## 3. SSH vào VPS bằng file `.pem`
 
-## 3. SSH vào VPS
+Azure cho tải private key (`.pem`) lúc tạo VM. Cất vào `~/.ssh` và khoá quyền đọc, vì SSH từ chối key mà người khác đọc được (`UNPROTECTED PRIVATE KEY FILE`):
 
 ```bash
-ssh <user>@20.243.162.80
+# Git Bash
+cp ~/Downloads/ppp_key.pem ~/.ssh/vinfast-vps.pem
+chmod 600 ~/.ssh/vinfast-vps.pem
 ```
 
-- `<user>` là tên đăng nhập lúc tạo VM (Azure hay dùng `azureuser`, nhưng có thể khác).
-- `Permission denied (publickey)`: sai user hoặc key `~/.ssh/id_ed25519.pub` của máy này chưa có trong `~/.ssh/authorized_keys` trên VPS. Thêm key: Azure Portal → VM → **Reset password** → chế độ "Reset SSH public key", dán nội dung file `.pub`.
-- Gợi ý: tạo alias trong `~/.ssh/config` để gõ `ssh vinfast-vps`:
+```powershell
+# PowerShell: chmod không có tác dụng trên NTFS, dùng icacls
+icacls "$env:USERPROFILE\.ssh\vinfast-vps.pem" /inheritance:r /grant:r "$($env:USERNAME):R"
+```
+
+Thêm alias vào `~/.ssh/config` để chỉ cần gõ `ssh vinfast-vps` (scp và các lệnh khác cũng dùng được alias):
 
 ```
 Host vinfast-vps
   HostName 20.243.162.80
-  User <user>
-  IdentityFile ~/.ssh/id_ed25519
+  User azureuser
+  IdentityFile ~/.ssh/vinfast-vps.pem
+  IdentitiesOnly yes          # chỉ thử đúng key này, tránh "Too many authentication failures"
+  ServerAliveInterval 60      # giữ kết nối khi ngồi yên
 ```
 
-## 4. Xem hiện trạng VPS (chỉ đọc, không thay đổi gì)
+**Kiểm tra:** `ssh vinfast-vps 'echo ok'` in ra `ok`.
+
+## 4. Xem hiện trạng VPS (chỉ đọc)
 
 ```bash
-lsb_release -ds                 # phiên bản Ubuntu
-nproc; free -h; df -h /          # CPU, RAM, ổ đĩa
-docker --version                 # đã có Docker chưa
-sudo ss -ltnp '( sport = :80 or sport = :443 or sport = :3100 )'   # ai đang giữ cổng 80/443/3100
-ls /etc/nginx/sites-enabled/     # nginx đang phục vụ những site nào
+lsb_release -ds; nproc; free -h; df -h /       # Ubuntu, CPU, RAM, ổ đĩa
+docker --version; docker compose version       # đã có Docker chưa
+sudo ss -ltnp '( sport = :80 or sport = :443 or sport = :3100 )'   # ai đang giữ cổng
+docker ps --format '{{.Names}}\t{{.Ports}}'     # container nào đang chạy
 ```
 
-Ghi lại kết quả: quyết định dùng nginx sẵn có hay Caddy, và cổng 3100 có trống không.
+Nếu cổng 80/443 đã có chương trình khác giữ (một project cũ chẳng hạn), Caddy của mình sẽ báo `port is already allocated`. Hoặc tắt project cũ (mục 5), hoặc đặt `USE_CADDY=false` và cấu hình proxy cũ trỏ vào `127.0.0.1:3100`.
 
-## 5. Chuẩn bị VPS một lần: `deploy/bootstrap.sh`
+## 5. Dọn project cũ đang giữ 80/443 (nếu có)
 
-Script làm 3 việc, chạy lại nhiều lần vẫn an toàn, **không động vào nginx**:
+Trên VPS này trước đây có project `chat22` (Caddy của nó giữ 80/443). Tắt nó nhưng **giữ dữ liệu**:
+
+```bash
+cd /opt/chat22
+docker compose -f docker-compose.prod.yml --env-file .env.production down   # dừng + xoá container, GIỮ volume
+crontab -l | sed 's|^\(.*chat22/scripts/backup_db.sh.*\)$|# \1|' | crontab -  # tắt cron backup của nó
+```
+
+- `down` không có `-v` thì volume (dữ liệu DB, chứng chỉ) vẫn còn: `docker volume ls`. Muốn bật lại: `up -d` cùng file.
+- Chỉ xoá hẳn khi chắc không cần: `down -v` rồi `sudo rm -rf /opt/chat22`.
+
+**Kiểm tra:** `sudo ss -ltnp '( sport = :80 or sport = :443 )'` không còn dòng nào.
+
+## 6. Chuẩn bị VPS một lần: `deploy/bootstrap.sh`
+
+Script làm 3 việc, chạy lại nhiều lần vẫn an toàn:
 
 1. Cài Docker Engine + Compose plugin từ repo chính thức (nếu chưa có).
-2. Tạo thư mục `/opt/vinfast` thuộc user của bạn.
-3. Tạo `/opt/vinfast/.env` với mật khẩu Postgres và `AUTH_SECRET` ngẫu nhiên (quyền `600`: chỉ bạn đọc được).
+2. Tạo thư mục `/opt/vinfast` thuộc user của bạn (deploy không cần `sudo`).
+3. Tạo `/opt/vinfast/.env` với mật khẩu Postgres và `AUTH_SECRET` ngẫu nhiên, `DOMAIN`, `USE_CADDY=true` (quyền `600`: chỉ bạn đọc được). Bí mật sinh ngay trên VPS, không đi qua máy khác.
 
 ```bash
 # trên máy bạn, trong thư mục dự án
-scp deploy/bootstrap.sh <user>@20.243.162.80:
-ssh <user>@20.243.162.80 'bash bootstrap.sh'
+scp deploy/bootstrap.sh vinfast-vps:
+ssh vinfast-vps 'DOMAIN=vfast.japaneast.cloudapp.azure.com bash bootstrap.sh'
 ```
 
-Sau đó **đăng xuất rồi SSH lại** để quyền nhóm `docker` có hiệu lực.
+Nếu script vừa thêm bạn vào nhóm `docker`, **đăng xuất rồi SSH lại** để có hiệu lực.
 
-**Kiểm tra:** `docker run --rm hello-world` chạy được không cần `sudo`; `cat /opt/vinfast/.env` có mật khẩu.
+**Kiểm tra:** `ssh vinfast-vps 'docker ps && grep -v PASSWORD /opt/vinfast/.env'`.
 
-## 6. Deploy tay lần đầu
+## 7. Deploy tay lần đầu
 
 Trước khi tự động hoá, deploy tay một lần để hiểu từng mảnh.
 
-### 6.1. Đưa image lên VPS
+### 7.1. Build image và đưa lên VPS
 
-Cách A, build trên máy bạn rồi gửi qua SSH (không cần GHCR):
-
-```bash
-docker build -t vinfast-web:manual --build-arg NEXT_PUBLIC_SITE_URL=https://20-243-162-80.sslip.io .
-docker save vinfast-web:manual | gzip | ssh <user>@20.243.162.80 'gunzip | docker load'
-```
-
-`docker save` xuất image ra một file tar; `docker load` nạp lại ở VPS. Không build trên VPS vì build Next.js tốn 2–3 GB RAM.
-
-### 6.2. Chép file cấu hình và chạy
+Build trên máy bạn rồi gửi qua SSH (chưa cần GHCR). Không build trên VPS vì build Next.js tốn 2–3 GB RAM.
 
 ```bash
-scp deploy/compose.yml deploy/Caddyfile deploy/deploy.sh <user>@20.243.162.80:/opt/vinfast/
-ssh <user>@20.243.162.80
-cd /opt/vinfast && chmod +x deploy.sh
-APP_IMAGE=vinfast-web:manual ./deploy.sh
+docker build -t vinfast-web:manual \
+  --build-arg NEXT_PUBLIC_SITE_URL=https://vfast.japaneast.cloudapp.azure.com \
+  --build-arg GIT_SHA=$(git rev-parse --short HEAD) .
+docker save vinfast-web:manual | gzip | ssh vinfast-vps 'gunzip | docker load'
 ```
 
-`deploy.sh` làm theo thứ tự: bật `db` và đợi healthy → (T-20: migrate) → đổi `app` sang image mới → gọi `/api/health` tối đa 60 giây → thành công thì ghi image vào `.deployed`; thất bại thì in log và **quay về image cũ**.
+- `NEXT_PUBLIC_*` được "nướng" vào bundle lúc build, nên đổi tên miền thì phải build lại.
+- `docker save` xuất image ra file tar; `| ssh ... docker load` nạp thẳng ở VPS, không cần file trung gian.
 
-`docker compose pull` sẽ báo lỗi vì `vinfast-web:manual` không có trên registry: lần đầu deploy tay, chạy thẳng `APP_IMAGE=vinfast-web:manual docker compose up -d` rồi `curl http://127.0.0.1:3100/api/health`.
-
-**Kiểm tra:** `docker compose ps` thấy `app` và `db` ở trạng thái `healthy`; `curl -s http://127.0.0.1:3100/api/health` trả `{"status":"ok",...}`.
-
-## 7. Đưa ra Internet với HTTPS
-
-### Cách 1: VPS đã có nginx (trường hợp của mình)
+### 7.2. Chép file cấu hình và chạy
 
 ```bash
-sudo cp /opt/vinfast/nginx-vinfast.conf /etc/nginx/sites-available/vinfast   # nhớ scp file này lên trước
-sudo sed -i 's/__DOMAIN__/20-243-162-80.sslip.io/; s/__APP_PORT__/3100/' /etc/nginx/sites-available/vinfast
-sudo ln -s /etc/nginx/sites-available/vinfast /etc/nginx/sites-enabled/
-sudo nginx -t                    # LUÔN kiểm tra cú pháp trước khi reload, sai thì site khác cũng chết
-sudo systemctl reload nginx      # reload: không ngắt kết nối đang có (khác restart)
-sudo apt-get install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d 20-243-162-80.sslip.io
+scp deploy/compose.yml deploy/Caddyfile deploy/deploy.sh vinfast-vps:/opt/vinfast/
+ssh vinfast-vps 'cd /opt/vinfast && chmod +x deploy.sh && APP_IMAGE=vinfast-web:manual ./deploy.sh'
 ```
 
-`server_name` khác nhau nên site mới không ảnh hưởng các site nginx đang chạy. Certbot xác minh tên miền qua cổng 80, rồi tự thêm khối `listen 443 ssl` và chuyển hướng HTTP → HTTPS; chứng chỉ tự gia hạn bằng systemd timer.
+`deploy.sh` làm theo thứ tự:
 
-### Cách 2: VPS trống
+1. Image từ registry (`ghcr.io/...`) thì `pull`; image build tay thì kiểm tra đã có trên máy.
+2. Bật `db`, đợi healthy. (T-20: chạy Prisma migrate ở đây.)
+3. `up -d` các container với image mới; có `USE_CADDY=true` nên bật cả Caddy.
+4. Gọi `/api/health` tối đa 60 giây. Thành công: ghi `APP_IMAGE` vào `.env` (để `docker compose ps`, `logs`... gõ tay biết image đang chạy) và thêm một dòng vào `.deploy-history`, dọn image cũ. Thất bại: in log và **quay về image trước** (giá trị `APP_IMAGE` cũ trong `.env`).
 
-Không cần nginx: `USE_CADDY=true APP_IMAGE=... ./deploy.sh`. Caddy chiếm 80/443 và tự xin chứng chỉ theo `DOMAIN` trong `.env`.
+**Kiểm tra:**
 
-**Kiểm tra:** mở `https://20-243-162-80.sslip.io`, có ổ khoá, thấy banner thực tập; `curl -I` có `x-robots-tag: noindex`.
+```bash
+ssh vinfast-vps 'cd /opt/vinfast && docker compose ps && docker compose logs --tail 20 caddy'
+curl -sI https://vfast.japaneast.cloudapp.azure.com | head -5     # HTTP/2 200, có x-robots-tag: noindex
+curl -s https://vfast.japaneast.cloudapp.azure.com/api/health     # {"status":"ok","version":"<sha>",...}
+```
+
+Log Caddy có `certificate obtained successfully` là đã có HTTPS. Mở trình duyệt thấy ổ khoá và banner thực tập.
 
 ## 8. Tự động hoá với GitHub Actions
 
@@ -144,20 +173,20 @@ Luồng trong `.github/workflows/deploy.yml` khi push nhánh `nguyenquoctoan0310
 
 1. **ci**: gọi lại `ci.yml` (format, i18n, lint, typecheck, build). Hỏng thì dừng, không deploy.
 2. **image**: build image, đẩy lên GHCR với tag là commit SHA (biết chính xác bản nào đang chạy) và `latest`.
-3. **deploy**: SSH vào VPS, chép `compose.yml`/`deploy.sh`, đăng nhập GHCR bằng token tạm của job, chạy `deploy.sh`, đăng xuất.
+3. **deploy**: SSH vào VPS, chép `compose.yml`/`Caddyfile`/`deploy.sh`, đăng nhập GHCR bằng token tạm của job, chạy `deploy.sh`, đăng xuất.
 4. Gọi `SITE_URL/api/health` qua HTTPS để chắc chắn người dùng thật vào được.
 
 ### 8.1. Tạo SSH key riêng cho deploy
 
-Không dùng key cá nhân của bạn: nếu lộ thì chỉ cần thu hồi key deploy.
+Không dùng key cá nhân (file `.pem`): nếu lộ thì chỉ cần thu hồi key deploy.
 
 ```bash
 ssh-keygen -t ed25519 -f ~/.ssh/vinfast_deploy -N "" -C "github-actions-deploy"
-ssh-copy-id -i ~/.ssh/vinfast_deploy.pub <user>@20.243.162.80
+cat ~/.ssh/vinfast_deploy.pub | ssh vinfast-vps 'cat >> ~/.ssh/authorized_keys'
 ssh-keyscan -t ed25519 20.243.162.80     # dòng in ra dùng cho VPS_KNOWN_HOSTS
 ```
 
-`VPS_KNOWN_HOSTS` để Actions chỉ tin đúng máy chủ của mình, chống bị lừa SSH vào máy giả mạo. Hãy đối chiếu dấu vân tay với lệnh chạy trên VPS: `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`.
+`VPS_KNOWN_HOSTS` để Actions chỉ tin đúng máy chủ của mình, chống bị lừa SSH vào máy giả mạo. Đối chiếu dấu vân tay với lệnh chạy trên VPS: `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`.
 
 ### 8.2. Khai báo secrets và variables
 
@@ -166,34 +195,37 @@ Repo → **Settings → Secrets and variables → Actions**. Cần quyền **adm
 | Loại     | Tên               | Giá trị                                                 |
 | -------- | ----------------- | ------------------------------------------------------- |
 | Secret   | `VPS_HOST`        | `20.243.162.80`                                         |
-| Secret   | `VPS_USER`        | user SSH                                                |
+| Secret   | `VPS_USER`        | `azureuser`                                             |
 | Secret   | `VPS_SSH_KEY`     | nội dung file `~/.ssh/vinfast_deploy` (key **private**) |
 | Secret   | `VPS_KNOWN_HOSTS` | dòng in ra từ `ssh-keyscan`                             |
-| Variable | `SITE_URL`        | `https://20-243-162-80.sslip.io`                        |
-| Variable | `USE_CADDY`       | `false` (đang dùng nginx)                               |
+| Variable | `SITE_URL`        | `https://vfast.japaneast.cloudapp.azure.com`            |
 
-Secret bị che trong log và không đọc lại được; variable thì xem được, dùng cho giá trị không bí mật.
+Secret bị che trong log và không đọc lại được; variable thì xem được, dùng cho giá trị không bí mật. Bật/tắt Caddy nằm trong `/opt/vinfast/.env`, không phải trên GitHub.
 
-**Kiểm tra:** push một commit, mở tab **Actions** xem 3 job xanh, rồi `curl https://20-243-162-80.sslip.io/api/health` thấy `version` đúng SHA vừa push.
+**Kiểm tra:** push một commit, mở tab **Actions** xem 3 job xanh, rồi `curl https://vfast.japaneast.cloudapp.azure.com/api/health` thấy `version` đúng SHA vừa push.
 
 ## 9. Vận hành hằng ngày
 
 ```bash
+ssh vinfast-vps
 cd /opt/vinfast
 docker compose ps                         # trạng thái
-docker compose logs -f --tail 100 app     # xem log app
-cat .deployed                             # image đang chạy
+docker compose logs -f --tail 100 app     # xem log app (Ctrl+C để thoát)
+docker compose logs --tail 50 caddy       # log HTTPS / proxy
+grep APP_IMAGE .env; cat .deploy-history   # image đang chạy, lịch sử deploy
 APP_IMAGE=ghcr.io/taitran04work/vinfast-web:<sha-cũ> ./deploy.sh    # rollback về bản trước
 docker compose exec db pg_dump -U vinfast vinfast | gzip > backup-$(date +%F).sql.gz   # sao lưu DB
 ```
 
 ## 10. Lỗi hay gặp
 
-| Triệu chứng                         | Nguyên nhân thường gặp                                                         |
-| ----------------------------------- | ------------------------------------------------------------------------------ |
-| `Connection timed out` khi SSH      | VM đang tắt hoặc NSG chưa mở cổng 22 cho IP của bạn                            |
-| `Permission denied (publickey)`     | Sai user, hoặc public key chưa có trong `authorized_keys`                      |
-| Certbot báo lỗi xác minh            | NSG chưa mở cổng 80, hoặc tên miền không trỏ đúng IP                           |
-| `502 Bad Gateway`                   | nginx chạy nhưng app chưa lên: `docker compose ps`, `docker compose logs app`  |
-| Health check thất bại trong Actions | Xem log job "Chạy deploy.sh"; `deploy.sh` đã tự quay về image cũ               |
-| `denied` khi kéo image từ GHCR      | Workflow thiếu `packages: write`, hoặc chạy tay mà chưa `docker login ghcr.io` |
+| Triệu chứng                            | Nguyên nhân thường gặp                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| `Connection timed out` khi SSH         | VM đang tắt hoặc NSG chưa mở cổng 22 cho IP của bạn                                  |
+| `Permission denied (publickey)`        | Sai user, sai file key, hoặc public key chưa có trong `authorized_keys`              |
+| `UNPROTECTED PRIVATE KEY FILE`         | File `.pem` cho người khác đọc: `chmod 600` / `icacls` như mục 3                     |
+| `port is already allocated`            | Có chương trình khác giữ 80/443: xem mục 4, 5                                        |
+| Trình duyệt báo chứng chỉ không hợp lệ | Caddy chưa xin được: NSG chưa mở cổng 80, hoặc DNS chưa trỏ đúng IP; xem log `caddy` |
+| `502 Bad Gateway`                      | Caddy chạy nhưng app chưa lên: `docker compose ps`, `docker compose logs app`        |
+| Health check thất bại trong Actions    | Xem log job "Chạy deploy.sh"; `deploy.sh` đã tự quay về image cũ                     |
+| `denied` khi kéo image từ GHCR         | Workflow thiếu `packages: write`, hoặc chạy tay mà chưa `docker login ghcr.io`       |

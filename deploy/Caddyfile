@@ -1,4 +1,5 @@
-# Caddy tự xin và gia hạn chứng chỉ Let's Encrypt cho $DOMAIN (vd. 20-243-162-80.sslip.io)
+# Caddy tự xin và gia hạn chứng chỉ Let's Encrypt cho $DOMAIN (vd. vfast.japaneast.cloudapp.azure.com)
+# Cổng 80 phải mở trên Azure NSG để Let's Encrypt xác minh; Caddy tự chuyển HTTP -> HTTPS
 {$DOMAIN} {
 	encode zstd gzip
 	reverse_proxy app:3000

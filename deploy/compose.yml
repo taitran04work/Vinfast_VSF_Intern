@@ -1,6 +1,6 @@
 # Production trên VPS (thư mục /opt/vinfast). Workflow deploy chép file này lên rồi chạy deploy.sh.
-#   docker compose up -d                    -> app + db, app chỉ nghe ở 127.0.0.1:${APP_PORT} (nginx sẵn có proxy vào)
-#   docker compose --profile caddy up -d    -> thêm Caddy chiếm 80/443, tự lấy HTTPS (khi VPS chưa có web server)
+#   docker compose --profile caddy up -d    -> app + db + Caddy giữ 80/443, tự lấy HTTPS cho $DOMAIN (mặc định, USE_CADDY=true)
+#   docker compose up -d                    -> chỉ app + db, app nghe ở 127.0.0.1:${APP_PORT} (khi đã có reverse proxy khác)
 name: vinfast
 
 services:

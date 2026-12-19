@@ -3,7 +3,7 @@ name: Deploy
 # Push lên nhánh deploy -> kiểm tra (CI) -> build image đẩy lên GHCR -> SSH vào VPS chạy deploy/deploy.sh.
 # Cấu hình cần có (Settings > Secrets and variables > Actions), xem docs/DEPLOY.md:
 #   secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_KNOWN_HOSTS (tuỳ chọn: VPS_PORT)
-#   variables: SITE_URL (vd. https://20-243-162-80.sslip.io), USE_CADDY ("true" nếu VPS không có nginx)
+#   variables: SITE_URL (vd. https://vfast.japaneast.cloudapp.azure.com). Bật/tắt Caddy nằm trong /opt/vinfast/.env
 on:
   push:
     branches: [nguyenquoctoan0310] # đổi thành main khi nhóm gộp code
@@ -81,7 +81,7 @@ jobs:
         run: |
           # Token GHCR chỉ sống trong job này; đăng xuất ngay sau khi kéo image
           ssh vps "docker login ghcr.io -u '${{ github.actor }}' --password-stdin" <<< "${{ secrets.GITHUB_TOKEN }}"
-          ssh vps "chmod +x /opt/vinfast/deploy.sh && APP_IMAGE='${{ env.IMAGE }}:${{ github.sha }}' USE_CADDY='${{ vars.USE_CADDY }}' /opt/vinfast/deploy.sh" \
+          ssh vps "chmod +x /opt/vinfast/deploy.sh && APP_IMAGE='${{ env.IMAGE }}:${{ github.sha }}' /opt/vinfast/deploy.sh" \
             || { ssh vps 'docker logout ghcr.io'; exit 1; }
           ssh vps 'docker logout ghcr.io'
 

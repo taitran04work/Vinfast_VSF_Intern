@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Chuẩn bị VPS Ubuntu một lần: Docker + thư mục /opt/vinfast + file .env có mật khẩu ngẫu nhiên.
-# Không đụng tới nginx/web server đang chạy. Chạy lại nhiều lần vẫn an toàn.
-#   scp deploy/bootstrap.sh user@vps: && ssh user@vps 'bash bootstrap.sh'
+# Không đụng tới web server đang chạy. Chạy lại nhiều lần vẫn an toàn (giữ .env đã có).
+#   scp deploy/bootstrap.sh vinfast-vps: && ssh vinfast-vps 'DOMAIN=vfast.japaneast.cloudapp.azure.com bash bootstrap.sh'
+# Không truyền DOMAIN thì dùng <ip-gạch-ngang>.sslip.io.
 set -euo pipefail
 
 APP_DIR=/opt/vinfast
@@ -31,13 +32,17 @@ sudo chown "$USER":"$USER" "$APP_DIR"
 
 if [ ! -f "$APP_DIR/.env" ]; then
   echo "==> Tạo $APP_DIR/.env với mật khẩu ngẫu nhiên"
-  IP=$(curl -fsS https://api.ipify.org || hostname -I | awk '{print $1}')
+  if [ -z "${DOMAIN:-}" ]; then
+    IP=$(curl -fsS https://api.ipify.org || hostname -I | awk '{print $1}')
+    DOMAIN=${IP//./-}.sslip.io
+  fi
   cat >"$APP_DIR/.env" <<ENV
 POSTGRES_USER=vinfast
 POSTGRES_PASSWORD=$(openssl rand -hex 24)
 POSTGRES_DB=vinfast
 AUTH_SECRET=$(openssl rand -base64 32)
-DOMAIN=${IP//./-}.sslip.io
+DOMAIN=$DOMAIN
+USE_CADDY=true
 APP_PORT=3100
 ENV
   chmod 600 "$APP_DIR/.env"
