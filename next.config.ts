@@ -24,6 +24,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    // Dev: chuyển /api/v1/* sang FastAPI (backend/) để trình duyệt gọi cùng origin, cookie hoạt động như
+    // production. Production do Caddy chuyển /api/v1/* sang service api (SPEC §6.1, §6.3).
+    if (process.env.NODE_ENV !== "development") return [];
+    const api = process.env.API_INTERNAL_URL ?? "http://localhost:8000";
+    return [{ source: "/api/v1/:path*", destination: `${api}/api/v1/:path*` }];
+  },
   // Chặn index cả với file không phải HTML (ảnh, PDF...) bằng header, bổ sung cho meta robots
   async headers() {
     return allowIndexing

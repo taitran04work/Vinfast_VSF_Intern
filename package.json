@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "i18n:check": "node scripts/check-messages.mjs",
     "assets:fetch": "node scripts/fetch-assets.mjs",
-    "models:optimize": "node scripts/optimize-models.mjs"
+    "models:optimize": "node scripts/optimize-models.mjs",
+    "api:types": "npx --yes openapi-typescript@7 http://localhost:8000/api/v1/openapi.json -o src/lib/api/schema.d.ts && prettier --write src/lib/api/schema.d.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

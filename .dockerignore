@@ -13,3 +13,5 @@ Dockerfile
 npm-debug.log*
 coverage
 .claude
+# API Python có image riêng (backend/Dockerfile)
+backend

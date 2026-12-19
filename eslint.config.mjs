@@ -8,7 +8,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Tắt các rule định dạng trùng với Prettier
   prettier,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".claude/**"]),
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".claude/**", "backend/**"]),
 ]);
 
 export default eslintConfig;

@@ -1,0 +1,11 @@
+# Dùng cho `docker build -f backend/Dockerfile .` (BuildKit đọc file <Dockerfile>.dockerignore cạnh Dockerfile).
+# Chỉ cho phép những gì image API cần; mọi thứ khác (node_modules, .next, public...) bị loại.
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/alembic.ini
+!backend/alembic/
+!backend/app/
+!data/catalog/
+**/__pycache__
+**/*.pyc

@@ -48,3 +48,10 @@ next-env.d.ts
 
 # file goc model 3D (tai tu Sketchfab, nang, khong commit) - xem scripts/optimize-models.mjs
 /assets-src/
+
+# backend Python (FastAPI)
+/backend/.venv/
+/backend/.uploads/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
