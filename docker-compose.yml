@@ -1,0 +1,36 @@
+# Môi trường dev:
+#   docker compose up -d db          -> chỉ chạy PostgreSQL (cổng host mặc định 5434, đổi bằng DB_PORT), app chạy bằng `npm run dev`
+#   docker compose --profile app up  -> chạy thử image production + DB
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vinfast
+      POSTGRES_PASSWORD: vinfast
+      POSTGRES_DB: vinfast
+    ports:
+      - "${DB_PORT:-5434}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vinfast -d vinfast"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    profiles: ["app"]
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://vinfast:vinfast@db:5432/vinfast
+      AUTH_SECRET: ${AUTH_SECRET:-dev-only-secret-change-me}
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

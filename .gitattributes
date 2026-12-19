@@ -1,0 +1,10 @@
+# Thống nhất LF cho cả team (Windows/macOS/Linux)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.avif binary
+*.glb binary
+*.hdr binary
+*.ico binary
+*.pdf binary

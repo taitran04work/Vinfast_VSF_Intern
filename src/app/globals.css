@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Design tokens đầy đủ được thêm ở T-02 */
+body {
+  color: #3c3c3c;
+  background: #ffffff;
+}
