@@ -40,6 +40,29 @@ docker compose --profile app up --build   # app + db, http://localhost:3000
 
 Image dùng output `standalone` của Next.js, chạy bằng user không phải root.
 
+## Skill cho Claude Code (tuỳ chọn)
+
+Dự án dùng 3 bộ skill, cài cục bộ vào `.claude/skills/` (đã nằm trong `.gitignore`, không commit):
+
+| Skill                                                                                           | Dùng cho                                                           |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills)                               | Animation GSAP, ScrollTrigger, `useGSAP` trong React/Next.js       |
+| [viettranx/3dviz-pro-max](https://github.com/viettranx/3dviz-pro-max)                           | Kiến thức dựng cảnh 3D: ánh sáng, chất liệu, rig camera, checklist |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Checklist UX, khả năng truy cập, hướng dẫn theo stack              |
+
+```bash
+git clone --depth 1 https://github.com/greensock/gsap-skills /tmp/gsap-skills
+git clone --depth 1 --no-checkout https://github.com/viettranx/3dviz-pro-max /tmp/3dviz
+git -C /tmp/3dviz sparse-checkout set --no-cone /skills/3dviz-pro-max/ && git -C /tmp/3dviz checkout main
+git clone --depth 1 https://github.com/nextlevelbuilder/ui-ux-pro-max-skill /tmp/uiux
+mkdir -p .claude/skills
+cp -r /tmp/gsap-skills/skills/gsap-* /tmp/3dviz/skills/3dviz-pro-max /tmp/uiux/.claude/skills/ui-ux-pro-max .claude/skills/
+```
+
+Trên Windows, repo 3dviz-pro-max có đường dẫn quá dài nên bắt buộc dùng sparse-checkout như trên. Script của skill cần Python 3.
+
+> **Lưu ý:** dự án clone thương hiệu có sẵn. Token trong `src/app/globals.css` là nguồn chuẩn. Không dùng lệnh `--design-system` của ui-ux-pro-max để thay màu/font.
+
 ## Quy trình làm việc
 
 - Branch `feat/T-xx-ten-ngan` → Pull Request → 1 người review → squash merge vào `main`.

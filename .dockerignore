@@ -12,3 +12,4 @@ docker-compose*.yml
 Dockerfile
 npm-debug.log*
 coverage
+.claude

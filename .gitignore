@@ -42,3 +42,6 @@ next-env.d.ts
 
 # allow env template
 !.env.example
+
+# Skill Claude Code cài cục bộ (xem README > Skill cho Claude Code)
+/.claude/skills/
