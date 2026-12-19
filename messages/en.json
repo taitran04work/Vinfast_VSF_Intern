@@ -436,5 +436,17 @@
         "consentRequired": "Please accept the policy so VinFast can contact you."
       }
     }
+  },
+  "Content": {
+    "toc": "Contents",
+    "support": {
+      "title": "Support",
+      "customerService": "Customer service",
+      "hotline": "{phone} - Option 1",
+      "speakUp": "Speak-up hotline",
+      "shortcuts": "Service shortcuts",
+      "booking": "Book a service",
+      "locations": "Find showrooms & chargers"
+    }
   }
 }

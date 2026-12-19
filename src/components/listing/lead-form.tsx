@@ -159,7 +159,7 @@ export function LeadForm({
                 label={t.rich("consent", {
                   link: (chunks) => (
                     <Link
-                      href="/chinh-sach-bao-mat"
+                      href="/dieu-khoan#bao-ve-du-lieu"
                       className="font-medium text-brand hover:underline"
                     >
                       {chunks}

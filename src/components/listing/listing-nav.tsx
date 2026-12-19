@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { cn } from "@/lib/utils";
 
 export type ListingNavItem = { id: string; key: "products" | "about" | "support" | "process" };
@@ -13,34 +14,8 @@ export type ListingNavItem = { id: string; key: "products" | "about" | "support"
  */
 export function ListingNav({ items }: { items: ListingNavItem[] }) {
   const t = useTranslations("Listing.nav");
-  const [active, setActive] = useState(items[0].id);
-
-  useEffect(() => {
-    // Section đang xem = section cuối cùng có mép trên đã qua mốc 35% màn hình. Tính theo vị trí cuộn
-    // (không dùng IntersectionObserver) để vẫn đúng khi nhảy thẳng qua nhiều section, vd. tới form báo giá.
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const mark = window.innerHeight * 0.35;
-      let current = items[0].id;
-      for (const i of items) {
-        const el = document.getElementById(i.id);
-        if (el && el.getBoundingClientRect().top <= mark) current = i.id;
-      }
-      setActive(current);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [items]);
+  const ids = useMemo(() => items.map((i) => i.id), [items]);
+  const active = useScrollSpy(ids);
 
   return (
     <nav

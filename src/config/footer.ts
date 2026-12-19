@@ -21,12 +21,12 @@ export const footerGroups: FooterGroup[] = [
   {
     key: "policies",
     items: [
-      { key: "privacy", href: "/chinh-sach-bao-mat" },
+      { key: "privacy", href: "/dieu-khoan#bao-ve-du-lieu" },
       { key: "shipping", href: "/dieu-khoan#van-chuyen" },
       { key: "returns", href: "/dieu-khoan#doi-tra" },
       { key: "disclaimer", href: "/dieu-khoan#mien-tru" },
       { key: "depositTerms", href: "/dieu-khoan#dat-coc" },
-      { key: "contracts", href: "/dieu-khoan#hop-dong" },
+      { key: "contracts", href: "/dieu-khoan#dieu-khoan-dieu-kien" },
       { key: "complaints", href: "/dieu-khoan#khieu-nai" },
     ],
   },

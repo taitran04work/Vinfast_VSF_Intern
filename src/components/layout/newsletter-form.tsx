@@ -67,7 +67,7 @@ export function NewsletterForm() {
       <p className="text-center text-xs text-white/90">
         {t.rich("consent", {
           link: (chunks) => (
-            <Link href="/chinh-sach-bao-mat" className="font-bold hover:underline">
+            <Link href="/dieu-khoan#bao-ve-du-lieu" className="font-bold hover:underline">
               {chunks}
             </Link>
           ),

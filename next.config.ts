@@ -1,13 +1,29 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 import createNextIntlPlugin from "next-intl/plugin";
 import { allowIndexing } from "./src/lib/site";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+// Nội dung tĩnh (hậu mãi, pin & trạm sạc, giới thiệu, pháp lý) viết bằng MDX trong src/content.
+// Turbopack chỉ nhận plugin dạng tên gói (chuỗi), xem docs/app/guides/mdx.md
+const withMDX = createMDX({ options: { remarkPlugins: ["remark-gfm"] } });
 
 const nextConfig: NextConfig = {
   // Gói tối thiểu cho Docker (.next/standalone), xem Dockerfile
   output: "standalone",
   poweredByHeader: false,
+  // Trang nội dung đọc file .mdx bằng fs để dựng mục lục: đưa src/content vào gói standalone
+  outputFileTracingIncludes: { "/[locale]/**": ["./src/content/**/*.mdx"] },
+  async redirects() {
+    // Site gốc gộp chính sách bảo vệ dữ liệu vào trang pháp lý; giữ route trong SPEC §2 #21
+    return [
+      {
+        source: "/:locale(vi|en)/chinh-sach-bao-mat",
+        destination: "/:locale/dieu-khoan#bao-ve-du-lieu",
+        permanent: true,
+      },
+    ];
+  },
   // Chặn index cả với file không phải HTML (ảnh, PDF...) bằng header, bổ sung cho meta robots
   async headers() {
     return allowIndexing
@@ -34,4 +50,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+export default withNextIntl(withMDX(nextConfig));

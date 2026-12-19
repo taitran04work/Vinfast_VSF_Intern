@@ -436,5 +436,17 @@
         "consentRequired": "Vui lòng đồng ý với chính sách để VinFast liên hệ tư vấn."
       }
     }
+  },
+  "Content": {
+    "toc": "Mục lục",
+    "support": {
+      "title": "Thông tin hỗ trợ",
+      "customerService": "Dịch vụ khách hàng",
+      "hotline": "{phone} - Nhánh 1",
+      "speakUp": "Speak-up hotline",
+      "shortcuts": "Lối tắt dịch vụ",
+      "booking": "Đặt lịch dịch vụ",
+      "locations": "Tìm showroom & trạm sạc"
+    }
   }
 }
