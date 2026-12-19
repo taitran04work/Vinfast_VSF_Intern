@@ -96,13 +96,45 @@
     }
   },
   "Footer": {
-    "about": "Về VinFast",
-    "news": "Tin tức",
-    "showrooms": "Showroom & Đại lý",
-    "policies": "Chính sách",
-    "contact": "Liên hệ",
-    "newsletter": "Đăng ký nhận tin",
-    "copyright": "© {year} VinFast Web Clone — dự án thực tập."
+    "title": "Chân trang",
+    "links": {
+      "aboutVinfast": "Về VinFast",
+      "aboutVingroup": "Về Vingroup",
+      "news": "Tin tức",
+      "newsCompany": "Công ty",
+      "newsCars": "Ô tô điện",
+      "newsScooters": "Xe máy điện",
+      "showrooms": "Showroom & Đại lý",
+      "policies": "Điều khoản chính sách",
+      "privacy": "Chính sách bảo vệ dữ liệu cá nhân",
+      "shipping": "Chính sách vận chuyển",
+      "returns": "Chính sách đổi trả",
+      "disclaimer": "Miễn trừ trách nhiệm",
+      "depositTerms": "Điều khoản ký kết thỏa thuận đặt cọc mua Ô tô VinFast",
+      "contracts": "Hợp đồng và chính sách",
+      "complaints": "Quy trình tiếp nhận, phản hồi và giải quyết khiếu nại của khách hàng",
+      "careers": "Cơ hội nghề nghiệp"
+    },
+    "customerService": "Dịch vụ khách hàng",
+    "hotlineBranch": "{phone} - Nhánh 1",
+    "speakUp": "Speak-up hotline",
+    "connect": "Kết nối với VinFast",
+    "ecosystem": "Hệ sinh thái",
+    "cloneNotice": "Bản sao giao diện phục vụ bài tập thực tập, không phải website chính thức của VinFast. Thông tin liên hệ dẫn tới kênh chính thức của VinFast.",
+    "rights": "VinFast. All rights reserved.",
+    "copyright": "© Copyright {year}",
+    "opensInNewTab": "(mở tab mới)",
+    "newsletter": {
+      "title": "Đăng ký nhận thông tin",
+      "body": "Đăng ký nhận thông tin chương trình khuyến mãi, dịch vụ VinFast.",
+      "emailLabel": "Email nhận tin",
+      "placeholder": "Nhập email của bạn",
+      "submit": "Đăng ký",
+      "consent": "Bằng cách đăng ký, Quý khách xác nhận đã đọc, hiểu và đồng ý với <link>Chính sách Quyền riêng tư</link> của VinFast.",
+      "invalidEmail": "Email chưa đúng định dạng, ví dụ: ten@gmail.com.",
+      "success": "Đăng ký thành công. Cảm ơn Quý khách!",
+      "error": "Chưa gửi được, vui lòng thử lại sau ít phút."
+    }
   },
   "Home": {
     "placeholderTitle": "VinFast Web Clone 3D",

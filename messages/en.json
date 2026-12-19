@@ -96,13 +96,45 @@
     }
   },
   "Footer": {
-    "about": "About VinFast",
-    "news": "News",
-    "showrooms": "Showrooms & dealers",
-    "policies": "Policies",
-    "contact": "Contact",
-    "newsletter": "Subscribe to our newsletter",
-    "copyright": "© {year} VinFast Web Clone — internship project."
+    "title": "Footer",
+    "links": {
+      "aboutVinfast": "About VinFast",
+      "aboutVingroup": "About Vingroup",
+      "news": "News",
+      "newsCompany": "Company",
+      "newsCars": "Electric cars",
+      "newsScooters": "Electric scooters",
+      "showrooms": "Showrooms & dealers",
+      "policies": "Terms & policies",
+      "privacy": "Personal data protection policy",
+      "shipping": "Shipping policy",
+      "returns": "Return policy",
+      "disclaimer": "Disclaimer",
+      "depositTerms": "Terms for VinFast car deposit agreements",
+      "contracts": "Contracts and policies",
+      "complaints": "Customer complaint handling process",
+      "careers": "Careers"
+    },
+    "customerService": "Customer service",
+    "hotlineBranch": "{phone} - Option 1",
+    "speakUp": "Speak-up hotline",
+    "connect": "Connect with VinFast",
+    "ecosystem": "Ecosystem",
+    "cloneNotice": "A UI clone built for an internship assignment, not VinFast's official website. Contact details lead to VinFast's official channels.",
+    "rights": "VinFast. All rights reserved.",
+    "copyright": "© Copyright {year}",
+    "opensInNewTab": "(opens in a new tab)",
+    "newsletter": {
+      "title": "Stay updated",
+      "body": "Sign up for VinFast promotions and service news.",
+      "emailLabel": "Email for news",
+      "placeholder": "Enter your email",
+      "submit": "Sign up",
+      "consent": "By signing up, you confirm that you have read, understood and agree to VinFast's <link>Privacy Policy</link>.",
+      "invalidEmail": "Please enter a valid email, e.g. name@gmail.com.",
+      "success": "You're signed up. Thank you!",
+      "error": "We couldn't send that. Please try again in a few minutes."
+    }
   },
   "Home": {
     "placeholderTitle": "VinFast Web Clone 3D",

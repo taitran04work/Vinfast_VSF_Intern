@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   // Gói tối thiểu cho Docker (.next/standalone), xem Dockerfile
   output: "standalone",
   poweredByHeader: false,
+  images: {
+    // Ảnh lấy tạm từ CDN của VinFast; T-11 sẽ tải về public/images rồi bỏ dòng này
+    remotePatterns: [new URL("https://static-cms-prod.vinfastauto.com/**")],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
