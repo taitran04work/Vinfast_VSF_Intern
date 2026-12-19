@@ -290,15 +290,14 @@ Color(id, modelId, slug, name, hex, tier[basic|premium], surcharge, imageUrl, ty
 BatteryOption(id, modelId, kind[included|rental], priceDelta, note)
 Province(code PK, name)                     Ward(code PK, provinceCode, name)
 Location(id, slug UNIQUE, type[10 loại F-23], name, address, provinceCode, wardCode?, lat, lng, phone?, openHours?)
-FeeConfig(provinceCode PK, registrationTaxPct, plateFee, inspectionFee, roadFee, insuranceFee)
-LoanConfig(bankId PK, name, rate, maxTermMonths, maxLtvPct)
+# FeeConfig, LoanConfig: chỉ là file danh mục cho công cụ dự toán (F-25, F-26) chạy ở client, không có bảng
 
 # Giao dịch
 User(id, name, email UNIQUE (lưu chữ thường), phone?, birthDate?, address?, passwordHash,
      role[user|admin], newsletter bool, sessionVersion int default 0, createdAt, updatedAt)
 PasswordResetToken(id, userId, tokenHash UNIQUE, expiresAt, usedAt?, createdAt)
 Voucher(code PK, discount, type[amount|percent], maxDiscount?, validFrom, validTo,
-        modelIds String[], usageLimit?, usedCount int default 0, active bool)
+        modelSlugs String[], usageLimit?, usedCount int default 0, active bool)
 Order(id, code UNIQUE, userId, modelId, variantId, extColorId, intColorId, batteryOptionId?,
       customerType[individual|business], fullName, phone, idNumberMasked, email, companyName?, taxCode?,
       provinceCode, showroomId, promotionId?, voucherCode?, salesCode?,
@@ -484,7 +483,7 @@ Tiền tố chung `/api/v1`. Auth: `—` công khai, `user` cần đăng nhập,
    `total = variant.price + ext_color.surcharge + battery.price_delta − discount`, trong đó `discount` lấy từ voucher (loại `percent` bị chặn bởi `max_discount`) và tổng không nhỏ hơn 0.
    Bước 1 hiển thị giá tính ngay trên client từ catalog JSON (cùng công thức) cho nhanh. Số tiền trong đơn luôn là số server tính.
 2. Kiểm tra tính nhất quán: phiên bản, màu và pin phải thuộc đúng mẫu xe; showroom phải có `type = Showroom ô tô` và nằm trong tỉnh đã chọn.
-3. **Voucher:** còn `active`, trong khoảng `valid_from..valid_to`, áp dụng cho mẫu xe (`model_ids` rỗng nghĩa là áp dụng mọi xe), chưa hết `usage_limit`. `/vouchers/validate` chỉ xem trước. `POST /orders` kiểm tra lại và tăng `used_count` **trong cùng transaction** với lệnh tạo đơn (`UPDATE … WHERE used_count < usage_limit`, không có dòng nào được cập nhật thì trả 409 `voucherExhausted`).
+3. **Voucher:** còn `active`, trong khoảng `valid_from..valid_to`, áp dụng cho mẫu xe (`model_slugs` rỗng nghĩa là áp dụng mọi xe), chưa hết `usage_limit`. `/vouchers/validate` chỉ xem trước. `POST /orders` kiểm tra lại và tăng `used_count` **trong cùng transaction** với lệnh tạo đơn (`UPDATE … WHERE used_count < usage_limit`, không có dòng nào được cập nhật thì trả 409 `voucherExhausted`).
 4. **Mã đơn:** `VF` + `yyMMdd` + `-` + 4 ký tự base32 không dễ nhầm (bỏ `0 O 1 I`), ví dụ `VF261220-K7Q2`. Trùng thì sinh lại, tối đa 3 lần.
 5. **Số tiền cọc** = `deposit_amount` của mẫu xe, chụp lại vào đơn lúc tạo, cùng với `price_breakdown`.
 6. **Trạng thái đơn:**

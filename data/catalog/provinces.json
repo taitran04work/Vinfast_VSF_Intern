@@ -1,0 +1,209 @@
+{
+  "$comment": "34 tỉnh/thành theo đơn vị hành chính từ 01/07/2025. lat/lng: trung tâm hành chính, gần đúng.",
+  "items": [
+    {
+      "code": "ha-noi",
+      "name": "Hà Nội",
+      "lat": 21.0285,
+      "lng": 105.8542
+    },
+    {
+      "code": "hue",
+      "name": "Huế",
+      "lat": 16.4637,
+      "lng": 107.5909
+    },
+    {
+      "code": "hai-phong",
+      "name": "Hải Phòng",
+      "lat": 20.8449,
+      "lng": 106.6881
+    },
+    {
+      "code": "da-nang",
+      "name": "Đà Nẵng",
+      "lat": 16.0544,
+      "lng": 108.2022
+    },
+    {
+      "code": "ho-chi-minh",
+      "name": "TP. Hồ Chí Minh",
+      "lat": 10.7769,
+      "lng": 106.7009
+    },
+    {
+      "code": "can-tho",
+      "name": "Cần Thơ",
+      "lat": 10.0452,
+      "lng": 105.7469
+    },
+    {
+      "code": "tuyen-quang",
+      "name": "Tuyên Quang",
+      "lat": 21.8236,
+      "lng": 105.214
+    },
+    {
+      "code": "cao-bang",
+      "name": "Cao Bằng",
+      "lat": 22.6657,
+      "lng": 106.2577
+    },
+    {
+      "code": "lai-chau",
+      "name": "Lai Châu",
+      "lat": 22.3964,
+      "lng": 103.4582
+    },
+    {
+      "code": "lao-cai",
+      "name": "Lào Cai",
+      "lat": 21.7229,
+      "lng": 104.9113
+    },
+    {
+      "code": "thai-nguyen",
+      "name": "Thái Nguyên",
+      "lat": 21.5942,
+      "lng": 105.8482
+    },
+    {
+      "code": "dien-bien",
+      "name": "Điện Biên",
+      "lat": 21.386,
+      "lng": 103.023
+    },
+    {
+      "code": "lang-son",
+      "name": "Lạng Sơn",
+      "lat": 21.8537,
+      "lng": 106.7615
+    },
+    {
+      "code": "son-la",
+      "name": "Sơn La",
+      "lat": 21.3256,
+      "lng": 103.9188
+    },
+    {
+      "code": "phu-tho",
+      "name": "Phú Thọ",
+      "lat": 21.3227,
+      "lng": 105.4019
+    },
+    {
+      "code": "bac-ninh",
+      "name": "Bắc Ninh",
+      "lat": 21.2731,
+      "lng": 106.1946
+    },
+    {
+      "code": "quang-ninh",
+      "name": "Quảng Ninh",
+      "lat": 20.9712,
+      "lng": 107.0448
+    },
+    {
+      "code": "hung-yen",
+      "name": "Hưng Yên",
+      "lat": 20.6464,
+      "lng": 106.0511
+    },
+    {
+      "code": "ninh-binh",
+      "name": "Ninh Bình",
+      "lat": 20.2506,
+      "lng": 105.9745
+    },
+    {
+      "code": "thanh-hoa",
+      "name": "Thanh Hóa",
+      "lat": 19.8067,
+      "lng": 105.7852
+    },
+    {
+      "code": "nghe-an",
+      "name": "Nghệ An",
+      "lat": 18.6796,
+      "lng": 105.6813
+    },
+    {
+      "code": "ha-tinh",
+      "name": "Hà Tĩnh",
+      "lat": 18.3428,
+      "lng": 105.9057
+    },
+    {
+      "code": "quang-tri",
+      "name": "Quảng Trị",
+      "lat": 17.4689,
+      "lng": 106.6223
+    },
+    {
+      "code": "quang-ngai",
+      "name": "Quảng Ngãi",
+      "lat": 15.1214,
+      "lng": 108.8044
+    },
+    {
+      "code": "gia-lai",
+      "name": "Gia Lai",
+      "lat": 13.7829,
+      "lng": 109.2196
+    },
+    {
+      "code": "khanh-hoa",
+      "name": "Khánh Hòa",
+      "lat": 12.2388,
+      "lng": 109.1967
+    },
+    {
+      "code": "lam-dong",
+      "name": "Lâm Đồng",
+      "lat": 11.9404,
+      "lng": 108.4583
+    },
+    {
+      "code": "dak-lak",
+      "name": "Đắk Lắk",
+      "lat": 12.6667,
+      "lng": 108.05
+    },
+    {
+      "code": "dong-nai",
+      "name": "Đồng Nai",
+      "lat": 10.9574,
+      "lng": 106.8429
+    },
+    {
+      "code": "tay-ninh",
+      "name": "Tây Ninh",
+      "lat": 10.5359,
+      "lng": 106.4137
+    },
+    {
+      "code": "vinh-long",
+      "name": "Vĩnh Long",
+      "lat": 10.2537,
+      "lng": 105.9722
+    },
+    {
+      "code": "dong-thap",
+      "name": "Đồng Tháp",
+      "lat": 10.36,
+      "lng": 106.36
+    },
+    {
+      "code": "ca-mau",
+      "name": "Cà Mau",
+      "lat": 9.1769,
+      "lng": 105.1524
+    },
+    {
+      "code": "an-giang",
+      "name": "An Giang",
+      "lat": 10.0125,
+      "lng": 105.0809
+    }
+  ]
+}

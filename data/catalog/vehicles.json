@@ -1,0 +1,3212 @@
+{
+  "$comment": "Danh mục xe (SPEC §5). Tên, giá, ảnh, thông số lấy từ src/data (vinfastauto.com 19/12/2026). Phiên bản, màu, thuê pin, tiền cọc là dữ liệu demo, T-14 thay bằng số thật.",
+  "items": [
+    {
+      "slug": "vf-wild",
+      "name": "VF WILD",
+      "type": "car",
+      "group": "personal",
+      "segment": "Pickup",
+      "seats": 5,
+      "seatsLabel": null,
+      "rangeKm": 1000,
+      "rangeStandard": "NEDC",
+      "basePrice": 860000000,
+      "depositAmount": 30000000,
+      "image": "/images/vinfast/vinfast-vf-wild-mau-xam-home.webp",
+      "order": 0,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 860000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "vf-2",
+      "name": "VF 2",
+      "type": "car",
+      "group": "personal",
+      "segment": "MiniCar",
+      "seats": 4,
+      "seatsLabel": null,
+      "rangeKm": 210,
+      "rangeStandard": "NEDC",
+      "basePrice": 188000000,
+      "depositAmount": 15000000,
+      "image": "/images/vinfast/vinfast-vf2-mau-vang-home_0.webp",
+      "order": 1,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 188000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "vf-8-the-he-moi",
+      "name": "VF 8 THẾ HỆ MỚI",
+      "type": "car",
+      "group": "personal",
+      "segment": "D-SUV",
+      "seats": 5,
+      "seatsLabel": null,
+      "rangeKm": 480,
+      "rangeStandard": "NEDC",
+      "basePrice": 899000000,
+      "depositAmount": 30000000,
+      "image": "/images/vinfast/vinfast-vf8-all-new-mau-do-home.webp",
+      "order": 2,
+      "active": true,
+      "variants": [
+        {
+          "slug": "eco",
+          "name": "Eco",
+          "price": 899000000
+        },
+        {
+          "slug": "plus",
+          "name": "Plus",
+          "price": 1019000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "vf-mpv-7",
+      "name": "VF MPV 7",
+      "type": "car",
+      "group": "personal",
+      "segment": "MPV",
+      "seats": 7,
+      "seatsLabel": null,
+      "rangeKm": 450,
+      "rangeStandard": "NEDC",
+      "basePrice": 750000000,
+      "depositAmount": 30000000,
+      "image": "/images/vinfast/vinfast-vf-mpv7-mau-nau-home.webp",
+      "order": 3,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 750000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "vf-3",
+      "name": "VF 3",
+      "type": "car",
+      "group": "personal",
+      "segment": "MiniCar",
+      "seats": 4,
+      "seatsLabel": null,
+      "rangeKm": 210,
+      "rangeStandard": "NEDC",
+      "basePrice": 285000000,
+      "depositAmount": 15000000,
+      "image": "/images/vinfast/vinfast-vf3-mau-vang-home.webp",
+      "order": 4,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 285000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "vf-5",
+      "name": "VF 5",
+      "type": "car",
+      "group": "personal",
+      "segment": "A-SUV",
+      "seats": 5,
+      "seatsLabel": null,
+      "rangeKm": 326.4,
+      "rangeStandard": "NEDC",
+      "basePrice": 496000000,
+      "depositAmount": 20000000,
+      "image": "/images/vinfast/vinfast-vf5-mau-bac-home.webp",
+      "order": 5,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 496000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": [
+        {
+          "kind": "included",
+          "priceDelta": 0
+        },
+        {
+          "kind": "rental",
+          "priceDelta": -90000000
+        }
+      ]
+    },
+    {
+      "slug": "vf-5-moi",
+      "name": "VF 5 Mới",
+      "type": "car",
+      "group": "personal",
+      "segment": "A-SUV",
+      "seats": 5,
+      "seatsLabel": null,
+      "rangeKm": 370,
+      "rangeStandard": "NEDC",
+      "basePrice": 540000000,
+      "depositAmount": 20000000,
+      "image": "/images/vinfast/vinfast-vf5-premium-home-1311.webp",
+      "order": 6,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 540000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "vf-6",
+      "name": "VF 6",
+      "type": "car",
+      "group": "personal",
+      "segment": "B-SUV",
+      "seats": 5,
+      "seatsLabel": null,
+      "rangeKm": 485,
+      "rangeStandard": "NEDC",
+      "basePrice": 646000000,
+      "depositAmount": 30000000,
+      "image": "/images/vinfast/vinfast-vf6-eco-mau-do-home.webp",
+      "order": 7,
+      "active": true,
+      "variants": [
+        {
+          "slug": "eco",
+          "name": "Eco",
+          "price": 646000000
+        },
+        {
+          "slug": "plus",
+          "name": "Plus",
+          "price": 732000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": [
+        {
+          "kind": "included",
+          "priceDelta": 0
+        },
+        {
+          "kind": "rental",
+          "priceDelta": -120000000
+        }
+      ]
+    },
+    {
+      "slug": "vf-6-moi",
+      "name": "VF 6 MỚI",
+      "type": "car",
+      "group": "personal",
+      "segment": "B-SUV",
+      "seats": 5,
+      "seatsLabel": null,
+      "rangeKm": 510,
+      "rangeStandard": "NEDC",
+      "basePrice": 646000000,
+      "depositAmount": 30000000,
+      "image": "/images/vinfast/vinfast-vf6-moi-home.webp",
+      "order": 8,
+      "active": true,
+      "variants": [
+        {
+          "slug": "eco",
+          "name": "Eco",
+          "price": 646000000
+        },
+        {
+          "slug": "plus",
+          "name": "Plus",
+          "price": 715000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "vf-7",
+      "name": "VF 7",
+      "type": "car",
+      "group": "personal",
+      "segment": "C-SUV",
+      "seats": 5,
+      "seatsLabel": null,
+      "rangeKm": 500.5,
+      "rangeStandard": "NEDC",
+      "basePrice": 740000000,
+      "depositAmount": 30000000,
+      "image": "/images/vinfast/vinfast-vf7-mau-den-home.webp",
+      "order": 9,
+      "active": true,
+      "variants": [
+        {
+          "slug": "eco",
+          "name": "Eco",
+          "price": 740000000
+        },
+        {
+          "slug": "plus",
+          "name": "Plus",
+          "price": 870000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": [
+        {
+          "kind": "included",
+          "priceDelta": 0
+        },
+        {
+          "kind": "rental",
+          "priceDelta": -150000000
+        }
+      ]
+    },
+    {
+      "slug": "vf-8",
+      "name": "VF 8",
+      "type": "car",
+      "group": "personal",
+      "segment": "D-SUV",
+      "seats": 5,
+      "seatsLabel": null,
+      "rangeKm": 635,
+      "rangeStandard": "NEDC",
+      "basePrice": 898000000,
+      "depositAmount": 30000000,
+      "image": "/images/vinfast/vinfast-vf8-mau-xanh-home.webp",
+      "order": 10,
+      "active": true,
+      "variants": [
+        {
+          "slug": "eco",
+          "name": "Eco",
+          "price": 898000000
+        },
+        {
+          "slug": "plus",
+          "name": "Plus",
+          "price": 1059000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": [
+        {
+          "kind": "included",
+          "priceDelta": 0
+        },
+        {
+          "kind": "rental",
+          "priceDelta": -200000000
+        }
+      ]
+    },
+    {
+      "slug": "vf-9",
+      "name": "VF 9",
+      "type": "car",
+      "group": "personal",
+      "segment": "E-SUV",
+      "seats": 7,
+      "seatsLabel": "6-7",
+      "rangeKm": 626,
+      "rangeStandard": "WLTP",
+      "basePrice": 1300000000,
+      "depositAmount": 50000000,
+      "image": "/images/vinfast/vinfast-vf9-mau-xam-home.webp",
+      "order": 11,
+      "active": true,
+      "variants": [
+        {
+          "slug": "eco",
+          "name": "Eco",
+          "price": 1300000000
+        },
+        {
+          "slug": "plus",
+          "name": "Plus",
+          "price": 1499000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": [
+        {
+          "kind": "included",
+          "priceDelta": 0
+        },
+        {
+          "kind": "rental",
+          "priceDelta": -250000000
+        }
+      ]
+    },
+    {
+      "slug": "minio-green",
+      "name": "Minio Green",
+      "type": "car",
+      "group": "service",
+      "segment": "MiniCar",
+      "seats": 4,
+      "seatsLabel": null,
+      "rangeKm": 210,
+      "rangeStandard": "NEDC",
+      "basePrice": 188000000,
+      "depositAmount": 15000000,
+      "image": "/images/vinfast/vinfast-minio-green-mau-hong-ngang-home.webp",
+      "order": 12,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 188000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "herio-green",
+      "name": "Herio Green",
+      "type": "car",
+      "group": "service",
+      "segment": "A-SUV",
+      "seats": 5,
+      "seatsLabel": null,
+      "rangeKm": 326,
+      "rangeStandard": "NEDC",
+      "basePrice": 450000000,
+      "depositAmount": 20000000,
+      "image": "/images/vinfast/vinfast-herio-green-mau-xam-ngang-home.webp",
+      "order": 13,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 450000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "vf-5-green",
+      "name": "VF 5 Green",
+      "type": "car",
+      "group": "service",
+      "segment": "A-SUV",
+      "seats": 5,
+      "seatsLabel": null,
+      "rangeKm": 320,
+      "rangeStandard": "NEDC",
+      "basePrice": 460000000,
+      "depositAmount": 20000000,
+      "image": "/images/vinfast/homepage_vf5_green_1920.webp",
+      "order": 14,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 460000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "ec-van",
+      "name": "EC Van",
+      "type": "car",
+      "group": "service",
+      "segment": "VAN",
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 175,
+      "rangeStandard": "NEDC",
+      "basePrice": 248000000,
+      "depositAmount": 15000000,
+      "image": "/images/vinfast/vinfast-ec-van-mau-trang-home.webp",
+      "order": 15,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 248000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "nerio-green",
+      "name": "Nerio Green",
+      "type": "car",
+      "group": "service",
+      "segment": "B-SUV",
+      "seats": 5,
+      "seatsLabel": null,
+      "rangeKm": 318.6,
+      "rangeStandard": "NEDC",
+      "basePrice": 668000000,
+      "depositAmount": 30000000,
+      "image": "/images/vinfast/vinfast-nerio-green-mau-xam-ngang-home.webp",
+      "order": 16,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 668000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "vf-limo-green",
+      "name": "VF Limo Green",
+      "type": "car",
+      "group": "service",
+      "segment": "MPV",
+      "seats": 7,
+      "seatsLabel": null,
+      "rangeKm": 450,
+      "rangeStandard": "NEDC",
+      "basePrice": 699000000,
+      "depositAmount": 30000000,
+      "image": "/images/vinfast/vinfast-vf-limo-green-home-04122026.webp",
+      "order": 17,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 699000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "infinity-blanc",
+          "name": "Infinity Blanc",
+          "hex": "#F2F2F0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "jet-black",
+          "name": "Jet Black",
+          "hex": "#16171A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B8BCC0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "crimson-red",
+          "name": "Crimson Red",
+          "hex": "#9B1B22",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "ivy-green",
+          "name": "Ivy Green",
+          "hex": "#2F4A3B",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "vinfast-blue",
+          "name": "VinFast Blue",
+          "hex": "#1E3F8A",
+          "tier": "premium",
+          "surcharge": 12000000,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#1C1C1E",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        },
+        {
+          "slug": "be",
+          "name": "Be",
+          "hex": "#D9C8A9",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "interior"
+        }
+      ],
+      "batteryOptions": []
+    },
+    {
+      "slug": "rasad",
+      "name": "RASAD",
+      "type": "scooter",
+      "group": "premium",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 160,
+      "rangeStandard": null,
+      "basePrice": 65900000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/hinh-anh-vinfast-rasad-mau-nau-tia-home.webp",
+      "order": 18,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 65900000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 100,
+        "rangePerCharge": 160,
+        "maxPower": 7500
+      }
+    },
+    {
+      "slug": "sadie",
+      "name": "SADIE",
+      "type": "scooter",
+      "group": "premium",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 160,
+      "rangeStandard": null,
+      "basePrice": 51900000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/hinh-anh-vinfast-sadie-mau-nau-tia-home.webp",
+      "order": 19,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 51900000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 100,
+        "rangePerCharge": 160,
+        "maxPower": 7500
+      }
+    },
+    {
+      "slug": "viper",
+      "name": "VIPER",
+      "type": "scooter",
+      "group": "premium",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 156,
+      "rangeStandard": null,
+      "basePrice": 29000000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-viper-home.webp",
+      "order": 20,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 29000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 70,
+        "rangePerCharge": 156,
+        "maxPower": 3000
+      }
+    },
+    {
+      "slug": "kinet",
+      "name": "KINET",
+      "type": "scooter",
+      "group": "premium",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 145,
+      "rangeStandard": null,
+      "basePrice": 34000000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-kinet-mau-xam-ngang-home.webp",
+      "order": 21,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 34000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 90,
+        "rangePerCharge": 145,
+        "maxPower": 5200
+      }
+    },
+    {
+      "slug": "vero-x",
+      "name": "VERO X",
+      "type": "scooter",
+      "group": "premium",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 262,
+      "rangeStandard": null,
+      "basePrice": 34900000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-verox-home.webp",
+      "order": 22,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 34900000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 70,
+        "rangePerCharge": 262,
+        "trunk": 35
+      }
+    },
+    {
+      "slug": "kyo",
+      "name": "Kyo",
+      "type": "scooter",
+      "group": "mid",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 160,
+      "rangeStandard": null,
+      "basePrice": 25000000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-kyo-mau-nau-ngang-home.webp",
+      "order": 23,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 25000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 70,
+        "rangePerCharge": 160,
+        "maxPower": 3000
+      }
+    },
+    {
+      "slug": "feliz-2027",
+      "name": "Feliz 2027",
+      "type": "scooter",
+      "group": "mid",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 262,
+      "rangeStandard": null,
+      "basePrice": 23900000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-feliz-2027-mau-trang-ngang-home.webp",
+      "order": 24,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 23900000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 70,
+        "rangePerCharge": 262,
+        "maxPower": 2800
+      }
+    },
+    {
+      "slug": "feliz-2025",
+      "name": "Feliz",
+      "type": "scooter",
+      "group": "mid",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 262,
+      "rangeStandard": null,
+      "basePrice": 23000000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-feliz-mau-xanh-ngang-home.webp",
+      "order": 25,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 23000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 70,
+        "rangePerCharge": 262,
+        "trunk": 34
+      }
+    },
+    {
+      "slug": "feliz-ii",
+      "name": "Feliz II",
+      "type": "scooter",
+      "group": "mid",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 156,
+      "rangeStandard": null,
+      "basePrice": 19000000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-feliz-ii-mau-do-den-ngang-home.webp",
+      "order": 26,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 19000000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 70,
+        "rangePerCharge": 156,
+        "maxPower": 3000
+      }
+    },
+    {
+      "slug": "evo-grand-ii",
+      "name": "Evo Grand II",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 262,
+      "rangeStandard": null,
+      "basePrice": 22900000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-evo-grand-ii-mau-do-home.webp",
+      "order": 27,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 22900000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 70,
+        "rangePerCharge": 262,
+        "maxPower": 2250
+      }
+    },
+    {
+      "slug": "evo-grand-limited",
+      "name": "Evo Grand Limited",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 262,
+      "rangeStandard": null,
+      "basePrice": 26900000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-evo-grand-limited-mau-xanh-home_0.webp",
+      "order": 28,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 26900000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 70,
+        "rangePerCharge": 262,
+        "maxPower": 2250
+      }
+    },
+    {
+      "slug": "evo-grand-premia",
+      "name": "Evo Grand Premia",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 262,
+      "rangeStandard": null,
+      "basePrice": 24900000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-evo-grand-premia-mau-nau-home.webp",
+      "order": 29,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 24900000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 70,
+        "rangePerCharge": 262,
+        "maxPower": 2250
+      }
+    },
+    {
+      "slug": "evo-grand",
+      "name": "Evo Grand",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 262,
+      "rangeStandard": null,
+      "basePrice": 19500000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-evo-grand-mau-xanh-ngang-home.webp",
+      "order": 30,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 19500000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 70,
+        "rangePerCharge": 262,
+        "trunk": 35
+      }
+    },
+    {
+      "slug": "evo",
+      "name": "Evo",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 165,
+      "rangeStandard": null,
+      "basePrice": 15800000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-evo-mau-do-ngang-home.webp",
+      "order": 31,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 15800000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 70,
+        "rangePerCharge": 165,
+        "trunk": 12
+      }
+    },
+    {
+      "slug": "evo-lite",
+      "name": "Evo Lite",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 165,
+      "rangeStandard": null,
+      "basePrice": 13200000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-evo-lite-mau-xanh-ngang-home.webp",
+      "order": 32,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 13200000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 49,
+        "rangePerCharge": 165,
+        "maxPower": 2300
+      }
+    },
+    {
+      "slug": "evo-grand-lite",
+      "name": "Evo Grand Lite",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 198,
+      "rangeStandard": null,
+      "basePrice": 14500000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-evo-grand-lite-mau-tim-ngang-home.webp",
+      "order": 33,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 14500000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 48,
+        "rangePerCharge": 198,
+        "trunk": 35
+      }
+    },
+    {
+      "slug": "evo-lite-neo",
+      "name": "Evo Lite Neo",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 78,
+      "rangeStandard": null,
+      "basePrice": 14400000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-evo-lite-neo-mau-xanh-ngang-home.webp",
+      "order": 34,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 14400000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 49,
+        "rangePerCharge": 78,
+        "trunk": 17
+      }
+    },
+    {
+      "slug": "flazz",
+      "name": "Flazz",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 135,
+      "rangeStandard": null,
+      "basePrice": 12200000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-flazz-mau-do-ngang-home.webp",
+      "order": 35,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 12200000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 39,
+        "rangePerCharge": 135,
+        "trunk": 14
+      }
+    },
+    {
+      "slug": "flazz-max",
+      "name": "Flazz Max",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 87,
+      "rangeStandard": null,
+      "basePrice": 10500000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-flazz-max-mau-cam-ngang-home.webp",
+      "order": 36,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 10500000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 49,
+        "rangePerCharge": 87,
+        "maxPower": 1500
+      }
+    },
+    {
+      "slug": "zgoo",
+      "name": "Zgoo",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 70,
+      "rangeStandard": null,
+      "basePrice": 11300000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-zgoo-mau-xanh-ngang-home.webp",
+      "order": 37,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 11300000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 39,
+        "rangePerCharge": 70,
+        "trunk": 14
+      }
+    },
+    {
+      "slug": "amio",
+      "name": "Amio",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 65,
+      "rangeStandard": null,
+      "basePrice": 9600000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-amio-mau-xam-ngang-home.webp",
+      "order": 38,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 9600000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 30,
+        "rangePerCharge": 65,
+        "maxPower": 800
+      }
+    },
+    {
+      "slug": "amio-s",
+      "name": "Amio S",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 65,
+      "rangeStandard": null,
+      "basePrice": 9600000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-amio-s-mau-trang-ngang-home.webp",
+      "order": 39,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 9600000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 25,
+        "rangePerCharge": 65,
+        "maxPower": 800
+      }
+    },
+    {
+      "slug": "amio-s2",
+      "name": "Amio S2",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 65,
+      "rangeStandard": null,
+      "basePrice": 12500000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-amio-s2-home_0.webp",
+      "order": 40,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 12500000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "topSpeed": 25,
+        "rangePerCharge": 65,
+        "maxPower": 800
+      }
+    },
+    {
+      "slug": "vf-drgnfly",
+      "name": "VF DrgnFly",
+      "type": "scooter",
+      "group": "basic",
+      "segment": null,
+      "seats": 2,
+      "seatsLabel": null,
+      "rangeKm": 110,
+      "rangeStandard": null,
+      "basePrice": 18600000,
+      "depositAmount": 1000000,
+      "image": "/images/vinfast/vinfast-drgnfly-mau-den-ngang-home.webp",
+      "order": 41,
+      "active": true,
+      "variants": [
+        {
+          "slug": "tieu-chuan",
+          "name": "Tiêu chuẩn",
+          "price": 18600000
+        }
+      ],
+      "colors": [
+        {
+          "slug": "trang",
+          "name": "Trắng",
+          "hex": "#F4F4F2",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "den",
+          "name": "Đen",
+          "hex": "#17181B",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "do",
+          "name": "Đỏ",
+          "hex": "#B3202A",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "xanh",
+          "name": "Xanh",
+          "hex": "#2C5D8F",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        }
+      ],
+      "batteryOptions": [],
+      "specs": {
+        "motorPower": 250,
+        "rangePerCharge": 110,
+        "battery": 47.2
+      }
+    }
+  ]
+}

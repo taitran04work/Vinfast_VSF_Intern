@@ -21,6 +21,11 @@ class Settings(BaseSettings):
     # Origin của site (Next.js). Request ghi phải có header Origin trùng giá trị này (SPEC §6.4)
     site_url: str = "http://localhost:3000"
     upload_dir: Path = Path("/data/uploads")
+    # Danh mục JSON dùng chung với Next.js (SPEC §6.1). Docker đặt CATALOG_DIR=/app/data/catalog
+    catalog_dir: Path = Path(__file__).resolve().parents[2] / "data" / "catalog"
+    # Chỉ dùng khi seed: thiếu thì không tạo tài khoản demo/admin (SPEC §6.10)
+    seed_demo_password: str | None = None
+    seed_admin_password: str | None = None
 
     @field_validator("database_url")
     @classmethod

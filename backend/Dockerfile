@@ -19,16 +19,18 @@ WORKDIR /app
 COPY backend/pyproject.toml backend/uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-install-project
 
-# 2) Mã nguồn + migration. (T-20 sẽ thêm: COPY data/catalog ./data/catalog)
+# 2) Mã nguồn, migration và danh mục dùng chung với Next.js (seed đọc từ đây)
 COPY backend/alembic.ini ./
 COPY backend/alembic ./alembic
 COPY backend/app ./app
+COPY data/catalog ./data/catalog
 
 ARG GIT_SHA=dev
 LABEL org.opencontainers.image.source="https://github.com/taitran04work/Vinfast_VSF_Intern"
 ENV GIT_SHA=$GIT_SHA \
     ENV=production \
     UPLOAD_DIR=/data/uploads \
+    CATALOG_DIR=/app/data/catalog \
     # Uvicorn chỉ tin X-Forwarded-For từ các IP này. Container api không publish cổng, chỉ Caddy và app
     # (cùng mạng Docker) gọi được, nên "*" là chấp nhận được; có IP cố định của Caddy thì thay vào.
     FORWARDED_ALLOW_IPS="*"
