@@ -200,6 +200,18 @@ Repo → **Settings → Secrets and variables → Actions**. Cần quyền **adm
 | Secret   | `VPS_KNOWN_HOSTS` | dòng in ra từ `ssh-keyscan`                             |
 | Variable | `SITE_URL`        | `https://vfast.japaneast.cloudapp.azure.com`            |
 
+Nhập bằng `gh` CLI (đọc thẳng từ file, không copy/paste nên không sót ký tự):
+
+```bash
+R=taitran04work/Vinfast_VSF_Intern
+gh secret set VPS_HOST    -R $R -b "20.243.162.80"
+gh secret set VPS_USER    -R $R -b "azureuser"
+gh secret set VPS_SSH_KEY -R $R < ~/.ssh/vinfast_deploy
+ssh-keyscan -t ed25519 20.243.162.80 2>/dev/null | gh secret set VPS_KNOWN_HOSTS -R $R
+gh variable set SITE_URL  -R $R -b "https://vfast.japaneast.cloudapp.azure.com"
+gh secret list -R $R; gh variable list -R $R
+```
+
 Secret bị che trong log và không đọc lại được; variable thì xem được, dùng cho giá trị không bí mật. Bật/tắt Caddy nằm trong `/opt/vinfast/.env`, không phải trên GitHub.
 
 **Kiểm tra:** push một commit, mở tab **Actions** xem 3 job xanh, rồi `curl https://vfast.japaneast.cloudapp.azure.com/api/health` thấy `version` đúng SHA vừa push.
