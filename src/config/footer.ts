@@ -56,6 +56,5 @@ export const ecosystem = [
   { label: "Vinpearl", href: "https://vinpearl.com/" },
 ] as const;
 
-/** Ảnh nền dải đăng ký nhận tin. TODO(T-11): tải về public/images và đổi sang đường dẫn nội bộ. */
-export const newsletterBackground =
-  "https://static-cms-prod.vinfastauto.com/statics/img/homepage-v2/join-the-charge.webp";
+/** Ảnh nền dải đăng ký nhận tin. */
+export const newsletterBackground = "/images/vinfast/statics/img/homepage-v2/join-the-charge.webp";

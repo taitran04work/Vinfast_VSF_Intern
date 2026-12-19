@@ -6,7 +6,7 @@
  */
 import { heroSlides, scooterGroups } from "./home";
 
-const CMS = "https://static-cms-prod.vinfastauto.com";
+const CMS = "/images/vinfast";
 
 export type Localized = { vi: string; en: string };
 

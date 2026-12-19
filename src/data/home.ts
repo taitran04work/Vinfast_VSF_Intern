@@ -1,10 +1,10 @@
 /**
  * Dữ liệu trang chủ (SPEC F-10), lấy từ vinfastauto.com/vn_vi ngày 2026-12-19.
- * Ảnh đang trỏ tới CDN của VinFast. TODO(T-11): tải về public/images và đổi đường dẫn.
+ * Ảnh nằm ở public/images/vinfast (tải từ CDN VinFast bằng `npm run assets:fetch`).
  * Tên xe và thông số kỹ thuật giữ nguyên; nhãn và đơn vị dịch qua messages Home.specs / Home.units.
  */
 
-const CMS = "https://static-cms-prod.vinfastauto.com";
+const CMS = "/images/vinfast";
 const img = (file: string) => `${CMS}/${file}`;
 
 /* ---------- Hero ---------- */
