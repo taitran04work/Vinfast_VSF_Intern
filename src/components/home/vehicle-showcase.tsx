@@ -28,7 +28,7 @@ function SpecItem({ spec }: { spec: Spec }) {
     <div className="flex flex-col-reverse items-center text-center lg:items-start lg:text-left">
       <dt className="text-sm text-muted">{t(`specs.${spec.label}`)}</dt>
       <dd className="text-ink">
-        <span className="text-2xl font-light md:text-[2rem] md:leading-10">{value}</span>
+        <span className="text-xl font-light sm:text-2xl md:text-[2rem] md:leading-10">{value}</span>
         {spec.unit && <span className="ml-1 text-base">{t(`units.${spec.unit}`)}</span>}
       </dd>
     </div>
@@ -43,18 +43,21 @@ function VehiclePanel({ vehicle }: { vehicle: ShowcaseVehicle }) {
 
   return (
     <div className="animate-[fade-in_400ms_var(--ease-out-soft)]">
-      <div className="relative mx-auto aspect-[100/53] w-full max-w-[900px]">
-        <Image
-          src={vehicle.image}
-          alt={vehicle.name}
-          fill
-          sizes="(max-width: 1024px) 100vw, 1000px"
-          className="object-contain"
-        />
+      {/* Chừa 3rem mỗi bên cho nút mũi tên; chỉ ảnh bị thu lại, hàng thông số vẫn dùng hết bề ngang */}
+      <div className="px-12 lg:px-0">
+        <div className="relative mx-auto aspect-[100/53] w-full max-w-[900px]">
+          <Image
+            src={vehicle.image}
+            alt={vehicle.name}
+            fill
+            sizes="(max-width: 1024px) 100vw, 1000px"
+            className="object-contain"
+          />
+        </div>
       </div>
 
       <div className="mt-6 flex flex-col items-center gap-6 lg:flex-row lg:justify-between">
-        <dl className="grid w-full grid-cols-3 gap-4 lg:flex lg:w-auto lg:gap-14">
+        <dl className="grid w-full grid-cols-3 gap-2 sm:gap-4 lg:flex lg:w-auto lg:gap-14">
           {vehicle.specs.map((s) => (
             <SpecItem key={s.label} spec={s} />
           ))}
@@ -101,7 +104,8 @@ function GroupPanel({ group, kind }: { group: ShowcaseGroup; kind: Kind }) {
   }, [model]);
 
   const nav =
-    "absolute top-[38%] z-10 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full text-ink transition-colors hover:bg-white hover:text-brand";
+    // Mũi tên nằm giữa chiều cao ảnh: dưới lg, ảnh rộng (100vw - lề trang - 6rem) với tỉ lệ 100/53
+    "absolute top-[calc(min(100vw-8rem,900px)*0.265)] md:top-[calc(min(100vw-10rem,900px)*0.265)] lg:top-[38%] z-10 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full text-ink transition-colors hover:bg-white hover:text-brand";
 
   return (
     <Tabs.Root value={model} onValueChange={setModel} activationMode="automatic">
@@ -139,7 +143,7 @@ function GroupPanel({ group, kind }: { group: ShowcaseGroup; kind: Kind }) {
           <ChevronRight className="size-7" aria-hidden />
         </button>
         {group.items.map((v) => (
-          <Tabs.Content key={v.href} value={v.href} className="px-12 lg:px-0">
+          <Tabs.Content key={v.href} value={v.href}>
             <VehiclePanel vehicle={v} />
           </Tabs.Content>
         ))}
@@ -175,7 +179,7 @@ export function VehicleShowcase({ groups, kind }: { groups: ShowcaseGroup[]; kin
               <Tabs.Trigger
                 key={g.key}
                 value={g.key}
-                className="min-h-11 rounded-sm px-5 text-base text-body transition-colors hover:text-ink data-[state=active]:bg-white data-[state=active]:text-brand md:px-10 md:text-lg"
+                className="min-h-11 rounded-sm px-4 text-[0.9375rem] whitespace-nowrap text-body transition-colors hover:text-ink data-[state=active]:bg-white data-[state=active]:text-brand sm:px-5 sm:text-base md:px-10 md:text-lg"
               >
                 {t(`Nav.tabs.${g.key}` as "Nav.tabs.personal")}
               </Tabs.Trigger>
