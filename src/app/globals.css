@@ -71,6 +71,14 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    /* Header dính không che phần tử đang focus / anchor (#...) — WCAG 2.2 focus-not-obscured */
+    scroll-padding-top: calc(var(--spacing-header) + 1rem);
+  }
+
+  /* Tailwind 4 để cursor mặc định cho button; site cần con trỏ tay (ui-ux: cursor-pointer) */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 
   body {
