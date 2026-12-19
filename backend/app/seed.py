@@ -161,8 +161,8 @@ def seed_vouchers(session: Session) -> None:
 def seed_users(session: Session) -> list[str]:
     settings = get_settings()
     accounts = [
-        ("demo@vfast.local", "Khách Demo", "user", settings.seed_demo_password),
-        ("admin@vfast.local", "Quản trị viên", "admin", settings.seed_admin_password),
+        ("demo@example.com", "Khách Demo", "user", settings.seed_demo_password),
+        ("admin@example.com", "Quản trị viên", "admin", settings.seed_admin_password),
     ]
     created = []
     for email, name, role, password in accounts:

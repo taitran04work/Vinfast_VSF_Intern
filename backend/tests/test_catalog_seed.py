@@ -48,7 +48,7 @@ def test_seed_is_idempotent(session):
     assert session.scalar(select(func.count()).select_from(Color)) == before
     assert session.scalar(select(func.count()).select_from(User)) == 2
 
-    admin = session.scalar(select(User).where(User.email == "admin@vfast.local"))
+    admin = session.scalar(select(User).where(User.email == "admin@example.com"))
     assert admin.role == "admin" and verify_password("Admin1234", admin.password_hash)
 
 

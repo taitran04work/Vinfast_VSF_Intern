@@ -67,6 +67,7 @@ class Session:
     user_id: str
     role: str
     version: int
+    remember: bool = False
 
 
 def create_session_token(session: Session, *, remember: bool, now: datetime | None = None) -> str:
@@ -75,6 +76,7 @@ def create_session_token(session: Session, *, remember: bool, now: datetime | No
         "sub": session.user_id,
         "role": session.role,
         "ver": session.version,
+        "rem": remember,
         "iat": issued,
         "exp": issued + (REMEMBER_TTL if remember else SESSION_TTL),
     }
@@ -89,7 +91,12 @@ def decode_session_token(token: str) -> Session | None:
             algorithms=[JWT_ALGORITHM],
             options={"require": ["sub", "exp", "ver"]},
         )
-        return Session(user_id=str(data["sub"]), role=str(data.get("role", "user")), version=int(data["ver"]))
+        return Session(
+            user_id=str(data["sub"]),
+            role=str(data.get("role", "user")),
+            version=int(data["ver"]),
+            remember=bool(data.get("rem", False)),
+        )
     except (jwt.InvalidTokenError, ValueError, TypeError):
         return None
 
@@ -98,6 +105,11 @@ def read_session(request: Request) -> Session | None:
     """Đọc và xác minh cookie phiên. Chưa so với DB (session_version) — việc đó của current_user."""
     token = request.cookies.get(SESSION_COOKIE)
     return decode_session_token(token) if token else None
+
+
+def start_session(response: Response, session: Session, *, remember: bool) -> None:
+    """Cấp token mới và đặt cookie (đăng nhập, đăng ký, sau khi đổi mật khẩu)."""
+    set_session_cookie(response, create_session_token(session, remember=remember), remember=remember)
 
 
 def set_session_cookie(response: Response, token: str, *, remember: bool) -> None:

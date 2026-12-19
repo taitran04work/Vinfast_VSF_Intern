@@ -448,5 +448,78 @@
       "booking": "Đặt lịch dịch vụ",
       "locations": "Tìm showroom & trạm sạc"
     }
+  },
+  "Auth": {
+    "account": "Tài khoản",
+    "greeting": "Xin chào, {name}",
+    "openAccount": "Mở trang tài khoản",
+    "logout": "Đăng xuất",
+    "loggedOut": "Đã đăng xuất.",
+    "tabs": {
+      "login": "Đăng nhập",
+      "register": "Đăng ký"
+    },
+    "login": {
+      "title": "Đăng nhập",
+      "description": "Đăng nhập để đặt cọc, xem lịch sử giao dịch và xe của bạn.",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "remember": "Ghi nhớ tài khoản",
+      "forgot": "Quên mật khẩu?",
+      "submit": "Đăng nhập",
+      "success": "Đăng nhập thành công."
+    },
+    "register": {
+      "title": "Đăng ký tài khoản",
+      "description": "Tạo tài khoản để theo dõi đơn đặt cọc và lịch hẹn.",
+      "name": "Họ và tên",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "passwordHint": "Tối thiểu 8 ký tự, có cả chữ và số.",
+      "confirmPassword": "Nhập lại mật khẩu",
+      "consent": "Tôi đồng ý để VinFast xử lý dữ liệu cá nhân theo <link>Chính sách bảo vệ dữ liệu</link>.",
+      "newsletter": "Nhận thông tin khuyến mãi và dịch vụ qua email.",
+      "submit": "Đăng ký",
+      "success": "Tạo tài khoản thành công."
+    },
+    "forgot": {
+      "title": "Quên mật khẩu",
+      "description": "Nhập email đã đăng ký, chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu.",
+      "email": "Email",
+      "submit": "Gửi hướng dẫn",
+      "back": "Quay lại đăng nhập",
+      "sentTitle": "Kiểm tra email",
+      "sent": "Nếu email đã đăng ký, hướng dẫn đặt lại mật khẩu đã được gửi tới hộp thư của bạn.",
+      "demoNote": "Bản demo không gửi email thật. Dùng link dưới đây để đặt lại mật khẩu:",
+      "demoLink": "Mở link đặt lại mật khẩu"
+    },
+    "reset": {
+      "metaTitle": "Đặt lại mật khẩu",
+      "title": "Đặt lại mật khẩu",
+      "description": "Nhập mật khẩu mới cho tài khoản của bạn.",
+      "password": "Mật khẩu mới",
+      "confirmPassword": "Nhập lại mật khẩu mới",
+      "submit": "Đặt lại mật khẩu",
+      "success": "Đã đặt lại mật khẩu. Vui lòng đăng nhập bằng mật khẩu mới.",
+      "goLogin": "Đăng nhập",
+      "missingToken": "Link đặt lại mật khẩu không hợp lệ. Vui lòng gửi lại yêu cầu quên mật khẩu."
+    },
+    "errors": {
+      "required": "Vui lòng nhập thông tin này.",
+      "tooShort": "Nội dung quá ngắn.",
+      "tooLong": "Nội dung quá dài.",
+      "emailInvalid": "Email chưa đúng định dạng, ví dụ: ten@gmail.com.",
+      "passwordWeak": "Mật khẩu tối thiểu 8 ký tự, có cả chữ và số.",
+      "passwordTooLong": "Mật khẩu quá dài.",
+      "passwordMismatch": "Mật khẩu nhập lại không khớp.",
+      "passwordIncorrect": "Mật khẩu hiện tại không đúng.",
+      "consentRequired": "Vui lòng đồng ý với chính sách bảo vệ dữ liệu.",
+      "emailTaken": "Email này đã được đăng ký. Vui lòng đăng nhập.",
+      "invalidCredentials": "Email hoặc mật khẩu không đúng.",
+      "rateLimited": "Bạn thao tác quá nhiều lần. Vui lòng thử lại sau ít phút.",
+      "resetTokenInvalid": "Link đặt lại mật khẩu không hợp lệ hoặc đã hết hạn.",
+      "networkError": "Không kết nối được máy chủ. Vui lòng kiểm tra mạng và thử lại.",
+      "generic": "Đã có lỗi xảy ra, vui lòng thử lại sau."
+    }
   }
 }

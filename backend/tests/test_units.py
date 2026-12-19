@@ -51,10 +51,11 @@ def test_reset_token_only_hash_is_stored():
 def test_session_token_roundtrip_and_expiry():
     s = Session(user_id="u1", role="admin", version=3)
     assert decode_session_token(create_session_token(s, remember=False)) == s
+    assert decode_session_token(create_session_token(s, remember=True)).remember is True
 
     old = datetime.now(UTC) - timedelta(days=2)
     assert decode_session_token(create_session_token(s, remember=False, now=old)) is None
-    assert decode_session_token(create_session_token(s, remember=True, now=old)) == s
+    assert decode_session_token(create_session_token(s, remember=True, now=old)).user_id == "u1"
 
 
 def test_session_token_rejects_tampering():

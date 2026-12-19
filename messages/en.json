@@ -448,5 +448,78 @@
       "booking": "Book a service",
       "locations": "Find showrooms & chargers"
     }
+  },
+  "Auth": {
+    "account": "Account",
+    "greeting": "Hello, {name}",
+    "openAccount": "Open account page",
+    "logout": "Log out",
+    "loggedOut": "You have been logged out.",
+    "tabs": {
+      "login": "Log in",
+      "register": "Sign up"
+    },
+    "login": {
+      "title": "Log in",
+      "description": "Log in to place deposits and see your orders and vehicles.",
+      "email": "Email",
+      "password": "Password",
+      "remember": "Remember me",
+      "forgot": "Forgot password?",
+      "submit": "Log in",
+      "success": "Logged in successfully."
+    },
+    "register": {
+      "title": "Create an account",
+      "description": "Create an account to track your deposits and appointments.",
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "At least 8 characters, with letters and numbers.",
+      "confirmPassword": "Confirm password",
+      "consent": "I agree to VinFast processing my personal data under the <link>Data Protection Policy</link>.",
+      "newsletter": "Receive offers and service news by email.",
+      "submit": "Sign up",
+      "success": "Account created."
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "description": "Enter your registered email and we will send reset instructions.",
+      "email": "Email",
+      "submit": "Send instructions",
+      "back": "Back to log in",
+      "sentTitle": "Check your email",
+      "sent": "If the email is registered, password reset instructions have been sent to your inbox.",
+      "demoNote": "This demo does not send real emails. Use the link below to reset your password:",
+      "demoLink": "Open reset link"
+    },
+    "reset": {
+      "metaTitle": "Reset password",
+      "title": "Reset password",
+      "description": "Enter a new password for your account.",
+      "password": "New password",
+      "confirmPassword": "Confirm new password",
+      "submit": "Reset password",
+      "success": "Your password has been reset. Please log in with the new password.",
+      "goLogin": "Log in",
+      "missingToken": "This reset link is invalid. Please request a new one."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooShort": "Too short.",
+      "tooLong": "Too long.",
+      "emailInvalid": "Invalid email, e.g. name@gmail.com.",
+      "passwordWeak": "Use at least 8 characters with letters and numbers.",
+      "passwordTooLong": "Password is too long.",
+      "passwordMismatch": "Passwords do not match.",
+      "passwordIncorrect": "Current password is incorrect.",
+      "consentRequired": "Please accept the data protection policy.",
+      "emailTaken": "This email is already registered. Please log in.",
+      "invalidCredentials": "Incorrect email or password.",
+      "rateLimited": "Too many attempts. Please try again in a few minutes.",
+      "resetTokenInvalid": "This reset link is invalid or has expired.",
+      "networkError": "Cannot reach the server. Please check your connection and try again.",
+      "generic": "Something went wrong, please try again later."
+    }
   }
 }

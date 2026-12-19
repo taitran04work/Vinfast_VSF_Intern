@@ -385,6 +385,7 @@ Quy tắc giữa các lớp:
 
 - `src/lib/api/client.ts` (chạy trên trình duyệt): bọc `fetch` cho `/api/v1/*`, gửi JSON, gửi kèm cookie (`credentials: "same-origin"`), trả `{ data } | { error }` theo §6.6.
 - `src/lib/api/server.ts` (`import "server-only"`): gọi `API_INTERNAL_URL` từ Server Component, chuyển tiếp `Cookie`, `cache: "no-store"`. Chỉ gọi trong `<Suspense>`, vì đọc `cookies()` ngoài Suspense là lỗi build khi bật Cache Components.
+- Trạng thái đăng nhập trên header: `AuthProvider` (client) gọi `GET /api/v1/me` sau khi trang tải, nên trang công khai vẫn prerender tĩnh, không đọc cookie trên server. Modal F-03 nằm trong provider; `?login=1&next=` trên URL (do `proxy.ts` chuyển tới) tự mở modal.
 - Form dùng component client: validate nhẹ ngay khi nhập (bắt buộc, độ dài, cùng regex với §6.6) cho trải nghiệm tốt. **Server mới là nơi quyết định**: lỗi theo từng trường từ API được dịch qua `messages/{vi,en}.json` và hiện dưới ô nhập.
 - Hai Server Action đang có (`submitLead`, `subscribeNewsletter`) chuyển thành gọi `/api/v1/leads` và `/api/v1/newsletter` từ client. Mã lỗi giữ nguyên để không phải dịch lại.
 - Sau khi ghi thành công, trang cần dữ liệu mới thì gọi `router.refresh()`.
@@ -536,7 +537,7 @@ Tiền tố chung `/api/v1`. Auth: `—` công khai, `user` cần đăng nhập,
 - **Seed** (`uv run python -m app.seed`) chạy lại bao nhiêu lần cũng ra cùng kết quả (upsert):
   - danh mục từ `data/catalog/*.json`;
   - voucher demo: `VFDEMO5` giảm 5%, tối đa 20.000.000đ; `INTERN10M` giảm 10.000.000đ;
-  - 2 tài khoản: `demo@vfast.local` và `admin@vfast.local`. Mật khẩu lấy từ biến môi trường `SEED_DEMO_PASSWORD` và `SEED_ADMIN_PASSWORD`; thiếu biến thì không tạo tài khoản.
+  - 2 tài khoản: `demo@example.com` và `admin@example.com`. Mật khẩu lấy từ biến môi trường `SEED_DEMO_PASSWORD` và `SEED_ADMIN_PASSWORD`; thiếu biến thì không tạo tài khoản.
 - **Docker:** `backend/Dockerfile` dựa trên `python:3.12-slim` với uv, cài theo `uv.lock`, chép `app/`, `alembic/` và `data/catalog/` (build context là gốc repo). Chạy bằng user không phải root.
 - **Compose production** (`deploy/compose.yml`) thêm service `api`:
   - image `ghcr.io/<repo>-api:<sha>`, `env_file: .env`, không publish cổng;

@@ -3,11 +3,12 @@
 import { Suspense, useState } from "react";
 import { NavigationMenu } from "radix-ui";
 import { useTranslations } from "next-intl";
-import { ChevronDown, Menu, User } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { simpleLinks } from "@/config/navigation";
 import { cn } from "@/lib/utils";
+import { AccountButton } from "@/components/auth/account-button";
 import { Logo } from "./logo";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileDrawer } from "./mobile-drawer";
@@ -142,14 +143,7 @@ export function SiteHeader() {
 
           <div className="ml-auto flex items-center gap-2 xl:ml-0">
             <LocaleSwitcher className="hidden lg:flex" />
-            {/* TODO(T-21): mở modal đăng nhập (F-03) thay vì chuyển trang */}
-            <Link
-              href="/tai-khoan/xe-cua-toi"
-              className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "h-10 px-3")}
-            >
-              <User className="sm:hidden" aria-hidden />
-              <span className="sr-only sm:not-sr-only">{t("account")}</span>
-            </Link>
+            <AccountButton />
             <Link
               href="/lai-thu"
               className={cn(buttonVariants({ size: "sm" }), "hidden h-11 px-5 sm:inline-flex")}

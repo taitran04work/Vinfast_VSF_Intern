@@ -10,7 +10,7 @@ from fastapi import APIRouter, FastAPI
 from app.config import get_settings
 from app.errors import install_error_handlers
 from app.middleware import install_middleware
-from app.routers import health
+from app.routers import auth, health, me
 
 API_PREFIX = "/api/v1"
 
@@ -32,7 +32,8 @@ def create_app() -> FastAPI:
     install_middleware(app)
 
     api = APIRouter(prefix=API_PREFIX)
-    api.include_router(health.router)
+    for module in (health, auth, me):
+        api.include_router(module.router)
     app.include_router(api)
     return app
 

@@ -1,5 +1,6 @@
 import { use } from "react";
 import { setRequestLocale } from "next-intl/server";
+import { AuthProvider } from "@/components/auth/auth-provider";
 import { InternBanner } from "@/components/layout/intern-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -12,7 +13,7 @@ export default function SiteLayout({ children, params }: LayoutProps<"/[locale]"
   setRequestLocale(use(params).locale as AppLocale);
 
   return (
-    <>
+    <AuthProvider>
       <SkipLink />
       <InternBanner />
       <SiteHeader />
@@ -20,6 +21,6 @@ export default function SiteLayout({ children, params }: LayoutProps<"/[locale]"
         {children}
       </div>
       <SiteFooter />
-    </>
+    </AuthProvider>
   );
 }
