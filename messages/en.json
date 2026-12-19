@@ -138,8 +138,138 @@
     }
   },
   "Home": {
-    "placeholderTitle": "VinFast Web Clone 3D",
-    "placeholderBody": "The home page is under construction (T-07)."
+    "title": "VinFast electric cars and scooters",
+    "hero": {
+      "label": "Featured offers",
+      "prev": "Previous banner",
+      "next": "Next banner",
+      "goTo": "Show banner {index}",
+      "pause": "Pause banner rotation",
+      "play": "Resume banner rotation",
+      "slideOf": "Banner {index} of {total}",
+      "slides": {
+        "saving": "Save on every km, earn on every trip",
+        "vf6": "New VF 6: powerful, dynamic, the ideal family choice",
+        "vf5": "New VF 5: your smart and efficient companion",
+        "twoStyles": "Two styles, all your own",
+        "greenSwitch": "Go green: choose VinFast",
+        "refined": "More refined, more convenient",
+        "mpv7": "VF MPV 7: room for the whole family, on every journey"
+      }
+    },
+    "cars": {
+      "title": "VinFast electric cars",
+      "groupLabel": "Vehicle group",
+      "modelLabel": "Choose a model"
+    },
+    "scooters": {
+      "title": "VinFast electric scooters",
+      "groupLabel": "Segment",
+      "modelLabel": "Choose a model"
+    },
+    "showcase": {
+      "prev": "Previous model",
+      "next": "Next model",
+      "listedPrice": "Listed price {price}"
+    },
+    "specs": {
+      "carLine": "Segment",
+      "seats": "Seats",
+      "range": "Range up to",
+      "rangeHybrid": "Range (petrol & electric)",
+      "topSpeed": "Top speed",
+      "rangePerCharge": "Range per charge",
+      "maxPower": "Max power",
+      "trunk": "Storage",
+      "motorPower": "Motor power",
+      "battery": "Lithium-ion battery"
+    },
+    "specValues": {
+      "pickup": "Electric pickup"
+    },
+    "units": {
+      "seat": "seats",
+      "kmNedc": "km (NEDC)",
+      "kmWltp": "km (WLTP)",
+      "kmh": "km/h",
+      "kmPerCharge": "km/charge",
+      "kmPerCharge2": "km/charge (2 batteries)",
+      "watt": "W",
+      "liter": "L",
+      "volt": "V"
+    },
+    "afterSales": {
+      "title": "With you for the long haul",
+      "body": "Putting customers first, VinFast keeps improving its after-sales ecosystem with a leading warranty policy, a wide service network and a support team that is always ready, so you can drive with peace of mind for as long as you own your vehicle.",
+      "links": {
+        "carWarranty": "Car warranty policy",
+        "scooterWarranty": "Scooter warranty policy"
+      },
+      "cards": {
+        "warranty": {
+          "title": "Up to 10-year warranty",
+          "body": "Depending on model and battery.*"
+        },
+        "repairTime": {
+          "title": "Guaranteed repair times",
+          "body": "Transparent and on time.*"
+        },
+        "workshops": {
+          "title": "Nationwide service workshops",
+          "body": "Always ready to serve you."
+        }
+      }
+    },
+    "reveal": {
+      "title": "Driven by a greener future",
+      "body": "VinFast's strong commitment to accelerating the electric vehicle revolution and building a sustainable future. Beyond putting a Vietnamese brand on the global EV map, VinFast spreads the spirit of the green transition, working with the community to build a modern, sustainable and more environmentally friendly Vietnam.",
+      "globeAlt": "A globe covered in green forest",
+      "carAlt": "VinFast VF 9 seen from above"
+    },
+    "ecosystem": {
+      "title": "A complete ecosystem",
+      "body": "VinFast is everywhere, so every journey is convenient and seamless.",
+      "features": {
+        "buy": {
+          "title": "Easy buying",
+          "body": "Buy through our nationwide dealer network or the official online store."
+        },
+        "afterSales": {
+          "title": "Worry-free after-sales",
+          "body": "A nationwide service network with full warranty and customer support."
+        },
+        "charging": {
+          "title": "Easy charging",
+          "body": "155,000+ charging ports and battery swap stations nationwide."
+        }
+      },
+      "cta": "Find showrooms & chargers",
+      "mapAlt": "Map of VinFast showrooms and charging stations across Vietnam"
+    },
+    "tools": {
+      "title": "Buying made easier",
+      "body": "Tools that help you choose, try and own the right VinFast model.",
+      "items": {
+        "testDrive": "Book a test drive",
+        "compare": "Compare models",
+        "rollingCost": "On-the-road cost estimate",
+        "usageCost": "E-scooter running cost",
+        "installment": "Loan estimate"
+      }
+    },
+    "accessories": {
+      "title": "Elevate your style",
+      "body": "Express your style with genuine VinFast accessories and expand your experience with smart features and services from VF eStore.",
+      "more": "See more",
+      "explore": "Explore now",
+      "promoAlt": "Free 6-month Smart Connect trial for VinFast owners",
+      "items": {
+        "batteryCover": "High-voltage battery cover",
+        "lego": "VinFast VF 9 robot building set",
+        "umbrella": "Premium umbrella",
+        "wallCharger": "3 kW home charger"
+      }
+    }
   },
   "NotFound": {
     "title": "Page not found",

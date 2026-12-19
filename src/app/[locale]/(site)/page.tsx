@@ -1,38 +1,42 @@
-import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
-import { LocaleSwitcher } from "@/components/layout/locale-switcher";
-import { shortPrice } from "@/lib/format";
+import type { Metadata } from "next";
+import { useTranslations } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AfterSalesShowcase } from "@/components/home/after-sales-showcase";
+import { HeroCarousel } from "@/components/home/hero-carousel";
+import { RevealSection } from "@/components/home/reveal-section";
+import {
+  AccessoriesSection,
+  EcosystemSection,
+  ToolsSection,
+} from "@/components/home/static-sections";
+import { VehicleShowcase } from "@/components/home/vehicle-showcase";
+import { carGroups, heroSlides, scooterGroups } from "@/data/home";
 import type { AppLocale } from "@/i18n/routing";
 
-// Trang tạm. Trang chủ thật được làm ở T-07 (SPEC F-10).
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: locale as AppLocale, namespace: "Metadata" });
+  // Trang chủ dùng tiêu đề đầy đủ, không ghép template "%s | ..."
+  return { title: { absolute: t("title") } };
+}
+
+/** Trang chủ (SPEC F-10), thứ tự section giống vinfastauto.com/vn_vi. */
 export default function Home({ params }: PageProps<"/[locale]">) {
-  const { locale } = use(params);
-  setRequestLocale(locale as AppLocale);
-
-  const t = useTranslations();
-  const format = useFormatter();
-  const current = useLocale();
-
-  const price = 1_079_000_000;
-  const short = shortPrice(price, current);
+  setRequestLocale(use(params).locale as AppLocale);
+  const t = useTranslations("Home");
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-      <LocaleSwitcher />
-      <h1 className="heading-section">{t("Home.placeholderTitle")}</h1>
-      <p className="text-muted">{t("Home.placeholderBody")}</p>
-      <dl className="mt-4 grid gap-1 text-sm">
-        <div>
-          <dt className="inline text-muted">{t("Common.listedPrice")}: </dt>
-          <dd className="inline font-semibold">{format.number(price, "currency")}</dd>
-        </div>
-        <div>
-          <dd className="inline font-semibold">
-            {t("Common.priceFrom", { price: t(`Price.${short.unit}`, { value: short.value }) })}
-          </dd>
-        </div>
-      </dl>
+    <main>
+      <h1 className="sr-only">{t("title")}</h1>
+      <HeroCarousel slides={heroSlides} />
+      <VehicleShowcase groups={carGroups} kind="cars" />
+      <VehicleShowcase groups={scooterGroups} kind="scooters" />
+      <AfterSalesShowcase />
+      <RevealSection />
+      <EcosystemSection />
+      <ToolsSection />
+      <AccessoriesSection />
     </main>
   );
 }
