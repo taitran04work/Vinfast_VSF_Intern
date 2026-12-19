@@ -1,0 +1,95 @@
+name: Deploy
+
+# Push lên nhánh deploy -> kiểm tra (CI) -> build image đẩy lên GHCR -> SSH vào VPS chạy deploy/deploy.sh.
+# Cấu hình cần có (Settings > Secrets and variables > Actions), xem docs/DEPLOY.md:
+#   secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_KNOWN_HOSTS (tuỳ chọn: VPS_PORT)
+#   variables: SITE_URL (vd. https://20-243-162-80.sslip.io), USE_CADDY ("true" nếu VPS không có nginx)
+on:
+  push:
+    branches: [nguyenquoctoan0310] # đổi thành main khi nhóm gộp code
+  workflow_dispatch:
+
+# Không huỷ deploy đang chạy giữa chừng; lần sau xếp hàng chờ
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/vinfast-web
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      docker: false
+
+  image:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ vars.SITE_URL }}
+            GIT_SHA=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SSH_TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+      SSH_PORT: ${{ secrets.VPS_PORT || '22' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: deploy
+
+      - name: Cấu hình SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # known_hosts cố định trong secret: chống giả mạo máy chủ (không dùng ssh-keyscan lúc chạy)
+          printf '%s\n' "${{ secrets.VPS_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          printf 'Host vps\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n' \
+            "${{ secrets.VPS_HOST }}" "${{ secrets.VPS_USER }}" "$SSH_PORT" > ~/.ssh/config
+
+      - name: Chép file deploy lên VPS
+        run: scp deploy/compose.yml deploy/Caddyfile deploy/deploy.sh vps:/opt/vinfast/
+
+      - name: Chạy deploy.sh
+        run: |
+          # Token GHCR chỉ sống trong job này; đăng xuất ngay sau khi kéo image
+          ssh vps "docker login ghcr.io -u '${{ github.actor }}' --password-stdin" <<< "${{ secrets.GITHUB_TOKEN }}"
+          ssh vps "chmod +x /opt/vinfast/deploy.sh && APP_IMAGE='${{ env.IMAGE }}:${{ github.sha }}' USE_CADDY='${{ vars.USE_CADDY }}' /opt/vinfast/deploy.sh" \
+            || { ssh vps 'docker logout ghcr.io'; exit 1; }
+          ssh vps 'docker logout ghcr.io'
+
+      - name: Kiểm tra qua HTTPS
+        if: ${{ vars.SITE_URL != '' }}
+        run: |
+          for i in $(seq 1 10); do
+            curl -fsS "${{ vars.SITE_URL }}/api/health" && exit 0
+            sleep 3
+          done
+          exit 1

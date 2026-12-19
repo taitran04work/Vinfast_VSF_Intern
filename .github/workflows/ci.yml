@@ -4,6 +4,13 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Workflow deploy gọi lại các bước kiểm tra này trước khi build image
+  workflow_call:
+    inputs:
+      docker:
+        description: Build thử image Docker (deploy tự build nên bỏ qua)
+        type: boolean
+        default: true
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -32,6 +39,7 @@ jobs:
 
   docker:
     needs: check
+    if: ${{ inputs.docker != false }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

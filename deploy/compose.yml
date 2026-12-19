@@ -1,0 +1,60 @@
+# Production trên VPS (thư mục /opt/vinfast). Workflow deploy chép file này lên rồi chạy deploy.sh.
+#   docker compose up -d                    -> app + db, app chỉ nghe ở 127.0.0.1:${APP_PORT} (nginx sẵn có proxy vào)
+#   docker compose --profile caddy up -d    -> thêm Caddy chiếm 80/443, tự lấy HTTPS (khi VPS chưa có web server)
+name: vinfast
+
+services:
+  app:
+    image: ${APP_IMAGE:?Thiếu APP_IMAGE}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-vinfast}:${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-vinfast}
+    ports:
+      # Chỉ mở trong máy: ra Internet phải đi qua reverse proxy có HTTPS
+      - "127.0.0.1:${APP_PORT:-3100}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    logging: &logging
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vinfast}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-vinfast}
+    # Không publish cổng: chỉ app trong cùng network truy cập được
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    logging: *logging
+
+  caddy:
+    profiles: ["caddy"]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Thiếu DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [app]
+    logging: *logging
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:
