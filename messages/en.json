@@ -1,0 +1,66 @@
+{
+  "Metadata": {
+    "siteName": "VinFast Web Clone 3D",
+    "title": "VinFast - Electric cars and scooters",
+    "description": "Explore VinFast electric cars and scooters with an interactive 3D viewer. Internship project — not the official VinFast website."
+  },
+  "InternBanner": {
+    "text": "Internship project — not the official VinFast website.",
+    "close": "Dismiss notice"
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "Common": {
+    "deposit": "Reserve now",
+    "testDrive": "Book a test drive",
+    "viewDetails": "View details",
+    "downloadBrochure": "Download brochure",
+    "compare": "Compare models",
+    "next": "Next step",
+    "back": "Back",
+    "submit": "Submit",
+    "close": "Close",
+    "loading": "Loading...",
+    "required": "Required",
+    "priceFrom": "From {price}",
+    "listedPrice": "Listed price",
+    "seats": "{count} seats",
+    "hotline": "Hotline"
+  },
+  "Price": {
+    "million": "VND {value} million",
+    "billion": "VND {value} billion"
+  },
+  "Nav": {
+    "about": "About",
+    "cars": "Cars",
+    "scooters": "E-scooters",
+    "accessories": "Accessories",
+    "afterSales": "After-sales",
+    "charging": "Batteries & charging",
+    "energy": "Energy storage",
+    "account": "Account",
+    "menu": "Menu"
+  },
+  "Footer": {
+    "about": "About VinFast",
+    "news": "News",
+    "showrooms": "Showrooms & dealers",
+    "policies": "Policies",
+    "contact": "Contact",
+    "newsletter": "Subscribe to our newsletter",
+    "copyright": "© {year} VinFast Web Clone — internship project."
+  },
+  "Home": {
+    "placeholderTitle": "VinFast Web Clone 3D",
+    "placeholderBody": "The home page is under construction (T-07)."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or has been moved.",
+    "home": "Back to home"
+  }
+}

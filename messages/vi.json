@@ -1,0 +1,66 @@
+{
+  "Metadata": {
+    "siteName": "VinFast Web Clone 3D",
+    "title": "VinFast - Ô tô điện, xe máy điện",
+    "description": "Khám phá ô tô điện, xe máy điện VinFast với trình xem 3D. Dự án thực tập — không phải website chính thức của VinFast."
+  },
+  "InternBanner": {
+    "text": "Dự án thực tập — không phải website chính thức của VinFast.",
+    "close": "Đóng thông báo"
+  },
+  "LocaleSwitcher": {
+    "label": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "Common": {
+    "deposit": "Đặt cọc ngay",
+    "testDrive": "Đăng ký lái thử",
+    "viewDetails": "Xem chi tiết",
+    "downloadBrochure": "Tải Brochure",
+    "compare": "So sánh xe",
+    "next": "Bước tiếp theo",
+    "back": "Quay lại",
+    "submit": "Gửi",
+    "close": "Đóng",
+    "loading": "Đang tải...",
+    "required": "Bắt buộc",
+    "priceFrom": "Giá từ {price}",
+    "listedPrice": "Giá niêm yết",
+    "seats": "{count} chỗ",
+    "hotline": "Hotline"
+  },
+  "Price": {
+    "million": "{value} triệu đồng",
+    "billion": "{value} tỷ đồng"
+  },
+  "Nav": {
+    "about": "Giới thiệu",
+    "cars": "Ô tô",
+    "scooters": "Xe máy điện",
+    "accessories": "Phụ kiện xe",
+    "afterSales": "Dịch vụ hậu mãi",
+    "charging": "Pin và trạm sạc",
+    "energy": "Lưu trữ năng lượng",
+    "account": "Tài khoản",
+    "menu": "Menu"
+  },
+  "Footer": {
+    "about": "Về VinFast",
+    "news": "Tin tức",
+    "showrooms": "Showroom & Đại lý",
+    "policies": "Chính sách",
+    "contact": "Liên hệ",
+    "newsletter": "Đăng ký nhận tin",
+    "copyright": "© {year} VinFast Web Clone — dự án thực tập."
+  },
+  "Home": {
+    "placeholderTitle": "VinFast Web Clone 3D",
+    "placeholderBody": "Trang chủ đang được xây dựng (T-07)."
+  },
+  "NotFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Trang bạn tìm không tồn tại hoặc đã được di chuyển.",
+    "home": "Về trang chủ"
+  }
+}

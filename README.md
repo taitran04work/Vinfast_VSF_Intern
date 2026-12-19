@@ -40,6 +40,16 @@ docker compose --profile app up --build   # app + db, http://localhost:3000
 
 Image dùng output `standalone` của Next.js, chạy bằng user không phải root.
 
+## Đa ngôn ngữ (vi/en)
+
+- Mọi trang nằm dưới `src/app/[locale]/`; URL luôn có tiền tố `/vi` hoặc `/en`. `/` chuyển về `/vi` (xem `src/proxy.ts`).
+- Chuỗi giao diện đặt trong `messages/vi.json` (file chuẩn) và `messages/en.json`. Không hardcode chữ trong component.
+- `npm run i18n:check` báo key thiếu/thừa hoặc khác biến `{...}` giữa hai file (CI cũng chạy).
+- Link nội bộ dùng `Link`, `useRouter`, `redirect` từ `@/i18n/navigation`, **không** dùng `next/link`.
+- Server component: `getTranslations("Nav")`; client component: `useTranslations("Nav")`.
+- Trang mới nhận `params` phải gọi `setRequestLocale(locale)` để render tĩnh (xem `src/app/[locale]/page.tsx`).
+- Tiền: `format.number(gia, "currency")` → `1.079.000.000 ₫` / `VND 1,079,000,000`; giá rút gọn dùng `shortPrice()` trong `src/lib/format.ts` kèm message `Price.million` / `Price.billion`.
+
 ## Skill cho Claude Code (tuỳ chọn)
 
 Dự án dùng 3 bộ skill, cài cục bộ vào `.claude/skills/` (đã nằm trong `.gitignore`, không commit):
