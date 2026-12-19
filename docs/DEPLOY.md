@@ -190,7 +190,7 @@ ssh-keyscan -t ed25519 20.243.162.80     # dòng in ra dùng cho VPS_KNOWN_HOSTS
 
 ### 8.2. Khai báo secrets và variables
 
-Repo → **Settings → Secrets and variables → Actions**. Cần quyền **admin** repo (chủ repo `taitran04work` làm, hoặc cấp quyền admin cho bạn).
+Repo → **Settings → Secrets and variables → Actions** (tài khoản có quyền ghi vào repo là nhập được; nếu bị báo 403 thì nhờ chủ repo `taitran04work`).
 
 | Loại     | Tên               | Giá trị                                                 |
 | -------- | ----------------- | ------------------------------------------------------- |
