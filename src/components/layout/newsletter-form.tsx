@@ -6,7 +6,8 @@ import { CheckCircle2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { subscribeNewsletter, type NewsletterState } from "@/lib/actions/newsletter";
+import { Honeypot } from "@/components/ui/honeypot";
+import { subscribeNewsletter, type NewsletterState } from "@/lib/forms";
 
 const initialState: NewsletterState = { status: "idle", email: "" };
 
@@ -15,7 +16,7 @@ const initialState: NewsletterState = { status: "idle", email: "" };
  * - Có <label> gắn với input (ẩn bằng sr-only, tiêu đề ngay phía trên nói rõ mục đích).
  * - Bấm gửi: nút hiện loading; xong thì báo thành công hoặc lỗi ngay dưới ô nhập.
  * - Lỗi: giữ nguyên email đã nhập, ô được đánh dấu aria-invalid và nối với câu lỗi.
- * - Chạy cả khi JS chưa tải (form action là Server Action).
+ * - Gửi thẳng từ trình duyệt lên API `POST /newsletter` (giới hạn theo IP người gửi, có ô bẫy bot).
  */
 export function NewsletterForm() {
   const t = useTranslations("Footer.newsletter");
@@ -23,10 +24,11 @@ export function NewsletterForm() {
   const id = useId();
   const inputId = `${id}-email`;
   const msgId = `${id}-msg`;
-  const invalid = state.status === "invalid" || state.status === "error";
+  const invalid = state.status !== "idle" && state.status !== "success";
 
   return (
-    <form action={formAction} noValidate className="mx-auto w-full max-w-[686px]">
+    <form action={formAction} noValidate className="relative mx-auto w-full max-w-[686px]">
+      <Honeypot />
       <label htmlFor={inputId} className="sr-only">
         {t("emailLabel")}
       </label>
@@ -63,6 +65,9 @@ export function NewsletterForm() {
         )}
         {state.status === "invalid" && <span className="text-[#ffb4bb]">{t("invalidEmail")}</span>}
         {state.status === "error" && <span className="text-[#ffb4bb]">{t("error")}</span>}
+        {state.status === "rateLimited" && (
+          <span className="text-[#ffb4bb]">{t("rateLimited")}</span>
+        )}
       </p>
       <p className="text-center text-xs text-white/90">
         {t.rich("consent", {

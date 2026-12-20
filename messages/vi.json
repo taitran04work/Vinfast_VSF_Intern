@@ -134,7 +134,8 @@
       "consent": "Bằng cách đăng ký, Quý khách xác nhận đã đọc, hiểu và đồng ý với <link>Chính sách Quyền riêng tư</link> của VinFast.",
       "invalidEmail": "Email chưa đúng định dạng, ví dụ: ten@gmail.com.",
       "success": "Đăng ký thành công. Cảm ơn Quý khách!",
-      "error": "Chưa gửi được, vui lòng thử lại sau ít phút."
+      "error": "Chưa gửi được, vui lòng thử lại sau ít phút.",
+      "rateLimited": "Bạn gửi quá nhiều lần. Vui lòng thử lại sau ít phút."
     }
   },
   "Home": {
@@ -434,7 +435,8 @@
         "phoneInvalid": "Số điện thoại gồm 10 số, bắt đầu bằng 0. Ví dụ: 0912345678.",
         "emailInvalid": "Email chưa đúng định dạng, ví dụ: ten@gmail.com.",
         "consentRequired": "Vui lòng đồng ý với chính sách để VinFast liên hệ tư vấn."
-      }
+      },
+      "rateLimited": "Bạn gửi quá nhiều lần. Vui lòng thử lại sau ít phút."
     }
   },
   "Content": {
@@ -615,7 +617,9 @@
       "dateTooFar": "Chỉ đặt lịch trong 60 ngày tới.",
       "plateInvalid": "Biển số chưa đúng, ví dụ: 30A-123.45.",
       "birthDateInvalid": "Ngày sinh không hợp lệ.",
-      "outOfRange": "Giá trị nằm ngoài khoảng cho phép."
+      "outOfRange": "Giá trị nằm ngoài khoảng cho phép.",
+      "fileType": "Chỉ nhận file JPG, PNG hoặc PDF.",
+      "fileTooLarge": "File tối đa 5 MB."
     }
   },
   "Deposit": {
@@ -775,7 +779,9 @@
       "history": "Lịch sử giao dịch",
       "profile": "Thông tin cá nhân",
       "password": "Đổi mật khẩu",
-      "logout": "Đăng xuất"
+      "logout": "Đăng xuất",
+      "support": "Yêu cầu hỗ trợ",
+      "contact": "Liên hệ"
     },
     "vehicles": {
       "metaTitle": "Xe của tôi",
@@ -859,7 +865,69 @@
       "keepSubscription": "Giữ đăng ký"
     },
     "loginRequired": "Vui lòng đăng nhập để xem thông tin tài khoản.",
-    "login": "Đăng nhập"
+    "login": "Đăng nhập",
+    "support": {
+      "metaTitle": "Yêu cầu hỗ trợ",
+      "heading": "Yêu cầu hỗ trợ",
+      "new": "Tạo yêu cầu mới",
+      "empty": "Không có yêu cầu chưa xử lý",
+      "created": "Đã gửi yêu cầu hỗ trợ",
+      "title": "Tiêu đề",
+      "sector": "Lĩnh vực",
+      "vehicle": "Phương tiện",
+      "subject": "Chủ đề",
+      "workshop": "Xưởng dịch vụ",
+      "station": "Trạm sạc",
+      "chooseProvince": "Chọn Tỉnh/Thành phố trước",
+      "detail": "Chi tiết",
+      "attachment": "File đính kèm",
+      "attachmentHint": "1 file JPG, PNG hoặc PDF, tối đa 5 MB",
+      "licensePlate": "Biển số",
+      "channel": "Ưu tiên liên hệ qua",
+      "submit": "Gửi yêu cầu",
+      "cancel": "Huỷ",
+      "sectors": {
+        "car": "Ô tô",
+        "scooter": "Xe máy điện",
+        "bus": "Xe buýt"
+      },
+      "subjects": {
+        "service": "Bảo dưỡng, sửa chữa",
+        "charging": "Trạm sạc, pin",
+        "product": "Sản phẩm",
+        "sales": "Mua bán, đặt cọc",
+        "app": "Ứng dụng",
+        "other": "Khác"
+      },
+      "channels": {
+        "email": "Email",
+        "phone": "Điện thoại",
+        "both": "Cả hai"
+      },
+      "status": {
+        "new": "Mới",
+        "in_progress": "Đang xử lý",
+        "closed": "Đã đóng"
+      }
+    },
+    "contact": {
+      "metaTitle": "Liên hệ",
+      "heading": "Liên hệ",
+      "description": "Để lại lời nhắn, VinFast sẽ phản hồi qua kênh Quý khách chọn.",
+      "channel": "Quý khách muốn được liên hệ qua",
+      "channels": {
+        "email": "Gửi mail",
+        "phone": "Gọi điện"
+      },
+      "fullName": "Họ và tên",
+      "email": "Email",
+      "phone": "Số điện thoại",
+      "message": "Quý khách cần hỗ trợ gì?",
+      "newsletter": "Tôi muốn nhận thông báo về chương trình ưu đãi của VinFast",
+      "submit": "Gửi",
+      "success": "Đã gửi lời nhắn. VinFast sẽ liên hệ trong thời gian sớm nhất.",
+      "again": "Gửi lời nhắn khác"
+    }
   },
   "Locations": {
     "metaTitle": "Tìm showroom & trạm sạc",

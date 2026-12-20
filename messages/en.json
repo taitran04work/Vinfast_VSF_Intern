@@ -134,7 +134,8 @@
       "consent": "By signing up, you confirm that you have read, understood and agree to VinFast's <link>Privacy Policy</link>.",
       "invalidEmail": "Please enter a valid email, e.g. name@gmail.com.",
       "success": "You're signed up. Thank you!",
-      "error": "We couldn't send that. Please try again in a few minutes."
+      "error": "We couldn't send that. Please try again in a few minutes.",
+      "rateLimited": "Too many submissions. Please try again in a few minutes."
     }
   },
   "Home": {
@@ -434,7 +435,8 @@
         "phoneInvalid": "Phone numbers have 10 digits and start with 0, e.g. 0912345678.",
         "emailInvalid": "Please enter a valid email, e.g. name@gmail.com.",
         "consentRequired": "Please accept the policy so VinFast can contact you."
-      }
+      },
+      "rateLimited": "Too many submissions. Please try again in a few minutes."
     }
   },
   "Content": {
@@ -615,7 +617,9 @@
       "dateTooFar": "Bookings are open for the next 60 days only.",
       "plateInvalid": "Invalid plate number, e.g. 30A-123.45.",
       "birthDateInvalid": "Invalid date of birth.",
-      "outOfRange": "Value is out of range."
+      "outOfRange": "Value is out of range.",
+      "fileType": "Only JPG, PNG or PDF files are accepted.",
+      "fileTooLarge": "Files can be at most 5 MB."
     }
   },
   "Deposit": {
@@ -775,7 +779,9 @@
       "history": "Transaction history",
       "profile": "Personal info",
       "password": "Change password",
-      "logout": "Log out"
+      "logout": "Log out",
+      "support": "Support requests",
+      "contact": "Contact"
     },
     "vehicles": {
       "metaTitle": "My vehicles",
@@ -859,7 +865,69 @@
       "keepSubscription": "Keep subscription"
     },
     "loginRequired": "Please log in to view your account.",
-    "login": "Log in"
+    "login": "Log in",
+    "support": {
+      "metaTitle": "Support requests",
+      "heading": "Support requests",
+      "new": "New request",
+      "empty": "No open requests",
+      "created": "Support request sent",
+      "title": "Title",
+      "sector": "Category",
+      "vehicle": "Vehicle",
+      "subject": "Topic",
+      "workshop": "Service workshop",
+      "station": "Charging station",
+      "chooseProvince": "Choose a province first",
+      "detail": "Details",
+      "attachment": "Attachment",
+      "attachmentHint": "1 JPG, PNG or PDF file, up to 5 MB",
+      "licensePlate": "License plate",
+      "channel": "Preferred contact",
+      "submit": "Send request",
+      "cancel": "Cancel",
+      "sectors": {
+        "car": "Car",
+        "scooter": "E-scooter",
+        "bus": "Bus"
+      },
+      "subjects": {
+        "service": "Maintenance, repair",
+        "charging": "Charging, battery",
+        "product": "Product",
+        "sales": "Purchase, deposit",
+        "app": "App",
+        "other": "Other"
+      },
+      "channels": {
+        "email": "Email",
+        "phone": "Phone",
+        "both": "Both"
+      },
+      "status": {
+        "new": "New",
+        "in_progress": "In progress",
+        "closed": "Closed"
+      }
+    },
+    "contact": {
+      "metaTitle": "Contact",
+      "heading": "Contact",
+      "description": "Leave a message and VinFast will reply through the channel you choose.",
+      "channel": "How should we contact you?",
+      "channels": {
+        "email": "By email",
+        "phone": "By phone"
+      },
+      "fullName": "Full name",
+      "email": "Email",
+      "phone": "Phone number",
+      "message": "How can we help?",
+      "newsletter": "Send me news about VinFast offers",
+      "submit": "Send",
+      "success": "Message sent. VinFast will get back to you soon.",
+      "again": "Send another message"
+    }
   },
   "Locations": {
     "metaTitle": "Find showrooms & charging stations",

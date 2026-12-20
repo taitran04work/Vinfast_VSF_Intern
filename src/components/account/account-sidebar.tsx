@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Car, History, KeyRound, LogOut, Star, UserRound } from "lucide-react";
+import { Car, Headset, History, KeyRound, LogOut, Mail, Star, UserRound } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { key: "vehicles", href: "/tai-khoan/xe-cua-toi", icon: Car },
   { key: "history", href: "/tai-khoan/lich-su-giao-dich", icon: History },
+  { key: "support", href: "/tai-khoan/ho-tro", icon: Headset },
+  { key: "contact", href: "/tai-khoan/lien-he", icon: Mail },
   { key: "profile", href: "/tai-khoan/thong-tin", icon: UserRound },
   { key: "password", href: "/tai-khoan/thong-tin#doi-mat-khau", icon: KeyRound },
 ] as const;

@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { CheckboxField } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { Input, NativeSelect } from "@/components/ui/input";
-import { submitLead, type LeadState } from "@/lib/actions/lead";
+import { Honeypot } from "@/components/ui/honeypot";
+import { submitLead, type LeadState } from "@/lib/forms";
 
 export const LEAD_FORM_ID = "bao-gia";
 /** Sự kiện để nút "Nhận báo giá" trên thẻ xe chọn sẵn mẫu xe trong form */
@@ -25,7 +26,7 @@ const initialState: LeadState = {
  * - Nhãn hiện rõ trên từng ô, dấu * cho trường bắt buộc; lỗi hiện ngay dưới ô, ô lỗi có aria-invalid.
  * - Gửi lỗi: giữ lại mọi giá trị đã nhập và đưa focus về ô lỗi đầu tiên.
  * - Nút gửi luôn bấm được, chỉ khoá khi đang gửi (có spinner).
- * - Chạy cả khi JS chưa tải (form action là Server Action).
+ * - Gửi thẳng từ trình duyệt lên API `POST /leads` (giới hạn theo IP người gửi, có ô bẫy bot).
  */
 export function LeadForm({
   models,
@@ -96,8 +97,9 @@ export function LeadForm({
               startTransition(() => formAction(data));
             }}
             noValidate
-            className="mt-6 flex flex-col gap-4"
+            className="relative mt-6 flex flex-col gap-4"
           >
+            <Honeypot />
             <Field label={t("name")} htmlFor="lead-name" required error={err("name")}>
               <Input
                 id="lead-name"
@@ -184,6 +186,9 @@ export function LeadForm({
               {state.status === "success" && <span className="text-success">{t("success")}</span>}
               {state.status === "invalid" && <span className="text-danger">{t("fixErrors")}</span>}
               {state.status === "error" && <span className="text-danger">{t("error")}</span>}
+              {state.status === "rateLimited" && (
+                <span className="text-danger">{t("rateLimited")}</span>
+              )}
             </p>
           </form>
         </div>

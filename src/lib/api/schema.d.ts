@@ -337,6 +337,98 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/leads": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create Lead */
+    post: operations["create_lead_api_v1_leads_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/contact": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Create Contact
+     * @description Liên hệ lưu chung bảng leads (payload.kind = "contact") để admin xem một chỗ.
+     */
+    post: operations["create_contact_api_v1_contact_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/newsletter": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Create Subscription
+     * @description Email đã đăng ký vẫn trả thành công, không lộ email nào đã có.
+     */
+    post: operations["create_subscription_api_v1_newsletter_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/support-tickets": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Tickets */
+    get: operations["list_tickets_api_v1_support_tickets_get"];
+    put?: never;
+    /** Create Ticket */
+    post: operations["create_ticket_api_v1_support_tickets_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/support-tickets/{ticket_id}/attachment": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Download Attachment */
+    get: operations["download_attachment_api_v1_support_tickets__ticket_id__attachment_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -421,6 +513,49 @@ export interface components {
       /** Hex */
       hex: string;
     };
+    /** ContactIn */
+    ContactIn: {
+      /**
+       * Locale
+       * @default vi
+       * @enum {string}
+       */
+      locale: "vi" | "en";
+      /**
+       * Source
+       * @default
+       */
+      source: string;
+      /** Website */
+      website?: string | null;
+      /**
+       * Channel
+       * @enum {string}
+       */
+      channel: "email" | "phone";
+      /** Fullname */
+      fullName?: string | null;
+      /** Email */
+      email?: string | null;
+      /** Phone */
+      phone?: string | null;
+      /** Message */
+      message: string;
+      /**
+       * Newsletter
+       * @default false
+       */
+      newsletter: boolean;
+    };
+    /** CreatedOut */
+    CreatedOut: {
+      /**
+       * Ok
+       * @default true
+       * @constant
+       */
+      ok: true;
+    };
     /** ForgotPasswordIn */
     ForgotPasswordIn: {
       /** Email */
@@ -458,6 +593,40 @@ export interface components {
       db: "ok" | "down";
       /** Version */
       version: string;
+    };
+    /** LeadIn */
+    LeadIn: {
+      /**
+       * Locale
+       * @default vi
+       * @enum {string}
+       */
+      locale: "vi" | "en";
+      /**
+       * Source
+       * @default
+       */
+      source: string;
+      /** Website */
+      website?: string | null;
+      /** Fullname */
+      fullName: string;
+      /** Phone */
+      phone: string;
+      /** Email */
+      email?: string | null;
+      /** Modelslug */
+      modelSlug?: string | null;
+      /** Provincecode */
+      provinceCode?: string | null;
+      /** Purchasetime */
+      purchaseTime?: string | null;
+      /** Paymentmethod */
+      paymentMethod?: string | null;
+      /** Note */
+      note?: string | null;
+      /** Consent */
+      consent: boolean;
     };
     /** LocationOut */
     LocationOut: {
@@ -538,22 +707,6 @@ export interface components {
       slug: string;
       /** Name */
       name: string;
-    };
-    /** NewsletterIn */
-    NewsletterIn: {
-      /** Subscribed */
-      subscribed: boolean;
-      /** Reason */
-      reason?:
-        ("tooMany" | "notRelevant" | "neverSignedUp" | "noLongerInterested" | "other") | null;
-      /** Reasontext */
-      reasonText?: string | null;
-      /**
-       * Locale
-       * @default vi
-       * @enum {string}
-       */
-      locale: "vi" | "en";
     };
     /** OkOut */
     OkOut: {
@@ -855,6 +1008,60 @@ export interface components {
       /** Consent */
       consent: boolean;
     };
+    /** TicketLocationOut */
+    TicketLocationOut: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+      /** Address */
+      address: string;
+    };
+    /** TicketOut */
+    TicketOut: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Title */
+      title: string;
+      /** Sector */
+      sector: string | null;
+      /** Vehicle */
+      vehicle: string;
+      /** Subject */
+      subject: string;
+      /** Provincecode */
+      provinceCode: string | null;
+      location: components["schemas"]["TicketLocationOut"] | null;
+      /** Detail */
+      detail: string;
+      /** Hasattachment */
+      hasAttachment: boolean;
+      /** Fullname */
+      fullName: string;
+      /** Phone */
+      phone: string;
+      /** Email */
+      email: string;
+      /** Contactchannel */
+      contactChannel: string;
+      /** Licenseplate */
+      licensePlate: string | null;
+      /** Status */
+      status: string;
+      /**
+       * Createdat
+       * Format: date-time
+       */
+      createdAt: string;
+      /**
+       * Updatedat
+       * Format: date-time
+       */
+      updatedAt: string;
+    };
     /** UserOut */
     UserOut: {
       /**
@@ -912,6 +1119,40 @@ export interface components {
       /** Discount */
       discount: number;
       price: components["schemas"]["PriceOut"];
+    };
+    /** NewsletterIn */
+    app__schemas__forms__NewsletterIn: {
+      /**
+       * Locale
+       * @default vi
+       * @enum {string}
+       */
+      locale: "vi" | "en";
+      /**
+       * Source
+       * @default
+       */
+      source: string;
+      /** Website */
+      website?: string | null;
+      /** Email */
+      email: string;
+    };
+    /** NewsletterIn */
+    app__schemas__me__NewsletterIn: {
+      /** Subscribed */
+      subscribed: boolean;
+      /** Reason */
+      reason?:
+        ("tooMany" | "notRelevant" | "neverSignedUp" | "noLongerInterested" | "other") | null;
+      /** Reasontext */
+      reasonText?: string | null;
+      /**
+       * Locale
+       * @default vi
+       * @enum {string}
+       */
+      locale: "vi" | "en";
     };
   };
   responses: never;
@@ -1187,7 +1428,7 @@ export interface operations {
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["NewsletterIn"];
+        "application/json": components["schemas"]["app__schemas__me__NewsletterIn"];
       };
     };
     responses: {
@@ -1524,6 +1765,176 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["LocationOut"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  create_lead_api_v1_leads_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["LeadIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CreatedOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  create_contact_api_v1_contact_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ContactIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CreatedOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  create_subscription_api_v1_newsletter_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["app__schemas__forms__NewsletterIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CreatedOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_tickets_api_v1_support_tickets_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TicketOut"][];
+        };
+      };
+    };
+  };
+  create_ticket_api_v1_support_tickets_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TicketOut"];
+        };
+      };
+    };
+  };
+  download_attachment_api_v1_support_tickets__ticket_id__attachment_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        ticket_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": unknown;
         };
       };
       /** @description Validation Error */

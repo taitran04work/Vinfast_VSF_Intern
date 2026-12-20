@@ -70,6 +70,12 @@ class SupportTicket(UuidPk, Timestamps, Base):
     license_plate: Mapped[str | None] = mapped_column(String(15))
     status: Mapped[str] = mapped_column(String(12), default="new", server_default="new")
 
+    location: Mapped[Location | None] = relationship(lazy="joined")
+
+    @property
+    def has_attachment(self) -> bool:
+        return self.attachment_path is not None
+
 
 class Lead(UuidPk, CreatedAt, Base):
     __tablename__ = "leads"
