@@ -458,11 +458,11 @@ Tiền tố chung `/api/v1`. Auth: `—` công khai, `user` cần đăng nhập,
 | GET    | `/me` · PATCH `/me`                               | user  | Thông tin cá nhân, cập nhật                                                     | F-42             |
 | PUT    | `/me/newsletter`                                  | user  | `{ subscribed, reason? }`                                                       | F-42             |
 | GET    | `/me/vehicles`                                    | user  | Xe của tôi (đơn `paid`) + lịch bảo dưỡng tiếp theo                              | F-40             |
-| POST   | `/vouchers/validate`                              | user  | `{ code, modelSlug, variantSlug }` → `{ valid, discount }` (chỉ xem trước)      | F-20             |
+| POST   | `/vouchers/validate`                              | user  | Lựa chọn xe + `code` → `{ code, discount, price }` (chỉ xem trước)              | F-20             |
 | POST   | `/orders/quote`                                   | —     | Tính giá theo lựa chọn (trả `priceBreakdown`), để kiểm tra số hiển thị ở bước 1 | F-20             |
 | POST   | `/orders`                                         | user  | Tạo đơn `pending`, trả `{ code }`                                               | F-20             |
 | GET    | `/orders` · `/orders/{code}`                      | user  | Lịch sử, chi tiết (của chính mình)                                              | F-41, F-20       |
-| POST   | `/orders/{code}/mock-payment`                     | user  | `{ outcome: "success" \| "failure", method }` → trạng thái mới                  | F-20             |
+| POST   | `/orders/{code}/mock-payment`                     | user  | `{ outcome: "success" \| "failure" }` → đơn với trạng thái mới                  | F-20             |
 | POST   | `/orders/{code}/retry`                            | user  | Đơn `failed` quay về `pending`                                                  | F-20             |
 | POST   | `/bookings`                                       | —     | Lái thử / dịch vụ (`kind`); có cookie hợp lệ thì gắn `userId`                   | F-21, F-22       |
 | GET    | `/bookings`                                       | user  | Lịch của tôi                                                                    | F-41             |
@@ -483,7 +483,7 @@ Tiền tố chung `/api/v1`. Auth: `—` công khai, `user` cần đăng nhập,
 1. **Giá luôn tính lại trên server** (`services/pricing.py`) từ slug phiên bản, màu, pin mà client gửi lên:
    `total = variant.price + ext_color.surcharge + battery.price_delta − discount`, trong đó `discount` lấy từ voucher (loại `percent` bị chặn bởi `max_discount`) và tổng không nhỏ hơn 0.
    Bước 1 hiển thị giá tính ngay trên client từ catalog JSON (cùng công thức) cho nhanh. Số tiền trong đơn luôn là số server tính.
-2. Kiểm tra tính nhất quán: phiên bản, màu và pin phải thuộc đúng mẫu xe; showroom phải có `type = Showroom ô tô` và nằm trong tỉnh đã chọn.
+2. Kiểm tra tính nhất quán: phiên bản, màu và pin phải thuộc đúng mẫu xe; showroom phải là showroom ô tô (`showroom_car`, cả xe buýt) hoặc showroom xe máy (`showroom_scooter`) theo loại xe, và nằm trong tỉnh đã chọn. Lỗi lựa chọn trả 400 với mã trường `invalidChoice`.
 3. **Voucher:** còn `active`, trong khoảng `valid_from..valid_to`, áp dụng cho mẫu xe (`model_slugs` rỗng nghĩa là áp dụng mọi xe), chưa hết `usage_limit`. `/vouchers/validate` chỉ xem trước. `POST /orders` kiểm tra lại và tăng `used_count` **trong cùng transaction** với lệnh tạo đơn (`UPDATE … WHERE used_count < usage_limit`, không có dòng nào được cập nhật thì trả 409 `voucherExhausted`).
 4. **Mã đơn:** `VF` + `yyMMdd` + `-` + 4 ký tự base32 không dễ nhầm (bỏ `0 O 1 I`), ví dụ `VF261220-K7Q2`. Trùng thì sinh lại, tối đa 3 lần.
 5. **Số tiền cọc** = `deposit_amount` của mẫu xe, chụp lại vào đơn lúc tạo, cùng với `price_breakdown`.

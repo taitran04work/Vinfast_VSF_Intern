@@ -24,10 +24,285 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/auth/register": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Register */
+    post: operations["register_api_v1_auth_register_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/auth/login": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Login */
+    post: operations["login_api_v1_auth_login_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/auth/logout": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Logout */
+    post: operations["logout_api_v1_auth_logout_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/auth/forgot-password": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Forgot Password */
+    post: operations["forgot_password_api_v1_auth_forgot_password_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/auth/reset-password": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Reset Password */
+    post: operations["reset_password_api_v1_auth_reset_password_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/auth/change-password": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Change Password */
+    post: operations["change_password_api_v1_auth_change_password_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/me": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Me */
+    get: operations["get_me_api_v1_me_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/orders/quote": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Quote
+     * @description Giá theo lựa chọn (không có voucher), để kiểm tra số hiển thị ở bước 1.
+     */
+    post: operations["quote_api_v1_orders_quote_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/vouchers/validate": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Validate Voucher
+     * @description Chỉ xem trước (bước 2). Lúc tạo đơn kiểm tra lại và mới trừ lượt.
+     */
+    post: operations["validate_voucher_api_v1_vouchers_validate_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/orders": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Orders */
+    get: operations["list_orders_api_v1_orders_get"];
+    put?: never;
+    /** Create Order */
+    post: operations["create_order_api_v1_orders_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/orders/{code}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Order */
+    get: operations["get_order_api_v1_orders__code__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/orders/{code}/mock-payment": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Mock Payment
+     * @description Cổng thanh toán giả lập: chỉ đơn pending, chưa hết hạn, của chính mình mới đổi trạng thái.
+     */
+    post: operations["mock_payment_api_v1_orders__code__mock_payment_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/orders/{code}/retry": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Retry Payment
+     * @description Đơn thanh toán thất bại quay lại chờ thanh toán, thêm 15 phút.
+     */
+    post: operations["retry_payment_api_v1_orders__code__retry_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /** ChangePasswordIn */
+    ChangePasswordIn: {
+      /** Currentpassword */
+      currentPassword: string;
+      /** Newpassword */
+      newPassword: string;
+      /** Confirmpassword */
+      confirmPassword: string;
+    };
+    /** ColorOut */
+    ColorOut: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+      /** Hex */
+      hex: string;
+    };
+    /** ForgotPasswordIn */
+    ForgotPasswordIn: {
+      /** Email */
+      email: string;
+      /**
+       * Locale
+       * @default vi
+       * @enum {string}
+       */
+      locale: "vi" | "en";
+    };
+    /** ForgotPasswordOut */
+    ForgotPasswordOut: {
+      /** Message */
+      message: string;
+      /** Reseturl */
+      resetUrl?: string | null;
+    };
+    /** HTTPValidationError */
+    HTTPValidationError: {
+      /** Detail */
+      detail?: components["schemas"]["ValidationError"][];
+    };
     /** HealthOut */
     HealthOut: {
       /**
@@ -42,6 +317,295 @@ export interface components {
       db: "ok" | "down";
       /** Version */
       version: string;
+    };
+    /** LoginIn */
+    LoginIn: {
+      /** Email */
+      email: string;
+      /** Password */
+      password: string;
+      /**
+       * Remember
+       * @default false
+       */
+      remember: boolean;
+    };
+    /** MockPaymentIn */
+    MockPaymentIn: {
+      /**
+       * Outcome
+       * @enum {string}
+       */
+      outcome: "success" | "failure";
+    };
+    /** ModelOut */
+    ModelOut: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+      /** Image */
+      image: string | null;
+    };
+    /** NamedOut */
+    NamedOut: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+    };
+    /** OkOut */
+    OkOut: {
+      /**
+       * Ok
+       * @default true
+       */
+      ok: boolean;
+    };
+    /** OrderCreateIn */
+    OrderCreateIn: {
+      /** Modelslug */
+      modelSlug: string;
+      /** Variantslug */
+      variantSlug: string;
+      /** Exteriorslug */
+      exteriorSlug: string;
+      /** Interiorslug */
+      interiorSlug?: string | null;
+      /** Battery */
+      battery?: ("included" | "rental") | null;
+      /**
+       * Customertype
+       * @default individual
+       * @enum {string}
+       */
+      customerType: "individual" | "business";
+      /** Fullname */
+      fullName: string;
+      /** Phone */
+      phone: string;
+      /** Idnumber */
+      idNumber: string;
+      /** Email */
+      email: string;
+      /** Companyname */
+      companyName?: string | null;
+      /** Taxcode */
+      taxCode?: string | null;
+      /** Provincecode */
+      provinceCode: string;
+      /** Showroomslug */
+      showroomSlug: string;
+      /** Promotioncode */
+      promotionCode?: string | null;
+      /** Vouchercode */
+      voucherCode?: string | null;
+      /** Salescode */
+      salesCode?: string | null;
+      /**
+       * Paymentmethod
+       * @enum {string}
+       */
+      paymentMethod: "atm" | "card" | "qr";
+      /** Acceptterms */
+      acceptTerms: boolean;
+    };
+    /** OrderOut */
+    OrderOut: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Code */
+      code: string;
+      /** Status */
+      status: string;
+      model: components["schemas"]["ModelOut"];
+      variant: components["schemas"]["NamedOut"];
+      extColor: components["schemas"]["ColorOut"];
+      intColor: components["schemas"]["ColorOut"] | null;
+      /** Battery */
+      battery: ("included" | "rental") | null;
+      /** Customertype */
+      customerType: string;
+      /** Fullname */
+      fullName: string;
+      /** Phone */
+      phone: string;
+      /** Idnumbermasked */
+      idNumberMasked: string;
+      /** Email */
+      email: string;
+      /** Companyname */
+      companyName: string | null;
+      /** Taxcode */
+      taxCode: string | null;
+      /** Provincecode */
+      provinceCode: string;
+      showroom: components["schemas"]["ShowroomOut"];
+      /** Vouchercode */
+      voucherCode: string | null;
+      /** Promotioncode */
+      promotionCode: string | null;
+      /** Salescode */
+      salesCode: string | null;
+      price: components["schemas"]["PriceOut"];
+      /** Totalprice */
+      totalPrice: number;
+      /** Depositamount */
+      depositAmount: number;
+      /** Paymentmethod */
+      paymentMethod: string | null;
+      /**
+       * Expiresat
+       * Format: date-time
+       */
+      expiresAt: string;
+      /** Paidat */
+      paidAt: string | null;
+      /**
+       * Createdat
+       * Format: date-time
+       */
+      createdAt: string;
+    };
+    /** PriceOut */
+    PriceOut: {
+      /** Variantprice */
+      variantPrice: number;
+      /** Colorsurcharge */
+      colorSurcharge: number;
+      /** Batterydelta */
+      batteryDelta: number;
+      /** Subtotal */
+      subtotal: number;
+      /** Discount */
+      discount: number;
+      /** Total */
+      total: number;
+    };
+    /** QuoteOut */
+    QuoteOut: {
+      price: components["schemas"]["PriceOut"];
+      /** Depositamount */
+      depositAmount: number;
+    };
+    /** RegisterIn */
+    RegisterIn: {
+      /** Name */
+      name: string;
+      /** Email */
+      email: string;
+      /** Password */
+      password: string;
+      /** Confirmpassword */
+      confirmPassword: string;
+      /** Consent */
+      consent: boolean;
+      /**
+       * Newsletter
+       * @default false
+       */
+      newsletter: boolean;
+      /**
+       * Locale
+       * @default vi
+       * @enum {string}
+       */
+      locale: "vi" | "en";
+    };
+    /** ResetPasswordIn */
+    ResetPasswordIn: {
+      /** Token */
+      token: string;
+      /** Password */
+      password: string;
+      /** Confirmpassword */
+      confirmPassword: string;
+    };
+    /**
+     * SelectionIn
+     * @description Lựa chọn ở bước 1 (F-20). Giá không gửi lên: server tự tính.
+     */
+    SelectionIn: {
+      /** Modelslug */
+      modelSlug: string;
+      /** Variantslug */
+      variantSlug: string;
+      /** Exteriorslug */
+      exteriorSlug: string;
+      /** Interiorslug */
+      interiorSlug?: string | null;
+      /** Battery */
+      battery?: ("included" | "rental") | null;
+    };
+    /** ShowroomOut */
+    ShowroomOut: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+      /** Address */
+      address: string;
+    };
+    /** UserOut */
+    UserOut: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Name */
+      name: string;
+      /** Email */
+      email: string;
+      /** Phone */
+      phone: string | null;
+      /** Birthdate */
+      birthDate: string | null;
+      /** Address */
+      address: string | null;
+      /** Role */
+      role: string;
+      /** Newsletter */
+      newsletter: boolean;
+    };
+    /** ValidationError */
+    ValidationError: {
+      /** Location */
+      loc: (string | number)[];
+      /** Message */
+      msg: string;
+      /** Error Type */
+      type: string;
+      /** Input */
+      input?: unknown;
+      /** Context */
+      ctx?: Record<string, never>;
+    };
+    /** VoucherValidateIn */
+    VoucherValidateIn: {
+      /** Modelslug */
+      modelSlug: string;
+      /** Variantslug */
+      variantSlug: string;
+      /** Exteriorslug */
+      exteriorSlug: string;
+      /** Interiorslug */
+      interiorSlug?: string | null;
+      /** Battery */
+      battery?: ("included" | "rental") | null;
+      /** Code */
+      code: string;
+    };
+    /** VoucherValidateOut */
+    VoucherValidateOut: {
+      /** Code */
+      code: string;
+      /** Discount */
+      discount: number;
+      price: components["schemas"]["PriceOut"];
     };
   };
   responses: never;
@@ -68,6 +632,425 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["HealthOut"];
+        };
+      };
+    };
+  };
+  register_api_v1_auth_register_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RegisterIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["UserOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  login_api_v1_auth_login_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["LoginIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["UserOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  logout_api_v1_auth_logout_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  forgot_password_api_v1_auth_forgot_password_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ForgotPasswordIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ForgotPasswordOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  reset_password_api_v1_auth_reset_password_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ResetPasswordIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["OkOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  change_password_api_v1_auth_change_password_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ChangePasswordIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["OkOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_me_api_v1_me_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["UserOut"];
+        };
+      };
+    };
+  };
+  quote_api_v1_orders_quote_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SelectionIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["QuoteOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  validate_voucher_api_v1_vouchers_validate_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["VoucherValidateIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["VoucherValidateOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_orders_api_v1_orders_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["OrderOut"][];
+        };
+      };
+    };
+  };
+  create_order_api_v1_orders_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["OrderCreateIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["OrderOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_order_api_v1_orders__code__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        code: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["OrderOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  mock_payment_api_v1_orders__code__mock_payment_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        code: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["MockPaymentIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["OrderOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  retry_payment_api_v1_orders__code__retry_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        code: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["OrderOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
         };
       };
     };
