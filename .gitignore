@@ -58,3 +58,6 @@ __pycache__/
 
 # Cache tải từ Overpass của scripts/import-osm-locations.py
 /.osm-cache/
+
+/client/
+/server/

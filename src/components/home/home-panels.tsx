@@ -19,7 +19,7 @@ export function EcosystemPanel() {
       aria-labelledby="ecosystem-panel-title"
       className="justify-center bg-white"
     >
-      <div className="mx-auto grid w-full max-w-[1600px] items-center gap-8 px-5 py-12 md:px-10 lg:pr-20 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto grid w-full max-w-[1600px] items-center gap-8 px-5 py-12 md:px-10 lg:grid-cols-12 lg:gap-12 lg:pr-20">
         <div className="lg:col-span-5 xl:col-span-4">
           <h2 id="ecosystem-panel-title" className="reveal-item heading-section">
             {t("title")}
@@ -91,7 +91,7 @@ export function StartPanel() {
         aria-hidden
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(5,8,14,0.9)_0%,rgba(5,8,14,0.55)_55%,rgba(5,8,14,0.35)_100%)]"
       />
-      <div className="relative z-0 mx-auto grid w-full max-w-[1600px] gap-10 px-5 py-14 md:px-10 lg:pr-20 lg:grid-cols-12 lg:items-center">
+      <div className="relative z-0 mx-auto grid w-full max-w-[1600px] gap-10 px-5 py-14 md:px-10 lg:grid-cols-12 lg:items-center lg:pr-20">
         <div className="lg:col-span-6">
           <p className="reveal-item text-sm font-semibold tracking-[0.2em] text-brand-100 uppercase">
             {t("start.eyebrow")}
