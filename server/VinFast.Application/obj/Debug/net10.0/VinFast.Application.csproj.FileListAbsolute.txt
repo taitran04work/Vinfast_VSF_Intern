@@ -1,0 +1,16 @@
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\obj\Debug\net10.0\VinFast.Application.csproj.AssemblyReference.cache
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\obj\Debug\net10.0\VinFast.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\obj\Debug\net10.0\VinFast.Application.AssemblyInfoInputs.cache
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\obj\Debug\net10.0\VinFast.Application.AssemblyInfo.cs
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\obj\Debug\net10.0\VinFast.Application.csproj.CoreCompileInputs.cache
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\obj\Debug\net10.0\VinFast.Application.sourcelink.json
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\bin\Debug\net10.0\VinFast.Application.deps.json
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\bin\Debug\net10.0\VinFast.Application.dll
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\bin\Debug\net10.0\VinFast.Application.pdb
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\bin\Debug\net10.0\VinFast.Domain.dll
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\bin\Debug\net10.0\VinFast.Domain.pdb
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\obj\Debug\net10.0\VinFast..56111167.Up2Date
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\obj\Debug\net10.0\VinFast.Application.dll
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\obj\Debug\net10.0\refint\VinFast.Application.dll
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\obj\Debug\net10.0\VinFast.Application.pdb
+D:\AIThucChienVin\Vinfasst_VSF_Intern\server\VinFast.Application\obj\Debug\net10.0\ref\VinFast.Application.dll

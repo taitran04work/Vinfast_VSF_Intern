@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   // Gói tối thiểu cho Docker (.next/standalone), xem Dockerfile
   output: "standalone",
   poweredByHeader: false,
+  // Banner trang chủ dùng quality 80 (ảnh lớn có chữ), còn lại mặc định 75
+  images: { qualities: [75, 80] },
   // Trang nội dung đọc file .mdx bằng fs để dựng mục lục: đưa src/content vào gói standalone
   outputFileTracingIncludes: { "/[locale]/**": ["./src/content/**/*.mdx"] },
   async redirects() {

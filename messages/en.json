@@ -2,12 +2,7 @@
   "Metadata": {
     "siteName": "VinFast Web Clone 3D",
     "title": "VinFast - Electric cars and scooters",
-    "description": "Explore VinFast electric cars and scooters with an interactive 3D viewer. Internship project — not the official VinFast website."
-  },
-  "InternBanner": {
-    "text": "Internship project — not the official VinFast website.",
-    "label": "Project notice",
-    "close": "Dismiss notice"
+    "description": "Explore VinFast electric cars and scooters with an interactive 3D viewer."
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -140,6 +135,68 @@
   },
   "Home": {
     "title": "VinFast electric cars and scooters",
+    "intro": {
+      "label": "Introducing VinFast",
+      "scroll": "Scroll to explore",
+      "testDrive": "Book a test drive",
+      "slides": {
+        "vf9": {
+          "eyebrow": "VinFast VF 9",
+          "title": "A premium E-segment electric SUV",
+          "body": "Room for the whole family, with a quiet, smart drive on every journey.",
+          "cta": "Explore VF 9"
+        },
+        "vf3": {
+          "eyebrow": "VinFast VF 3",
+          "title": "Compact. Characterful. All-electric.",
+          "body": "Nimble in busy streets, easy to drive and park, and economical every day.",
+          "cta": "Explore VF 3"
+        },
+        "road": {
+          "eyebrow": "VinFast electric cars",
+          "title": "Save on every kilometre",
+          "body": "Electric cars from compact city runabouts to family SUVs, ready for every kind of trip.",
+          "cta": "See all cars"
+        },
+        "charging": {
+          "eyebrow": "Charging ecosystem",
+          "title": "Easy charging, worry-free journeys",
+          "body": "Charging stations and showrooms across the country, ready whenever you need them.",
+          "cta": "Find a charger"
+        }
+      }
+    },
+    "showroom": {
+      "explore": "Explore {name}",
+      "allScooters": "See all e-scooters",
+      "dragHint": "Drag to rotate",
+      "colorLabel": "Exterior colour",
+      "taglines": {
+        "vf-3": "A characterful electric mini car",
+        "vf-5": "An A-segment urban electric SUV",
+        "vf-6": "A youthful B-segment electric SUV",
+        "vf-7": "A sporty C-segment electric SUV",
+        "vf-8": "A D-segment electric SUV for families",
+        "vf-9": "A premium E-segment electric SUV",
+        "vf-mpv-7": "A roomy seven-seat electric MPV",
+        "vf-wild": "A rugged electric pickup"
+      }
+    },
+    "panels": {
+      "label": "Home page sections",
+      "hero": "Welcome",
+      "cars": "Electric cars",
+      "scooters": "E-scooters",
+      "green": "Green future",
+      "journey": "Journey",
+      "ecosystem": "Ecosystem",
+      "start": "Get started"
+    },
+    "start": {
+      "eyebrow": "Ready to roll",
+      "title": "Experience VinFast today",
+      "deposit": "Reserve online"
+    },
     "hero": {
       "label": "Featured offers",
       "prev": "Previous banner",
@@ -160,18 +217,15 @@
     },
     "cars": {
       "title": "VinFast electric cars",
-      "groupLabel": "Vehicle group",
       "modelLabel": "Choose a model"
     },
     "scooters": {
       "title": "VinFast electric scooters",
-      "groupLabel": "Segment",
       "modelLabel": "Choose a model"
     },
     "showcase": {
       "prev": "Previous model",
-      "next": "Next model",
-      "listedPrice": "Listed price {price}"
+      "next": "Next model"
     },
     "specs": {
       "carLine": "Segment",
@@ -199,25 +253,35 @@
       "liter": "L",
       "volt": "V"
     },
-    "afterSales": {
-      "title": "With you for the long haul",
-      "body": "Putting customers first, VinFast keeps improving its after-sales ecosystem with a leading warranty policy, a wide service network and a support team that is always ready, so you can drive with peace of mind for as long as you own your vehicle.",
-      "links": {
-        "carWarranty": "Car warranty policy",
-        "scooterWarranty": "Scooter warranty policy"
-      },
-      "cards": {
-        "warranty": {
+    "journey": {
+      "eyebrow": "Your journey with VinFast",
+      "title": "From your first test drive to every road trip",
+      "body": "Owning an EV is simple at every step: choose your car, place a deposit online, charge everywhere and always have someone looking after your car.",
+      "more": "Learn more",
+      "steps": {
+        "testDrive": {
+          "title": "Test drive at your door",
+          "body": "Book in minutes and a specialist brings the car to you."
+        },
+        "deposit": {
+          "title": "Deposit online, drive away with confidence",
+          "body": "Choose the trim, paint and battery option, then pay securely on the website."
+        },
+        "charging": {
+          "title": "Charge everywhere",
+          "body": "Over 150,000 charging ports nationwide; find stations and pay in the app."
+        },
+        "service": {
+          "title": "Caring service",
+          "body": "A wide service network; book maintenance in a few steps."
+        },
+        "care": {
           "title": "Up to 10-year warranty",
-          "body": "Depending on model and battery.*"
+          "body": "A leading warranty for both car and battery, plus 24/7 roadside assistance."
         },
-        "repairTime": {
-          "title": "Guaranteed repair times",
-          "body": "Transparent and on time.*"
-        },
-        "workshops": {
-          "title": "Nationwide service workshops",
-          "body": "Always ready to serve you."
+        "roadTrip": {
+          "title": "Ready for every road",
+          "body": "Long range per charge, a smooth ride and low cost per kilometre."
         }
       }
     },
@@ -256,19 +320,6 @@
         "rollingCost": "On-the-road cost estimate",
         "usageCost": "E-scooter running cost",
         "installment": "Loan estimate"
-      }
-    },
-    "accessories": {
-      "title": "Elevate your style",
-      "body": "Express your style with genuine VinFast accessories and expand your experience with smart features and services from VF eStore.",
-      "more": "See more",
-      "explore": "Explore now",
-      "promoAlt": "Free 6-month Smart Connect trial for VinFast owners",
-      "items": {
-        "batteryCover": "High-voltage battery cover",
-        "lego": "VinFast VF 9 robot building set",
-        "umbrella": "Premium umbrella",
-        "wallCharger": "3 kW home charger"
       }
     }
   },
@@ -466,6 +517,7 @@
     "fallback": "3D is not supported on this device, showing images",
     "error": "Could not load the 3D model, showing images",
     "credit": "3D model: {author} · CC BY 4.0",
+    "selfBuilt": "Illustrative 3D model built by the team, to real-world scale",
     "hintHotspots": "Drag to rotate, tap a glowing dot to see a feature",
     "closeHotspot": "Close description",
     "viewMode": "View",
@@ -526,6 +578,170 @@
         "taillight": {
           "title": "LED tail lights",
           "description": "Wing-shaped tail lights run across the rear, matching the front."
+        }
+      },
+      "vf-8": {
+        "vLight": {
+          "title": "V-shaped daytime light",
+          "description": "A wing-shaped LED strip across the nose that joins the VinFast logo, recognisable from afar on every model."
+        },
+        "headlight": {
+          "title": "LED headlights",
+          "description": "Headlights sit apart from the signature strip, giving clear light without dazzling oncoming traffic."
+        },
+        "wheel": {
+          "title": "Alloy wheels",
+          "description": "Aerodynamic alloy wheels sized to the body, reducing drag at speed."
+        },
+        "taillight": {
+          "title": "LED tail lights",
+          "description": "A horizontal tail-light strip that mirrors the front design, easy to spot at night."
+        },
+        "sunroof": {
+          "title": "Panoramic glass roof",
+          "description": "A large glass roof over both rows keeps the cabin airy and bright."
+        }
+      },
+      "vf-7": {
+        "vLight": {
+          "title": "V-shaped daytime light",
+          "description": "A wing-shaped LED strip across the nose that joins the VinFast logo, recognisable from afar on every model."
+        },
+        "headlight": {
+          "title": "LED headlights",
+          "description": "Headlights sit apart from the signature strip, giving clear light without dazzling oncoming traffic."
+        },
+        "wheel": {
+          "title": "Alloy wheels",
+          "description": "Aerodynamic alloy wheels sized to the body, reducing drag at speed."
+        },
+        "taillight": {
+          "title": "LED tail lights",
+          "description": "A horizontal tail-light strip that mirrors the front design, easy to spot at night."
+        },
+        "sunroof": {
+          "title": "Panoramic glass roof",
+          "description": "A glass roof stretching over both rows makes the cabin feel brighter and more open."
+        }
+      },
+      "vf-6": {
+        "vLight": {
+          "title": "V-shaped daytime light",
+          "description": "A wing-shaped LED strip across the nose that joins the VinFast logo, recognisable from afar on every model."
+        },
+        "headlight": {
+          "title": "LED headlights",
+          "description": "Headlights sit apart from the signature strip, giving clear light without dazzling oncoming traffic."
+        },
+        "wheel": {
+          "title": "Alloy wheels",
+          "description": "Aerodynamic alloy wheels sized to the body, reducing drag at speed."
+        },
+        "taillight": {
+          "title": "LED tail lights",
+          "description": "A horizontal tail-light strip that mirrors the front design, easy to spot at night."
+        }
+      },
+      "vf-5": {
+        "vLight": {
+          "title": "V-shaped daytime light",
+          "description": "A wing-shaped LED strip across the nose that joins the VinFast logo, recognisable from afar on every model."
+        },
+        "headlight": {
+          "title": "LED headlights",
+          "description": "Headlights sit apart from the signature strip, giving clear light without dazzling oncoming traffic."
+        },
+        "wheel": {
+          "title": "Alloy wheels",
+          "description": "Aerodynamic alloy wheels sized to the body, reducing drag at speed."
+        },
+        "taillight": {
+          "title": "LED tail lights",
+          "description": "A horizontal tail-light strip that mirrors the front design, easy to spot at night."
+        }
+      },
+      "vf-mpv-7": {
+        "vLight": {
+          "title": "V-shaped daytime light",
+          "description": "A wing-shaped LED strip across the nose that joins the VinFast logo, recognisable from afar on every model."
+        },
+        "headlight": {
+          "title": "LED headlights",
+          "description": "Headlights sit apart from the signature strip, giving clear light without dazzling oncoming traffic."
+        },
+        "wheel": {
+          "title": "Alloy wheels",
+          "description": "Aerodynamic alloy wheels sized to the body, reducing drag at speed."
+        },
+        "taillight": {
+          "title": "LED tail lights",
+          "description": "A horizontal tail-light strip that mirrors the front design, easy to spot at night."
+        },
+        "sunroof": {
+          "title": "Three-row cabin",
+          "description": "A tall, long roofline gives generous space in all three rows for bigger families."
+        }
+      },
+      "vf-2": {
+        "vLight": {
+          "title": "V-shaped daytime light",
+          "description": "A wing-shaped LED strip across the nose that joins the VinFast logo, recognisable from afar on every model."
+        },
+        "headlight": {
+          "title": "LED headlights",
+          "description": "Headlights sit apart from the signature strip, giving clear light without dazzling oncoming traffic."
+        },
+        "wheel": {
+          "title": "Alloy wheels",
+          "description": "Aerodynamic alloy wheels sized to the body, reducing drag at speed."
+        },
+        "taillight": {
+          "title": "LED tail lights",
+          "description": "A horizontal tail-light strip that mirrors the front design, easy to spot at night."
+        }
+      },
+      "ec-van": {
+        "vLight": {
+          "title": "V-shaped daytime light",
+          "description": "A wing-shaped LED strip across the nose that joins the VinFast logo, recognisable from afar on every model."
+        },
+        "headlight": {
+          "title": "LED headlights",
+          "description": "Headlights sit apart from the signature strip, giving clear light without dazzling oncoming traffic."
+        },
+        "wheel": {
+          "title": "Alloy wheels",
+          "description": "Aerodynamic alloy wheels sized to the body, reducing drag at speed."
+        },
+        "taillight": {
+          "title": "LED tail lights",
+          "description": "A horizontal tail-light strip that mirrors the front design, easy to spot at night."
+        },
+        "sunroof": {
+          "title": "Cargo space",
+          "description": "A boxy load area that makes the most of every litre, built for city deliveries."
+        }
+      },
+      "vf-wild": {
+        "vLight": {
+          "title": "V-shaped daytime light",
+          "description": "A wing-shaped LED strip across the nose that joins the VinFast logo, recognisable from afar on every model."
+        },
+        "headlight": {
+          "title": "LED headlights",
+          "description": "Headlights sit apart from the signature strip, giving clear light without dazzling oncoming traffic."
+        },
+        "wheel": {
+          "title": "Alloy wheels",
+          "description": "Aerodynamic alloy wheels sized to the body, reducing drag at speed."
+        },
+        "taillight": {
+          "title": "LED tail lights",
+          "description": "A horizontal tail-light strip that mirrors the front design, easy to spot at night."
+        },
+        "sunroof": {
+          "title": "Cargo bed",
+          "description": "An open bed for sports gear, camping kit or cargo: the signature of a pickup."
         }
       }
     }

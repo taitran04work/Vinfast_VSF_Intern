@@ -376,16 +376,22 @@ export function VehicleViewer({
         </>
       )}
 
-      {!interior && (
-        <a
-          href={vehicle.credit.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute top-3 left-3 text-[0.6875rem] text-subtle hover:text-ink hover:underline sm:top-auto sm:bottom-3"
-        >
-          {t("credit", { author: vehicle.credit.author })}
-        </a>
-      )}
+      {!interior &&
+        (vehicle.credit ? (
+          <a
+            href={vehicle.credit.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute top-3 left-3 text-[0.6875rem] text-subtle hover:text-ink hover:underline sm:top-auto sm:bottom-3"
+          >
+            {t("credit", { author: vehicle.credit.author })}
+          </a>
+        ) : (
+          // Model tự dựng bằng code (scripts/build-car-models.mjs): ghi rõ là mô hình minh hoạ
+          <span className="absolute top-3 left-3 text-[0.6875rem] text-subtle sm:top-auto sm:bottom-3">
+            {t("selfBuilt")}
+          </span>
+        ))}
     </div>
   );
 }

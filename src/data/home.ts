@@ -62,6 +62,65 @@ export const heroSlides: HeroSlide[] = [
   },
 ];
 
+/* ---------- Màn mở đầu trang chủ (components/home/home-hero.tsx) ---------- */
+
+export type HomeHeroSlide = {
+  /** key trong Home.intro.slides */
+  key: string;
+  /** Ảnh ngoại cảnh không có chữ in sẵn (chữ đặt bằng HTML) */
+  image: string;
+  /** object-position khi cắt ảnh theo khung màn hình (điện thoại cắt dọc) */
+  focus: string;
+  href: string;
+};
+
+export const homeHeroSlides: HomeHeroSlide[] = [
+  {
+    key: "vf9",
+    image: img("statics/car/vf9/hinh-anh-vinfast-vf9-exterior-slider-1-desktop.webp"),
+    focus: "35% 60%",
+    href: "/o-to/vf-9",
+  },
+  {
+    key: "vf3",
+    image: img(
+      "statics/car/vf3/xe-dien-vinfast-vf3-ngoai-that-mat-truoc-mau-vang-do-thi-desktop.webp",
+    ),
+    focus: "55% 70%",
+    href: "/o-to/vf-3",
+  },
+  {
+    key: "road",
+    image: img("statics/car/vf9/hinh-anh-vinfast-vf9-bottom-banner-desktop.webp"),
+    focus: "40% 70%",
+    href: "/o-to",
+  },
+  {
+    key: "charging",
+    image: img("oto-tram-sac-hero-banner.webp"),
+    focus: "30% 40%",
+    href: "/showroom-tram-sac",
+  },
+];
+
+/** Ảnh nền panel cuối trang chủ (lời mời lái thử + công cụ mua xe) */
+export const homeStart = {
+  image: img("statics/car/vf9/hinh-anh-vinfast-vf9-exterior-slider-3-desktop.webp"),
+};
+
+/** Mẫu xe trên hai phòng trưng bày 3D của trang chủ, theo thứ tự hiển thị (slug trong danh mục) */
+export const showroomCars = ["vf-3", "vf-5", "vf-6", "vf-7", "vf-8", "vf-9", "vf-mpv-7", "vf-wild"];
+export const showroomScooters = [
+  "rasad",
+  "vero-x",
+  "viper",
+  "kinet",
+  "feliz-2027",
+  "evo-grand",
+  "flazz",
+  "vf-drgnfly",
+];
+
 /* ---------- Xe (ô tô + xe máy) ---------- */
 
 export type SpecLabel =
@@ -473,25 +532,16 @@ export const scooterGroups: ShowcaseGroup[] = [
   },
 ];
 
-/* ---------- Hậu mãi ---------- */
+/* ---------- Hành trình sở hữu (dải lướt ngang) ---------- */
 
-export const afterSalesLinks = [
-  {
-    key: "carWarranty",
-    href: "/hau-mai/chinh-sach-bao-hanh-oto",
-    icon: img("icon-vinfatst-ecar.svg"),
-  },
-  {
-    key: "scooterWarranty",
-    href: "/hau-mai/chinh-sach-bao-hanh-xe-may",
-    icon: img("icon-vinfatst-ebike_0.svg"),
-  },
-] as const;
-
-export const afterSalesCards = [
-  { key: "warranty", image: img("showcase-bh-1.webp") },
-  { key: "repairTime", image: img("showcase-bh-2.webp") },
-  { key: "workshops", image: img("showcase-bh-3.webp") },
+/** Các bước sở hữu xe VinFast, mỗi bước dẫn tới trang tương ứng. Chữ ở Home.journey.steps.<key> */
+export const journeySteps = [
+  { key: "testDrive", image: img("test-drive.webp"), href: "/lai-thu" },
+  { key: "deposit", image: img("values-2.webp"), href: "/dat-coc/o-to" },
+  { key: "charging", image: img("oto-tram-sac-hero-banner.webp"), href: "/showroom-tram-sac" },
+  { key: "service", image: img("values-5.webp"), href: "/dat-lich-dich-vu" },
+  { key: "care", image: img("values-3.webp"), href: "/hau-mai/chinh-sach-bao-hanh-oto" },
+  { key: "roadTrip", image: img("lead-form-bg-tall.webp"), href: "/o-to" },
 ] as const;
 
 /* ---------- Reveal ---------- */
@@ -520,14 +570,3 @@ export const homeTools = [
   { key: "usageCost", href: "/du-toan/xe-may-dien", icon: img("icon-vinfast-ebike.webp") },
   { key: "installment", href: "/du-toan/tra-gop", icon: img("money.webp") },
 ] as const;
-
-/* ---------- Phụ kiện ---------- */
-
-export const accessories = [
-  { key: "batteryCover", image: img("hinh-anh-tam-che-pin.webp") },
-  { key: "lego", image: img("hinh-anh-bo-xep-hinh-lego.webp") },
-  { key: "umbrella", image: img("unbrella.webp") },
-  { key: "wallCharger", image: img("hinh-anh-bo-sac-treo-tuong.webp") },
-] as const;
-
-export const accessoriesPromo = img("hinh-anh-trai-nghiem-smart-connect-desktop-0210.webp");

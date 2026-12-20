@@ -37,7 +37,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
 
   return (
-    // suppressHydrationWarning: script của banner thực tập gắn data-intern-banner lên <html> trước khi React chạy
+    // suppressHydrationWarning: class của cuộn mượt (Lenis) và tiện ích trình duyệt có thể gắn lên <html>
     <html
       lang={locale}
       className={`${mulish.variable} h-full antialiased`}

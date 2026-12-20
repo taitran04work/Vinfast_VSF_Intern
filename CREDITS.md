@@ -12,7 +12,7 @@ Tài liệu PDF (sổ bảo hành, hướng dẫn sử dụng ứng dụng) khô
 
 ## Mô hình 3D
 
-Cả hai model dùng giấy phép [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): được dùng và chỉnh sửa, bắt buộc ghi tên tác giả. Thiết kế xe thuộc VinFast.
+Hai model tải về (VF 3, VF 9) dùng giấy phép [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): được dùng và chỉnh sửa, bắt buộc ghi tên tác giả. Thiết kế xe thuộc VinFast.
 
 | File                     | Model                                                                                                                             | Tác giả                                                            | Giấy phép |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------- |
@@ -26,6 +26,12 @@ Cả hai model dùng giấy phép [Creative Commons Attribution 4.0 (CC BY 4.0)]
 - Màu sơn thân xe được đổi khi hiển thị (vật liệu `Blue_Car_Paint.001` của VF 3, `Car_Paint.002` của VF 9).
 
 File gốc tải từ Sketchfab (cần đăng nhập) đặt tại `assets-src/models/` với tên mặc định của Sketchfab, không commit.
+
+### Model nhóm tự dựng
+
+`public/models/{vf-8,vf-7,vf-6,vf-5,vf-mpv-7,vf-2,ec-van,vf-wild}.glb` do nhóm dựng bằng code (`node scripts/build-car-models.mjs`, khoảng 45 giây), không dùng model của bên thứ ba. Dáng xe nhìn ngang lấy từ đường viền ảnh sản phẩm trên CDN VinFast (đã ghi sẵn trong script), kích thước theo `data/catalog/car-specs.json`. Đây là mô hình minh hoạ, không phải bản CAD của hãng: kính đặc, không có khoang lái, đèn và lưới tản nhiệt là mảng phẳng. Trình xem ghi rõ "Mô hình 3D minh hoạ do nhóm dựng".
+
+Các trang đời mới và bản Green dùng chung model với xe gốc: VF 8 Thế hệ mới → VF 8; VF 6 Mới, Nerio Green → VF 6; VF 5 Mới, VF 5 Green, Herio Green → VF 5; VF Limo Green → VF MPV 7; Minio Green → VF 2.
 
 ## Thư viện chép vào `public`
 
