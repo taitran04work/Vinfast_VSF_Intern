@@ -15,24 +15,25 @@ Thông số hiện tại:
 ## 1. Bức tranh tổng thể
 
 ```
- Trình duyệt ──HTTPS:443──► container "caddy" ──HTTP (mạng nội bộ Docker)──► container "app" (Next.js :3000)
-                              │ tự xin/gia hạn chứng chỉ Let's Encrypt                  │
-                                                                                      ▼
+ Trình duyệt ──HTTPS:443──► container "caddy" ──/api/v1/*──► container "api" (FastAPI :8000) ──┐
+                              │ tự xin/gia hạn chứng chỉ        còn lại ──► container "app" (Next.js :3000)
+                              │ Let's Encrypt                                                    ▼
                                                                          container "db" (PostgreSQL, không mở ra ngoài)
 
- git push ──► GitHub Actions: CI (lint, typecheck, build) ──► build image ──► GHCR ──SSH──► VPS: deploy.sh kéo image, khởi động lại
+ git push ──► GitHub Actions: CI (web + backend) ──► build 2 image (web, api) ──► GHCR ──SSH──► VPS: deploy.sh
+              deploy.sh: kéo image ──► migrate + seed bằng image api mới ──► đổi app, api ──► health check (lỗi thì quay về bản cũ)
 ```
 
 | Khái niệm                 | Hiểu ngắn gọn                                                                 | Trong dự án                                                        |
 | ------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | **Docker image**          | "Bản đóng gói" chứa sẵn Node, code đã build, chạy giống nhau ở mọi máy        | `Dockerfile` (multi-stage: cài deps → build → runtime gọn ~200 MB) |
-| **Container**             | Một image đang chạy                                                           | `app`, `db`, `caddy`                                               |
+| **Container**             | Một image đang chạy                                                           | `app`, `api`, `db`, `caddy`                                        |
 | **Docker Compose**        | File mô tả nhiều container chạy cùng nhau, mạng nội bộ, volume                | `deploy/compose.yml`                                               |
-| **Volume**                | Ổ dữ liệu nằm ngoài container, xoá container không mất dữ liệu                | `db-data` (Postgres), `caddy-data` (chứng chỉ)                     |
+| **Volume**                | Ổ dữ liệu nằm ngoài container, xoá container không mất dữ liệu                | `db-data` (Postgres), `caddy-data` (chứng chỉ), `api-uploads`      |
 | **Reverse proxy**         | Cửa ngõ nhận request từ Internet rồi chuyển vào app; lo HTTPS                 | Caddy (`deploy/Caddyfile`)                                         |
 | **HTTPS / Let's Encrypt** | Chứng chỉ miễn phí, xác minh bạn sở hữu tên miền qua cổng 80                  | Caddy tự làm, không cần certbot                                    |
 | **DNS name label**        | Azure cho Public IP một tên miền miễn phí `<label>.<vùng>.cloudapp.azure.com` | `vfast` → `vfast.japaneast.cloudapp.azure.com`                     |
-| **GHCR**                  | Kho chứa image của GitHub (ghcr.io)                                           | `ghcr.io/taitran04work/vinfast-web:<sha>`                          |
+| **GHCR**                  | Kho chứa image của GitHub (ghcr.io)                                           | `ghcr.io/taitran04work/vinfast-{web,api}:<sha>`                    |
 | **GitHub Actions**        | Máy ảo của GitHub chạy theo file YAML mỗi khi push                            | `.github/workflows/ci.yml`, `deploy.yml`                           |
 
 Một cổng chỉ do một tiến trình giữ. Caddy giữ 80/443; app chỉ nghe ở `127.0.0.1:3100` (để health check bằng `curl` trong máy) và Caddy gọi app qua mạng nội bộ của Compose bằng tên `app:3000`. Postgres không mở cổng nào ra ngoài.
@@ -223,21 +224,59 @@ ssh vinfast-vps
 cd /opt/vinfast
 docker compose ps                         # trạng thái
 docker compose logs -f --tail 100 app     # xem log app (Ctrl+C để thoát)
+docker compose logs -f --tail 100 api     # log API: mỗi request một dòng JSON (request_id, path, status, ms)
 docker compose logs --tail 50 caddy       # log HTTPS / proxy
-grep APP_IMAGE .env; cat .deploy-history   # image đang chạy, lịch sử deploy
-APP_IMAGE=ghcr.io/taitran04work/vinfast-web:<sha-cũ> ./deploy.sh    # rollback về bản trước
+grep _IMAGE .env; cat .deploy-history      # image đang chạy, lịch sử deploy
+APP_IMAGE=ghcr.io/taitran04work/vinfast-web:<sha-cũ> API_IMAGE=ghcr.io/taitran04work/vinfast-api:<sha-cũ> ./deploy.sh   # rollback
+docker compose run --rm api alembic current                  # migration đang ở bản nào
+docker compose exec db psql -U vinfast vinfast -c 'select code, status from orders order by created_at desc limit 5'
 docker compose exec db pg_dump -U vinfast vinfast | gzip > backup-$(date +%F).sql.gz   # sao lưu DB
 ```
 
 ## 10. Lỗi hay gặp
 
-| Triệu chứng                            | Nguyên nhân thường gặp                                                               |
-| -------------------------------------- | ------------------------------------------------------------------------------------ |
-| `Connection timed out` khi SSH         | VM đang tắt hoặc NSG chưa mở cổng 22 cho IP của bạn                                  |
-| `Permission denied (publickey)`        | Sai user, sai file key, hoặc public key chưa có trong `authorized_keys`              |
-| `UNPROTECTED PRIVATE KEY FILE`         | File `.pem` cho người khác đọc: `chmod 600` / `icacls` như mục 3                     |
-| `port is already allocated`            | Có chương trình khác giữ 80/443: xem mục 4, 5                                        |
-| Trình duyệt báo chứng chỉ không hợp lệ | Caddy chưa xin được: NSG chưa mở cổng 80, hoặc DNS chưa trỏ đúng IP; xem log `caddy` |
-| `502 Bad Gateway`                      | Caddy chạy nhưng app chưa lên: `docker compose ps`, `docker compose logs app`        |
-| Health check thất bại trong Actions    | Xem log job "Chạy deploy.sh"; `deploy.sh` đã tự quay về image cũ                     |
-| `denied` khi kéo image từ GHCR         | Workflow thiếu `packages: write`, hoặc chạy tay mà chưa `docker login ghcr.io`       |
+| Triệu chứng                             | Nguyên nhân thường gặp                                                                     |
+| --------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `Connection timed out` khi SSH          | VM đang tắt hoặc NSG chưa mở cổng 22 cho IP của bạn                                        |
+| `Permission denied (publickey)`         | Sai user, sai file key, hoặc public key chưa có trong `authorized_keys`                    |
+| `UNPROTECTED PRIVATE KEY FILE`          | File `.pem` cho người khác đọc: `chmod 600` / `icacls` như mục 3                           |
+| `port is already allocated`             | Có chương trình khác giữ 80/443: xem mục 4, 5                                              |
+| Trình duyệt báo chứng chỉ không hợp lệ  | Caddy chưa xin được: NSG chưa mở cổng 80, hoặc DNS chưa trỏ đúng IP; xem log `caddy`       |
+| `502 Bad Gateway`                       | Caddy chạy nhưng app chưa lên: `docker compose ps`, `docker compose logs app`              |
+| Health check thất bại trong Actions     | Xem log job "Chạy deploy.sh"; `deploy.sh` đã tự quay về image cũ                           |
+| `denied` khi kéo image từ GHCR          | Workflow thiếu `packages: write`, hoặc chạy tay mà chưa `docker login ghcr.io`             |
+| `Thiếu API_IMAGE` / `Thiếu AUTH_SECRET` | Chạy tay `deploy.sh` thiếu biến, hoặc `.env` trên VPS chưa có `AUTH_SECRET` (mục 11)       |
+| `/api/v1/...` trả 404 nhưng web chạy    | Caddy còn dùng Caddyfile cũ: `docker compose --profile caddy up -d --force-recreate caddy` |
+| Đăng nhập / đặt cọc báo `invalidOrigin` | `DOMAIN` trong `.env` khác tên miền đang mở: API so header `Origin` với `https://$DOMAIN`  |
+
+## 11. Backend API (T-36)
+
+API FastAPI chạy thành container `api` cạnh `app`, dùng chung Postgres `db`. Caddy chuyển `/api/v1/*` sang `api:8000`, còn lại sang `app:3000`. Container `api` không mở cổng ra ngoài: chỉ Caddy và app gọi được qua mạng nội bộ Docker.
+
+**Biến trong `/opt/vinfast/.env` mà API cần:**
+
+| Biến                  | Dùng cho                                               | Ghi chú                                                                             |
+| --------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| `AUTH_SECRET`         | Ký cookie phiên đăng nhập                              | ≥ 32 ký tự. `bootstrap.sh` đã tạo; đổi giá trị thì mọi người bị đăng xuất           |
+| `DOMAIN`              | `compose.yml` tự ghép thành `SITE_URL=https://$DOMAIN` | API chỉ nhận request ghi có header `Origin` trùng giá trị này (chống CSRF)          |
+| `SEED_DEMO_PASSWORD`  | Mật khẩu `demo@example.com` khi seed                   | Không có thì seed bỏ qua tài khoản này. Seed không đổi mật khẩu của tài khoản đã có |
+| `SEED_ADMIN_PASSWORD` | Mật khẩu `admin@example.com` khi seed                  | Đặt mật khẩu mạnh, vì trang deploy công khai                                        |
+
+`ENV=production`, `DATABASE_URL`, `SITE_URL` do `compose.yml` đặt, không cần ghi vào `.env`.
+
+**Mỗi lần deploy, `deploy.sh` làm theo thứ tự:**
+
+1. Kéo 2 image `vinfast-web:<sha>` và `vinfast-api:<sha>`.
+2. `docker compose run --rm api alembic upgrade head`: chạy migration bằng image API **mới** trong một container dùng một lần. Lỗi thì dừng ngay, container cũ vẫn phục vụ bình thường.
+3. `docker compose run --rm api python -m app.seed`: nạp lại danh mục xe, voucher demo, tài khoản demo. Seed là upsert nên chạy mỗi lần không nhân đôi dữ liệu.
+4. `docker compose up -d`: đổi `app` và `api` sang image mới. Nếu `Caddyfile` khác lần trước thì tạo lại container `caddy` (chứng chỉ nằm trong volume nên không xin lại).
+5. Đợi `/api/health` của app và `/api/v1/health` của API. Quá 60 giây thì quay về image cũ.
+
+Migration không tự lùi khi quay về bản cũ. Vì vậy migration chỉ nên **thêm** (bảng, cột cho phép null), không xoá hay đổi tên trong cùng lần deploy.
+
+**Kiểm tra sau khi deploy:**
+
+```bash
+curl https://vfast.japaneast.cloudapp.azure.com/api/v1/health   # {"status":"ok","db":"ok","version":"<sha>"}
+curl -o /dev/null -w '%{http_code}\n' https://vfast.japaneast.cloudapp.azure.com/api/v1/docs   # 404: tài liệu API tắt ở production
+```

@@ -38,6 +38,37 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: 1
 
+  # Backend FastAPI (SPEC §6.12): ruff + pytest với PostgreSQL thật (conftest tự tạo DB vinfast_test và migrate)
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: vinfast
+          POSTGRES_PASSWORD: vinfast
+          POSTGRES_DB: vinfast
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U vinfast" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://vinfast:vinfast@localhost:5432/vinfast_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.16"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+
   docker:
     needs: check
     if: ${{ inputs.docker != false }}

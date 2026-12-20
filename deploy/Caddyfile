@@ -2,5 +2,15 @@
 # Cổng 80 phải mở trên Azure NSG để Let's Encrypt xác minh; Caddy tự chuyển HTTP -> HTTPS
 {$DOMAIN} {
 	encode zstd gzip
-	reverse_proxy app:3000
+
+	# API FastAPI (SPEC §6.1). Caddy tự gửi X-Forwarded-For; Uvicorn chạy --proxy-headers để lấy IP thật
+	# cho rate-limit. Giữ nguyên đường dẫn /api/v1/... (API khai báo route có tiền tố này).
+	handle /api/v1/* {
+		reverse_proxy api:8000
+	}
+
+	# Còn lại là Next.js, kể cả /api/health của Next
+	handle {
+		reverse_proxy app:3000
+	}
 }

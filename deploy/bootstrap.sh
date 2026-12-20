@@ -41,6 +41,9 @@ POSTGRES_USER=vinfast
 POSTGRES_PASSWORD=$(openssl rand -hex 24)
 POSTGRES_DB=vinfast
 AUTH_SECRET=$(openssl rand -base64 32)
+# Mật khẩu tài khoản demo@example.com / admin@example.com do seed của API tạo (deploy.sh chạy seed mỗi lần deploy)
+SEED_DEMO_PASSWORD=Demo1234
+SEED_ADMIN_PASSWORD=$(openssl rand -base64 18)
 DOMAIN=$DOMAIN
 USE_CADDY=true
 APP_PORT=3100

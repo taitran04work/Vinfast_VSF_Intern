@@ -1,6 +1,7 @@
 # Production trên VPS (thư mục /opt/vinfast). Workflow deploy chép file này lên rồi chạy deploy.sh.
-#   docker compose --profile caddy up -d    -> app + db + Caddy giữ 80/443, tự lấy HTTPS cho $DOMAIN (mặc định, USE_CADDY=true)
-#   docker compose up -d                    -> chỉ app + db, app nghe ở 127.0.0.1:${APP_PORT} (khi đã có reverse proxy khác)
+#   docker compose --profile caddy up -d    -> app + api + db + Caddy giữ 80/443, tự lấy HTTPS cho $DOMAIN (mặc định, USE_CADDY=true)
+#   docker compose up -d                    -> chỉ app + api + db, app nghe ở 127.0.0.1:${APP_PORT} (khi đã có reverse proxy khác;
+#                                              proxy đó phải tự chuyển /api/v1/* sang api, xem Caddyfile)
 name: vinfast
 
 services:
@@ -10,6 +11,8 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-vinfast}:${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-vinfast}
+      # Server Component gọi API qua mạng nội bộ Docker (src/lib/api/server.ts)
+      API_INTERNAL_URL: http://api:8000
     ports:
       # Chỉ mở trong máy: ra Internet phải đi qua reverse proxy có HTTPS
       - "127.0.0.1:${APP_PORT:-3100}:3000"
@@ -19,6 +22,25 @@ services:
     logging: &logging
       driver: json-file
       options: { max-size: "10m", max-file: "3" }
+
+  # API FastAPI (SPEC §6). Không publish cổng: chỉ Caddy (/api/v1/*) và app gọi được qua mạng nội bộ.
+  # Migration và seed do deploy.sh chạy bằng `docker compose run --rm api ...` trước khi đổi container.
+  api:
+    image: ${API_IMAGE:?Thiếu API_IMAGE}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-vinfast}:${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-vinfast}
+      # Request ghi phải có header Origin trùng trang (chống CSRF, SPEC §6.4)
+      SITE_URL: https://${DOMAIN:?Thiếu DOMAIN}
+      AUTH_SECRET: ${AUTH_SECRET:?Thiếu AUTH_SECRET}
+    volumes:
+      - api-uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    logging: *logging
 
   db:
     image: postgres:17-alpine
@@ -51,10 +73,11 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
       - caddy-config:/config
-    depends_on: [app]
+    depends_on: [app, api]
     logging: *logging
 
 volumes:
   db-data:
+  api-uploads:
   caddy-data:
   caddy-config:
