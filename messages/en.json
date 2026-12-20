@@ -903,5 +903,64 @@
       "note": "Sample data for the demo. Click a cluster to zoom in, click a point for details.",
       "cta": "Find a showroom or charger near you"
     }
+  },
+  "CarDetail": {
+    "metaTitle": "VinFast {name} - Specs and latest price",
+    "metaDescription": "{name}: listed price, colours, versions, specifications and online deposit.",
+    "nav": {
+      "label": "Sections on this car page",
+      "gioi-thieu": "Overview",
+      "mau-sac": "Colours",
+      "dien-mao": "Design",
+      "ngoai-that": "Exterior",
+      "noi-that": "Interior",
+      "thong-so": "Specifications"
+    },
+    "introFallbackTitle": "Discover {name}",
+    "introFallbackBody": "Detailed information about this model's design, exterior and interior is coming soon.",
+    "colorsTitle": "Colours & versions",
+    "imageAlt": "VinFast {name}",
+    "variant": "Version",
+    "variantPrice": "From {price}",
+    "exteriorColor": "Exterior colour",
+    "stats": {
+      "range": "Range",
+      "rangeUnit": "km per charge ({standard})",
+      "minutes": "minutes",
+      "fastCharge": "Fast charge 10% - 70%",
+      "warranty": "Warranty",
+      "warrantyNote": "(whichever comes first)",
+      "seats": "Seats"
+    },
+    "designAlt": "{name} design, photo {index}",
+    "galleryLabel": "{name} exterior photos",
+    "exteriorAlt": "{name} exterior, photo {index}",
+    "interiorAlt": "{name} interior, photo {index}",
+    "specGroups": {
+      "dimensions": "Dimensions",
+      "battery": "Battery & charging",
+      "technology": "Technology",
+      "overview": "Overview"
+    },
+    "specsDisclaimer": "Images are for illustration only. Product information may change without notice. Some features are enabled later through software updates.",
+    "deposit": "Deposit",
+    "faqTitle": "Frequently asked questions",
+    "stillQuestions": "Still have questions?",
+    "askConsultant": "Request a consultation",
+    "orHotline": "or call the hotline",
+    "faq": {
+      "price": {
+        "q": "How much does {name} cost?",
+        "a": "{name} listed prices: {prices}. The on-road price adds registration fee, number plate, inspection, road maintenance fee and compulsory insurance, depending on the province of registration."
+      },
+      "range": {
+        "q": "How far does {name} go per charge?",
+        "a": "On a full charge {name} travels about {range} km ({standard}). Real-world range depends on driving conditions."
+      },
+      "deposit": {
+        "q": "How do I place a {name} deposit online?",
+        "a": "Press “Deposit now”, choose the version, colour and pickup point, then pay the deposit. A VinFast consultant will contact you about paperwork and a handover date."
+      }
+    }
   }
 }

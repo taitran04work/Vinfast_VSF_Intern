@@ -903,5 +903,64 @@
       "note": "Dữ liệu minh hoạ cho bản demo. Bấm vào cụm để phóng to, bấm vào điểm để xem chi tiết.",
       "cta": "Tìm showroom & trạm sạc gần bạn"
     }
+  },
+  "CarDetail": {
+    "metaTitle": "VinFast {name} - Thông số, giá bán mới nhất",
+    "metaDescription": "{name}: giá niêm yết, màu sắc, phiên bản, thông số kỹ thuật và đặt cọc trực tuyến.",
+    "nav": {
+      "label": "Mục trong trang xe",
+      "gioi-thieu": "Giới thiệu",
+      "mau-sac": "Màu sắc",
+      "dien-mao": "Diện mạo",
+      "ngoai-that": "Ngoại thất",
+      "noi-that": "Nội thất",
+      "thong-so": "Thông số kỹ thuật"
+    },
+    "introFallbackTitle": "Khám phá {name}",
+    "introFallbackBody": "Thông tin chi tiết về thiết kế, ngoại thất và nội thất của mẫu xe này đang được cập nhật.",
+    "colorsTitle": "Màu sắc & phiên bản",
+    "imageAlt": "VinFast {name}",
+    "variant": "Phiên bản",
+    "variantPrice": "Chỉ từ {price}",
+    "exteriorColor": "Màu ngoại thất",
+    "stats": {
+      "range": "Quãng đường di chuyển",
+      "rangeUnit": "km/lần sạc ({standard})",
+      "minutes": "phút",
+      "fastCharge": "Sạc nhanh từ 10% - 70%",
+      "warranty": "Bảo hành",
+      "warrantyNote": "(tuỳ điều kiện nào đến trước)",
+      "seats": "Số chỗ ngồi"
+    },
+    "designAlt": "Diện mạo {name}, ảnh {index}",
+    "galleryLabel": "Ảnh ngoại thất {name}",
+    "exteriorAlt": "Ngoại thất {name}, ảnh {index}",
+    "interiorAlt": "Nội thất {name}, ảnh {index}",
+    "specGroups": {
+      "dimensions": "Kích thước",
+      "battery": "Pin & Sạc",
+      "technology": "Công nghệ trang bị",
+      "overview": "Tổng quan"
+    },
+    "specsDisclaimer": "Hình ảnh mang tính minh hoạ. Thông tin sản phẩm có thể thay đổi mà không cần báo trước. Một số tính năng được cập nhật sau qua phần mềm.",
+    "deposit": "Tiền đặt cọc",
+    "faqTitle": "Câu hỏi thường gặp",
+    "stillQuestions": "Quý khách vẫn còn thắc mắc?",
+    "askConsultant": "Đăng ký tư vấn",
+    "orHotline": "hoặc gọi hotline",
+    "faq": {
+      "price": {
+        "q": "{name} giá bao nhiêu?",
+        "a": "Giá niêm yết {name}: {prices}. Giá lăn bánh cộng thêm lệ phí trước bạ, biển số, đăng kiểm, phí bảo trì đường bộ và bảo hiểm bắt buộc, tuỳ tỉnh/thành nơi đăng ký."
+      },
+      "range": {
+        "q": "{name} đi được bao nhiêu km mỗi lần sạc?",
+        "a": "Mỗi lần sạc đầy, {name} đi được khoảng {range} km (chuẩn {standard}). Quãng đường thực tế tuỳ điều kiện sử dụng."
+      },
+      "deposit": {
+        "q": "Đặt cọc {name} online như thế nào?",
+        "a": "Bấm “Đặt cọc ngay”, chọn phiên bản, màu xe và điểm nhận xe, rồi thanh toán tiền cọc. Tư vấn viên VinFast sẽ liên hệ để hướng dẫn thủ tục và hẹn lịch nhận xe."
+      }
+    }
   }
 }

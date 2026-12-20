@@ -1,5 +1,5 @@
 {
-  "$comment": "Danh mục xe (SPEC §5). Tên, giá, ảnh, thông số lấy từ src/data (vinfastauto.com 19/12/2026). Phiên bản, màu, thuê pin, tiền cọc là dữ liệu demo, T-14 thay bằng số thật.",
+  "$comment": "Danh mục xe (SPEC §5). Tên, giá, ảnh, thông số lấy từ src/data (vinfastauto.com 19/12/2026). Phiên bản, màu, thuê pin, tiền cọc là dữ liệu demo, T-14 thay bằng số thật. VF 3, VF 9: phiên bản, giá, tên và mã màu theo trang xe vinfastauto.com ngày 2026-12-20 (T-14); phụ phí màu, tiền cọc, thuê pin vẫn là demo.",
   "items": [
     {
       "slug": "vf-wild",
@@ -374,7 +374,7 @@
       "segment": "MiniCar",
       "seats": 4,
       "seatsLabel": null,
-      "rangeKm": 210,
+      "rangeKm": 215,
       "rangeStandard": "NEDC",
       "basePrice": 285000000,
       "depositAmount": 15000000,
@@ -383,58 +383,71 @@
       "active": true,
       "variants": [
         {
-          "slug": "tieu-chuan",
-          "name": "Tiêu chuẩn",
+          "slug": "eco",
+          "name": "Eco",
           "price": 285000000
+        },
+        {
+          "slug": "plus",
+          "name": "Plus",
+          "price": 296000000
         }
       ],
       "colors": [
         {
           "slug": "infinity-blanc",
           "name": "Infinity Blanc",
-          "hex": "#F2F2F0",
+          "hex": "#E8E8E6",
           "tier": "basic",
           "surcharge": 0,
           "type": "exterior"
         },
         {
-          "slug": "jet-black",
-          "name": "Jet Black",
-          "hex": "#16171A",
+          "slug": "zenith-grey",
+          "name": "Zenith Grey",
+          "hex": "#989898",
           "tier": "basic",
           "surcharge": 0,
           "type": "exterior"
         },
         {
-          "slug": "desat-silver",
-          "name": "Desat Silver",
-          "hex": "#B8BCC0",
+          "slug": "solar-ruby",
+          "name": "Solar Ruby",
+          "hex": "#C12425",
           "tier": "basic",
           "surcharge": 0,
           "type": "exterior"
         },
         {
-          "slug": "crimson-red",
-          "name": "Crimson Red",
-          "hex": "#9B1B22",
-          "tier": "premium",
-          "surcharge": 12000000,
+          "slug": "summer-yellow",
+          "name": "Summer Yellow Body - Infinity Blanc Roof",
+          "hex": "#EDDA61",
+          "tier": "basic",
+          "surcharge": 0,
           "type": "exterior"
         },
         {
-          "slug": "ivy-green",
-          "name": "Ivy Green",
-          "hex": "#2F4A3B",
-          "tier": "premium",
-          "surcharge": 12000000,
+          "slug": "sky-blue",
+          "name": "Sky Blue - Infinity Blanc Roof",
+          "hex": "#83D9DF",
+          "tier": "basic",
+          "surcharge": 0,
           "type": "exterior"
         },
         {
-          "slug": "vinfast-blue",
-          "name": "VinFast Blue",
-          "hex": "#1E3F8A",
-          "tier": "premium",
-          "surcharge": 12000000,
+          "slug": "rose-pink",
+          "name": "Rose Pink - Infinity Blanc Roof",
+          "hex": "#FAD6E0",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "urban-mint",
+          "name": "Urban Mint",
+          "hex": "#8E9B8A",
+          "tier": "basic",
+          "surcharge": 0,
           "type": "exterior"
         },
         {
@@ -1062,7 +1075,7 @@
       "seatsLabel": "6-7",
       "rangeKm": 626,
       "rangeStandard": "WLTP",
-      "basePrice": 1300000000,
+      "basePrice": 1348000000,
       "depositAmount": 50000000,
       "image": "/images/vinfast/vinfast-vf9-mau-xam-home.webp",
       "order": 11,
@@ -1071,19 +1084,32 @@
         {
           "slug": "eco",
           "name": "Eco",
-          "price": 1300000000
+          "price": 1348000000
         },
         {
           "slug": "plus",
           "name": "Plus",
-          "price": 1499000000
+          "price": 1529000000
+        },
+        {
+          "slug": "plus-ghe-co-truong",
+          "name": "Plus (ghế cơ trưởng)",
+          "price": 1561000000
         }
       ],
       "colors": [
         {
           "slug": "infinity-blanc",
           "name": "Infinity Blanc",
-          "hex": "#F2F2F0",
+          "hex": "#E8E8E6",
+          "tier": "basic",
+          "surcharge": 0,
+          "type": "exterior"
+        },
+        {
+          "slug": "zenith-grey",
+          "name": "Zenith Grey",
+          "hex": "#979797",
           "tier": "basic",
           "surcharge": 0,
           "type": "exterior"
@@ -1091,15 +1117,15 @@
         {
           "slug": "jet-black",
           "name": "Jet Black",
-          "hex": "#16171A",
+          "hex": "#212121",
           "tier": "basic",
           "surcharge": 0,
           "type": "exterior"
         },
         {
-          "slug": "desat-silver",
-          "name": "Desat Silver",
-          "hex": "#B8BCC0",
+          "slug": "urban-mint",
+          "name": "Urban Mint",
+          "hex": "#8E9B8A",
           "tier": "basic",
           "surcharge": 0,
           "type": "exterior"
@@ -1107,25 +1133,25 @@
         {
           "slug": "crimson-red",
           "name": "Crimson Red",
-          "hex": "#9B1B22",
-          "tier": "premium",
-          "surcharge": 12000000,
+          "hex": "#C12525",
+          "tier": "basic",
+          "surcharge": 0,
           "type": "exterior"
         },
         {
           "slug": "ivy-green",
           "name": "Ivy Green",
-          "hex": "#2F4A3B",
-          "tier": "premium",
-          "surcharge": 12000000,
+          "hex": "#42774D",
+          "tier": "basic",
+          "surcharge": 0,
           "type": "exterior"
         },
         {
-          "slug": "vinfast-blue",
-          "name": "VinFast Blue",
-          "hex": "#1E3F8A",
-          "tier": "premium",
-          "surcharge": 12000000,
+          "slug": "desat-silver",
+          "name": "Desat Silver",
+          "hex": "#B4B6B8",
+          "tier": "basic",
+          "surcharge": 0,
           "type": "exterior"
         },
         {

@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import vehiclesFile from "../data/catalog/vehicles.json";
 import { isContentSlug } from "./lib/content-registry";
 
 // Next 16: "middleware" đã đổi tên thành "proxy".
@@ -8,6 +9,11 @@ import { isContentSlug } from "./lib/content-registry";
 const intl = createMiddleware(routing);
 
 const CONTENT_ROUTE = /^\/(vi|en)\/(hau-mai|pin-tram-sac)\/([^/]+)\/?$/;
+// Trang chi tiết ô tô (F-12): slug phải là ô tô đang bán trong catalog
+const CAR_ROUTE = /^\/(vi|en)\/o-to\/([^/]+)\/?$/;
+const CAR_SLUGS = new Set(
+  vehiclesFile.items.filter((v) => v.type === "car" && v.active).map((v) => v.slug),
+);
 // Trang cần đăng nhập (SPEC §6.5). Ở đây chỉ lọc sơ bộ theo cookie; API mới là nơi kiểm tra quyền thật.
 const PROTECTED_ROUTE = /^\/(vi|en)\/(tai-khoan|admin)(\/|$)/;
 const SESSION_COOKIE = "vf_session";
@@ -27,9 +33,15 @@ export default function proxy(request: NextRequest) {
   // page kịp gọi notFound(), nên chặn ở đây và chuyển sang route 404 để trả đúng mã 404.
   // Xem docs/app/api-reference/file-conventions/loading.md#status-codes
   const match = pathname.match(CONTENT_ROUTE);
-  if (match && !isContentSlug(match[2], match[3])) {
+  const car = pathname.match(CAR_ROUTE);
+  const unknown = match
+    ? !isContentSlug(match[2], match[3])
+    : car
+      ? !CAR_SLUGS.has(decodeURIComponent(car[2]!))
+      : false;
+  if (unknown) {
     const url = request.nextUrl.clone();
-    url.pathname = `/${match[1]}/404`;
+    url.pathname = `/${(match ?? car)![1]}/404`;
     return NextResponse.rewrite(url);
   }
   return intl(request);

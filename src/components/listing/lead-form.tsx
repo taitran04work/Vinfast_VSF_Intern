@@ -30,15 +30,18 @@ const initialState: LeadState = {
 export function LeadForm({
   models,
   background,
+  defaultModel = "",
 }: {
   models: { value: string; label: string }[];
   background: string;
+  /** Mẫu xe chọn sẵn (trang chi tiết xe) */
+  defaultModel?: string;
 }) {
   const t = useTranslations("Listing.lead");
-  const [model, setModel] = useState("");
+  const [model, setModel] = useState(defaultModel);
   const [state, formAction, pending] = useActionState(async (prev: LeadState, data: FormData) => {
     const next = await submitLead(prev, data);
-    if (next.status === "success") setModel("");
+    if (next.status === "success") setModel(defaultModel);
     return next;
   }, initialState);
   const formRef = useRef<HTMLFormElement>(null);
