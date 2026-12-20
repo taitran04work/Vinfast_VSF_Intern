@@ -1,6 +1,6 @@
 # VinFast Web Clone 3D — Kế hoạch thực thi
 
-> v1.2 · 20/12/2026 (backend là service FastAPI riêng, §6 Kế hoạch backend) · Dựa trên [SPEC.md](SPEC.md) (mã `F-xx` / `NF-xx` tham chiếu spec)
+> v1.3 · 20/12/2026 (cập nhật theo phần đã làm B0–B4, tiến độ ở §6.5) · v1.2: backend là service FastAPI riêng, §6 Kế hoạch backend · Dựa trên [SPEC.md](SPEC.md) (mã `F-xx` / `NF-xx` tham chiếu spec)
 > Team 3 người (A, B, C) · Deadline **T2 21/12/2026**. Giả định demo lúc **12:00 T2**; nếu khác thì dời các mốc tương ứng.
 
 ---
@@ -43,7 +43,7 @@ src/lib/api/schema.d.ts           # type sinh từ OpenAPI (npm run api:types)
 src/lib/catalog/                  # đọc data/catalog/*.json cho trang công khai
 src/content/{vi,en}/*.mdx
 messages/{vi,en}.json
-data/catalog/*.json               # danh mục dùng chung: xe, phiên bản, màu, pin, tỉnh, địa điểm, phí, vay
+data/catalog/*.json               # danh mục dùng chung: xe, phiên bản, màu, pin, tỉnh, địa điểm, khung giờ + cây dịch vụ (services.json), phí, vay
 backend/                          # FastAPI (SPEC §6.1): app/{routers,models,schemas,services}, alembic/, tests/
 public/{images,models,brochures}/
 ```
@@ -99,7 +99,7 @@ Nếu đến M2 bị trễ hơn 2 giờ, cắt theo thứ tự: F-50 → F-27 �
 
 Đặc tả ở [SPEC §5–§6](SPEC.md#5-mô-hình-dữ-liệu): backend là service **FastAPI (Python 3.12)** trong thư mục `backend/`, chạy sau Caddy ở `/api/v1/*`. Mục này nói **làm theo thứ tự nào, ai làm, xong thì kiểm tra thế nào**.
 
-### 6.1 Hiện trạng (20/12)
+### 6.1 Hiện trạng lúc lập kế hoạch (20/12, trước B0; tiến độ hiện tại ở §6.5)
 
 - **Đã có:**
   - Postgres trong `docker-compose.yml` (cổng 5434) và `deploy/compose.yml`;
@@ -122,9 +122,9 @@ Mỗi giai đoạn kết thúc bằng một PR merge được, CI xanh, và depl
 | B0  | T-35                   | `uv init backend`; thêm FastAPI, SQLAlchemy, Alembic, psycopg, pydantic-settings, bcrypt, PyJWT, python-multipart, ruff, pytest. Viết `config.py`, `db.py`, handler lỗi theo định dạng SPEC §6.6, middleware kiểm tra `Origin`, `ratelimit.py`, `security.py`, `/api/v1/health`, `backend/Dockerfile`. Phía Next: rewrite dev `/api/v1/*`, `src/lib/api/{client,server}.ts`. | —                | 2,5 giờ   | `uv run fastapi dev` chạy; `http://localhost:3000/api/v1/health` trả `db: "ok"` qua rewrite; `ruff` và `pytest` xanh; `npm run build` vẫn pass |
 | B1  | T-20                   | Chuyển danh mục sang `data/catalog/*.json` (thống nhất cấu trúc với B: model, variant, color, battery, location), `src/lib/catalog` đọc JSON cho Next. Viết models theo SPEC §5, migration `init`, `app/seed.py` upsert danh mục, voucher demo, 2 tài khoản.                                                                                                                 | B0               | 3 giờ     | `alembic downgrade base && alembic upgrade head` chạy sạch; seed chạy 2 lần không nhân đôi dữ liệu; trang `/o-to`, `/xe-may-dien` vẫn đúng     |
 | B1+ | T-36 (A)               | Service `api` trong `deploy/compose.yml` (volume uploads, healthcheck), `handle /api/v1/*` trong Caddyfile, workflow build và đẩy image `-api`, job CI `backend` (ruff + pytest với Postgres), `deploy.sh` chạy `alembic upgrade head` và seed trước khi đổi `api`; thêm `SITE_URL`, `ENV`, `SEED_*`, `API_INTERNAL_URL` vào `.env` trên VPS.                                | B1               | 1,5 giờ   | Push nhánh → `https://<domain>/api/v1/health` trả `db: "ok"`; cố tình làm migrate lỗi thì bản cũ vẫn chạy                                      |
-| B2  | T-21                   | Endpoint `/auth/*`, `/me`. Frontend: nối modal F-03, trang `/dat-lai-mat-khau`, chặn `/tai-khoan/*` ở `proxy.ts` (mở modal kèm `?next=`), tên người dùng trên header lấy qua `lib/api/server.ts` trong `<Suspense>`.                                                                                                                                                         | B1               | 3,5 giờ   | Đăng ký → F5 vẫn đăng nhập; đăng nhập sai 6 lần bị 429; đổi mật khẩu thì trình duyệt khác bị đăng xuất; gọi API với `Origin` lạ bị 403         |
-| B3  | T-22, T-23, T-24       | `services/pricing.py`, `services/orders.py` (mã đơn, trạng thái). Endpoint `/vouchers/validate`, `/orders/quote`, `/orders`, `/orders/{code}`, `/mock-payment`, `/retry`. Frontend: bước 1 giữ lựa chọn trên URL; bước 2 voucher, tỉnh → showroom; bước 3, trang cổng giả lập, trang kết quả.                                                                                | B2               | 5,5 giờ   | SPEC §10 tiêu chí 3 và 4 chạy trên staging; sửa giá trong request thì đơn vẫn đúng giá; bấm "Thành công" hai lần thì lần hai bị 409            |
-| B4  | T-25, T-26, T-27, T-29 | `/me/vehicles`, `GET /orders`, `/bookings`, `PATCH /me`, `/me/newsletter`. Frontend: layout tài khoản, Xe của tôi, Lịch sử giao dịch (tab đơn / lái thử / dịch vụ), form lái thử và dịch vụ, thông tin cá nhân.                                                                                                                                                              | B2 (B3 cho F-40) | 4 giờ     | SPEC §10 tiêu chí 5; đơn vừa thanh toán hiện ngay trong lịch sử                                                                                |
+| B2  | T-21                   | Endpoint `/auth/*`, `/me`. Frontend: nối modal F-03, trang `/dat-lai-mat-khau`, chặn `/tai-khoan/*` ở `proxy.ts` (mở modal kèm `?next=`), trạng thái đăng nhập trên header do `AuthProvider` (client) gọi `GET /me` sau khi trang tải, để trang công khai vẫn prerender tĩnh (SPEC §6.3).                                                                                    | B1               | 3,5 giờ   | Đăng ký → F5 vẫn đăng nhập; đăng nhập sai 6 lần bị 429; đổi mật khẩu thì trình duyệt khác bị đăng xuất; gọi API với `Origin` lạ bị 403         |
+| B3  | T-22, T-23, T-24       | `services/pricing.py`, `services/orders.py` (mã đơn, trạng thái). Endpoint `/vouchers/validate`, `/orders/quote`, `/orders`, `/orders/{code}`, `/mock-payment`, `/retry`. Frontend (ô tô `/dat-coc/o-to` và xe máy `/dat-coc/xe-may-dien` dùng chung luồng): bước 1 giữ lựa chọn trên URL; bước 2 voucher, tỉnh → showroom; bước 3, trang cổng giả lập, trang kết quả.       | B2               | 5,5 giờ   | SPEC §10 tiêu chí 3 và 4 chạy trên staging; sửa giá trong request thì đơn vẫn đúng giá; bấm "Thành công" hai lần thì lần hai bị 409            |
+| B4  | T-25, T-26, T-27, T-29 | `/me/vehicles`, `GET /orders`, `/bookings`, `PATCH /me`, `/me/newsletter`; khung giờ và cây dịch vụ ở `data/catalog/services.json`. Frontend: layout tài khoản, Xe của tôi, Lịch sử giao dịch (tab đơn / lái thử / dịch vụ), form lái thử và dịch vụ, thông tin cá nhân.                                                                                                     | B2 (B3 cho F-40) | 4 giờ     | SPEC §10 tiêu chí 5; đơn vừa thanh toán hiện ngay trong lịch sử                                                                                |
 | B5  | T-31 (A), T-28, T-30   | `/leads`, `/contact`, `/newsletter` (honeypot + rate-limit), đổi 2 Server Action cũ sang gọi API; `/locations` cho bản đồ; `/support-tickets` + file đính kèm.                                                                                                                                                                                                               | B1               | 3 giờ     | Lead và đăng ký nhận tin có dòng trong DB; SPEC §10 tiêu chí 6                                                                                 |
 | B6  | T-32, T-37             | `/admin/*` + trang admin (4 bảng, đổi trạng thái, xuất CSV). Bổ sung pytest cho pricing, trạng thái đơn, quyền sở hữu.                                                                                                                                                                                                                                                       | B3               | 3 giờ     | Tài khoản admin đổi được trạng thái đơn; CI xanh                                                                                               |
 
@@ -170,7 +170,24 @@ Không cắt:
 
 **Phương án lùi:** nếu đến mốc BE1 mà service `api` vẫn chưa chạy được trên VPS, quay về viết backend trong Next.js theo SPEC 1.1 (lịch sử git của `docs/SPEC.md`). Mô hình dữ liệu và quy tắc nghiệp vụ giữ nguyên.
 
-### 6.5 Quy ước khi viết code backend
+### 6.5 Tiến độ (cập nhật 20/12/2026)
+
+Các giai đoạn B0–B4 đã commit trên nhánh `nguyenquoctoan0310`, **chưa push, chưa lên staging**. 75 test backend pass, `npm run build` pass, các trang mới đều prerender tĩnh.
+
+| GĐ  | Commit    | Trạng thái                                                                                                                          |
+| --- | --------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| B0  | `4ef2720` | Xong. Image Docker chạy được (health `db: "ok"`, docs tắt ở production, `Origin` lạ bị 403)                                         |
+| B1  | `ea8cecc` | Xong. Migration lên/xuống sạch, seed chạy lại không nhân đôi                                                                        |
+| B1+ | —         | **Chưa làm** (T-36 deploy service `api`)                                                                                            |
+| B2  | `9f1d307` | Xong. Header lấy trạng thái đăng nhập ở client thay vì `lib/api/server.ts` (xem dòng B2 ở §6.2)                                     |
+| B3  | `607ddee` | Xong ở máy dev: tiêu chí 3 (cả nhánh chưa đăng nhập → đăng ký ở bước 2 → giữ lựa chọn) và 4 đã bấm thử; còn thiếu chạy trên staging |
+| B4  | `977e369` | Xong ở máy dev: tiêu chí 5 đã bấm thử                                                                                               |
+| B5  | —         | Chưa làm                                                                                                                            |
+| B6  | —         | Chưa làm (một phần pytest của T-37 đã có: pricing, trạng thái đơn, quyền sở hữu, voucher)                                           |
+
+Phát sinh ngoài kế hoạch: đặt cọc xe máy dùng chung luồng ô tô (route 7, Should); thêm `data/catalog/services.json`.
+
+### 6.6 Quy ước khi viết code backend
 
 - Chạy local:
   - `docker compose up -d db`;
@@ -206,7 +223,7 @@ Không cắt:
 | T-19 | Dự toán trả góp + bảng trả hàng tháng                                                                                             | F-26           | S       | B       |
 | T-20 | `data/catalog/*.json` + SQLAlchemy models + migration `init` + seed (upsert)                                                      | §5, §6.10      | M       | C       |
 | T-21 | Auth trong API (`/auth/*`, `/me`) + modal, trang đặt lại mật khẩu, chặn ở `proxy.ts`                                              | F-03, §6.4     | M       | C       |
-| T-22 | Đặt cọc bước 1 (state lưu trong URL + localStorage)                                                                               | F-20           | M       | C       |
+| T-22 | Đặt cọc bước 1 (lựa chọn lưu trong URL)                                                                                           | F-20           | M       | C       |
 | T-23 | Đặt cọc bước 2 + voucher + chọn showroom + chặn khi chưa đăng nhập                                                                | F-20           | M       | C       |
 | T-24 | Đặt cọc bước 3: `POST /orders`, cổng giả lập, `mock-payment`, `retry`, trang kết quả                                              | F-20, §6.8     | M       | C       |
 | T-25 | Sidebar tài khoản + Xe của tôi + Lịch sử giao dịch                                                                                | F-40, F-41     | M       | C       |
