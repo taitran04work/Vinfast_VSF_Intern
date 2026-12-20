@@ -45,7 +45,8 @@ export default function Page({ params }: PageProps<"/[locale]/showroom-tram-sac"
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:py-10">
       <h1 className="text-3xl font-semibold text-ink">{t("title")}</h1>
-      <p className="mt-2 mb-6 text-body">{t("description")}</p>
+      <p className="mt-2 text-body">{t("description")}</p>
+      <p className="mt-1 mb-6 text-xs text-muted">{t("dataNote")}</p>
       <LocationFinder locations={locations} provinces={provinces} />
     </main>
   );

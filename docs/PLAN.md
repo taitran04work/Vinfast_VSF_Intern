@@ -174,16 +174,16 @@ Không cắt:
 
 B0–B4 và B1+ đã lên staging (Deploy run 50575741692, commit `85ce3cf`). 75 test backend pass, cả trong job CI `backend`; `npm run build` pass, các trang mới đều prerender tĩnh.
 
-| GĐ  | Commit    | Trạng thái                                                                                                                                                                                         |
-| --- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| B0  | `4ef2720` | Xong. Image Docker chạy được (health `db: "ok"`, docs tắt ở production, `Origin` lạ bị 403)                                                                                                        |
-| B1  | `ea8cecc` | Xong. Migration lên/xuống sạch, seed chạy lại không nhân đôi                                                                                                                                       |
-| B1+ | `85ce3cf` | Xong. Staging: `/api/v1/health` trả `db: "ok"`, đăng nhập demo được, `Origin` lạ bị 403, docs 404; image API hỏng thì quay về bản cũ (thử ở máy)                                                   |
-| B2  | `9f1d307` | Xong. Header lấy trạng thái đăng nhập ở client thay vì `lib/api/server.ts` (xem dòng B2 ở §6.2)                                                                                                    |
-| B3  | `607ddee` | Xong. Tiêu chí 3 và 4 đã bấm thử trên staging 20/12 (đơn VF WILD + VFDEMO5, thất bại → thử lại → thành công, lịch sử có đơn)                                                                       |
-| B4  | `977e369` | Xong. Tiêu chí 5 đã bấm thử trên staging 20/12 (lái thử VF 3, dịch vụ VF WILD, hiện trong tab Lái thử / Dịch vụ)                                                                                   |
-| B5  | (T-28)    | Một phần: T-28 bản đồ xong (284 địa điểm đủ 10 loại, `GET /locations`, trang `/showroom-tram-sac`, tiêu chí 6 bấm thử ở máy dev). Còn T-31, T-30; lọc Phường xã chưa làm vì chưa có dữ liệu phường |
-| B6  | —         | Chưa làm (một phần pytest của T-37 đã có: pricing, trạng thái đơn, quyền sở hữu, voucher)                                                                                                          |
+| GĐ  | Commit    | Trạng thái                                                                                                                                                                                                                         |
+| --- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B0  | `4ef2720` | Xong. Image Docker chạy được (health `db: "ok"`, docs tắt ở production, `Origin` lạ bị 403)                                                                                                                                        |
+| B1  | `ea8cecc` | Xong. Migration lên/xuống sạch, seed chạy lại không nhân đôi                                                                                                                                                                       |
+| B1+ | `85ce3cf` | Xong. Staging: `/api/v1/health` trả `db: "ok"`, đăng nhập demo được, `Origin` lạ bị 403, docs 404; image API hỏng thì quay về bản cũ (thử ở máy)                                                                                   |
+| B2  | `9f1d307` | Xong. Header lấy trạng thái đăng nhập ở client thay vì `lib/api/server.ts` (xem dòng B2 ở §6.2)                                                                                                                                    |
+| B3  | `607ddee` | Xong. Tiêu chí 3 và 4 đã bấm thử trên staging 20/12 (đơn VF WILD + VFDEMO5, thất bại → thử lại → thành công, lịch sử có đơn)                                                                                                       |
+| B4  | `977e369` | Xong. Tiêu chí 5 đã bấm thử trên staging 20/12 (lái thử VF 3, dịch vụ VF WILD, hiện trong tab Lái thử / Dịch vụ)                                                                                                                   |
+| B5  | (T-28)    | Một phần: T-28 bản đồ xong (667 địa điểm đủ 10 loại, 496 điểm thật từ OpenStreetMap, `GET /locations`, trang `/showroom-tram-sac`, tiêu chí 6 bấm thử ở máy dev). Còn T-31, T-30; lọc Phường xã chưa làm vì chưa có dữ liệu phường |
+| B6  | —         | Chưa làm (một phần pytest của T-37 đã có: pricing, trạng thái đơn, quyền sở hữu, voucher)                                                                                                                                          |
 
 Phát sinh ngoài kế hoạch: đặt cọc xe máy dùng chung luồng ô tô (route 7, Should); thêm `data/catalog/services.json`. Trang bản đồ đọc danh mục địa điểm lúc build (cùng nguồn với seed của API) để prerender tĩnh và lọc ngay ở trình duyệt; `GET /locations` vẫn có cho client khác.
 

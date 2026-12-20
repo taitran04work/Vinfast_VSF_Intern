@@ -24,6 +24,7 @@ export function useMapLabels(): LocationMapLabels {
       >,
       directions: t("directions"),
       region: t("mapLabel"),
+      source: { osm: t("source.osm"), demo: t("source.demo") },
     }),
     [t],
   );

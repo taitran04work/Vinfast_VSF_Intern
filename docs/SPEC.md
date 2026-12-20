@@ -205,6 +205,7 @@ Họ tên*, SĐT* (≥10 số), Email, Mẫu xe* (nhận `?modelId=` từ URL), 
 - Phải: bản đồ có marker gom cụm, icon theo loại. Bấm marker mở popup. Có nút định vị vị trí của tôi. Chọn tỉnh thì bản đồ zoom tới tỉnh đó.
 - Mobile: chuyển đổi Bản đồ / Danh sách.
 - Đã làm (T-28): Leaflet + OSM, gom cụm bằng `leaflet.markercluster`; tìm không dấu theo từng từ; danh sách sắp theo khoảng cách khi đã định vị; nút "Chỉ đường" mở Google Maps. Chưa có lọc Phường xã (chưa có dữ liệu phường).
+- Dữ liệu (T-28): trạm sạc, showroom, cửa hàng xe máy điện và vài xưởng VinFast / V-GREEN lấy từ OpenStreetMap qua Overpass API bằng `scripts/import-osm-locations.py` (ODbL, ghi "© OpenStreetMap contributors" trên trang và bản đồ). OSM thiếu nhiều (13 tỉnh chưa có trạm sạc): tỉnh đó giữ một trạm minh hoạ; showroom, xưởng minh hoạ ban đầu được giữ cho luồng đặt cọc và đặt lịch. Mỗi điểm hiện nguồn "OpenStreetMap" hoặc "Minh hoạ". Seed xoá địa điểm không còn trong catalog, trừ điểm đơn hay lịch hẹn còn tham chiếu.
 - Dữ liệu seed: tối thiểu 34 tỉnh/thành theo đơn vị hành chính mới, khoảng 150–300 điểm (toạ độ tạo hợp lý trong địa bàn).
 
 ### F-24 So sánh xe

@@ -5,14 +5,15 @@ Chạy lại bao nhiêu lần cũng được (upsert):
 - voucher demo;
 - tài khoản demo/admin nếu có SEED_DEMO_PASSWORD / SEED_ADMIN_PASSWORD.
 
-Bản ghi danh mục bị xoá khỏi JSON không bị xoá khỏi DB (có thể đơn cũ còn tham chiếu): xe bị đặt active=false.
+Bản ghi danh mục bị xoá khỏi JSON: xe bị đặt active=false (đơn cũ còn tham chiếu); địa điểm bị xoá khỏi DB
+trừ khi đơn, lịch hẹn hoặc yêu cầu hỗ trợ còn tham chiếu (vd. thay trạm sạc minh hoạ bằng dữ liệu OSM).
 """
 
 import logging
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import update
+from sqlalchemy import delete, exists, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -21,9 +22,12 @@ from app.config import get_settings
 from app.db import SessionLocal
 from app.models import (
     BatteryOption,
+    Booking,
     Color,
     Location,
+    Order,
     Province,
+    SupportTicket,
     User,
     Variant,
     VehicleModel,
@@ -145,12 +149,16 @@ def seed_catalog(session: Session, cat: Catalog) -> None:
     _upsert(session, Color, colors, ["id"])
     _upsert(session, BatteryOption, batteries, ["id"])
 
-    _upsert(
-        session,
-        Location,
-        [{"id": catalog_id("location", loc.slug), **loc.model_dump()} for loc in cat.locations],
-        ["id"],
+    locations = [{"id": catalog_id("location", loc.slug), **loc.model_dump()} for loc in cat.locations]
+    session.execute(
+        delete(Location).where(
+            Location.id.not_in([loc["id"] for loc in locations]),
+            ~exists().where(Order.showroom_id == Location.id),
+            ~exists().where(Booking.location_id == Location.id),
+            ~exists().where(SupportTicket.location_id == Location.id),
+        )
     )
+    _upsert(session, Location, locations, ["id"])
 
 
 def seed_vouchers(session: Session) -> None:

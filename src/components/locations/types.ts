@@ -52,6 +52,9 @@ export type LatLng = { lat: number; lng: number };
 export type MapFocus =
   { kind: "all" } | { kind: "province"; province: Province } | { kind: "user"; at: LatLng };
 
+/** Điểm nhập từ OpenStreetMap (scripts/import-osm-locations.py) có slug `osm-*`; còn lại là dữ liệu minh hoạ. */
+export const isOsm = (l: Pick<MapLocation, "slug">) => l.slug.startsWith("osm-");
+
 export function directionsUrl(l: LatLng): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`;
 }

@@ -11,6 +11,7 @@ import { LocationMap, useMapLabels } from "./lazy-map";
 import {
   directionsUrl,
   distanceKm,
+  isOsm,
   LOCATION_TYPES,
   TYPE_STYLE,
   type LatLng,
@@ -239,6 +240,10 @@ export function LocationFinder({
                         style={{ color: TYPE_STYLE[l.type].color }}
                       >
                         {t(`types.${l.type}`)}
+                        <span className="font-normal text-muted">
+                          {" · "}
+                          {isOsm(l) ? t("source.osm") : t("source.demo")}
+                        </span>
                       </span>
                       <span className="mt-0.5 block font-semibold text-ink">{l.name}</span>
                       <span className="mt-1 block text-sm text-body">{l.address}</span>

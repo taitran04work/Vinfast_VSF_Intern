@@ -1,12 +1,44 @@
 """GET /locations cho bản đồ (F-23)."""
 
+import datetime as dt
+
 from app.catalog import load_catalog
+from app.models import Booking, Location, catalog_id
+from app.seed import seed_catalog
 
 
 def test_repo_has_all_location_types():
     cat = load_catalog()
-    assert 150 <= len(cat.locations) <= 300
     assert len({loc.type for loc in cat.locations}) == 10
+    # Trạm sạc thật từ OpenStreetMap (scripts/import-osm-locations.py), tỉnh nào cũng có trạm sạc ô tô
+    osm = [loc for loc in cat.locations if loc.slug.startswith("osm-")]
+    assert len(osm) >= 300
+    assert {p.code for p in cat.provinces} == {
+        loc.province_code for loc in cat.locations if loc.type == "charging_car"
+    }
+
+
+def test_seed_removes_dropped_locations_unless_referenced(session):
+    cat = load_catalog()
+    dropped, referenced = cat.locations[-1], cat.locations[-2]
+    booking = Booking(
+        kind="service",
+        model_id=catalog_id("model", "vf-8"),
+        full_name="Khách",
+        phone="0912345678",
+        date=dt.date(2030, 1, 1),
+        timeslot="08:00-09:00",
+        province_code=referenced.province_code,
+        location_id=catalog_id("location", referenced.slug),
+    )
+    session.add(booking)
+    session.flush()
+    try:
+        seed_catalog(session, cat.model_copy(update={"locations": cat.locations[:-2]}))
+        assert session.get(Location, catalog_id("location", dropped.slug)) is None
+        assert session.get(Location, catalog_id("location", referenced.slug)) is not None
+    finally:
+        session.rollback()
 
 
 def test_filter_by_province_and_type(client, requires_db):

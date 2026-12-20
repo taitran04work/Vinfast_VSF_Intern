@@ -7,6 +7,7 @@ import "leaflet.markercluster/dist/MarkerCluster.css";
 import type { LocationType } from "@/lib/catalog";
 import {
   directionsUrl,
+  isOsm,
   GLYPH_SVG,
   TYPE_STYLE,
   type LatLng,
@@ -18,6 +19,7 @@ export interface LocationMapLabels {
   types: Record<LocationType, string>;
   directions: string;
   region: string;
+  source: { osm: string; demo: string };
 }
 
 interface Props {
@@ -65,7 +67,7 @@ function clusterIcon(cluster: L.MarkerCluster): L.DivIcon {
 
 function popupHtml(l: MapLocation, labels: LocationMapLabels): string {
   const lines = [
-    `<div class="text-xs font-medium" style="color:${TYPE_STYLE[l.type].color}">${escape(labels.types[l.type])}</div>`,
+    `<div class="text-xs font-medium" style="color:${TYPE_STYLE[l.type].color}">${escape(labels.types[l.type])} <span class="font-normal text-muted">· ${escape(isOsm(l) ? labels.source.osm : labels.source.demo)}</span></div>`,
     `<div class="mt-0.5 text-sm font-semibold text-ink">${escape(l.name)}</div>`,
     `<div class="mt-1 text-xs text-body">${escape(l.address)}</div>`,
   ];
@@ -117,7 +119,9 @@ export default function LocationMap({
     m.getContainer().setAttribute("aria-label", labelsRef.current.region);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      // Ghi công cho cả nền bản đồ lẫn dữ liệu trạm sạc lấy từ OSM (ODbL)
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(m);
     map.current = m;
     let cancelled = false;

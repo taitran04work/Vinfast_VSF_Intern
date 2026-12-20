@@ -55,3 +55,6 @@ next-env.d.ts
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+# Cache tải từ Overpass của scripts/import-osm-locations.py
+/.osm-cache/

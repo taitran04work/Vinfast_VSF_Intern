@@ -900,9 +900,14 @@
       "workshops": "Xưởng dịch vụ",
       "chargers": "Trạm sạc",
       "batterySwap": "Tủ đổi pin",
-      "note": "Dữ liệu minh hoạ cho bản demo. Bấm vào cụm để phóng to, bấm vào điểm để xem chi tiết.",
+      "note": "Dữ liệu từ OpenStreetMap (© OpenStreetMap contributors, ODbL) kèm một số điểm minh hoạ. Bấm vào cụm để phóng to, bấm vào điểm để xem chi tiết.",
       "cta": "Tìm showroom & trạm sạc gần bạn"
-    }
+    },
+    "source": {
+      "osm": "OpenStreetMap",
+      "demo": "Minh hoạ"
+    },
+    "dataNote": "Trạm sạc, phần lớn showroom và cửa hàng xe máy điện lấy từ OpenStreetMap (© OpenStreetMap contributors, ODbL). Điểm ghi “Minh hoạ” là dữ liệu giả cho bản demo."
   },
   "CarDetail": {
     "metaTitle": "VinFast {name} - Thông số, giá bán mới nhất",
