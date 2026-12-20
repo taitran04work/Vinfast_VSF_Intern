@@ -469,7 +469,18 @@
     "viewMode": "Góc nhìn",
     "modeExterior": "Ngoại thất",
     "modeInterior": "Nội thất",
-    "interiorShots": {},
+    "interiorShots": {
+      "vf-3": {
+        "cabin": "Khoang lái tối giản với màn hình cảm ứng trung tâm"
+      },
+      "vf-9": {
+        "cockpit": "Khoang lái với màn hình cảm ứng trung tâm và bảng điều khiển ốp da",
+        "seats": "Ghế bọc da chần trám, tựa đầu dập logo VinFast",
+        "secondRow": "Hàng ghế thứ hai rộng rãi, có bệ tì tay ở giữa",
+        "rearScreen": "Màn hình riêng cho hàng ghế sau kèm cổng sạc USB",
+        "steering": "Vô-lăng bọc da với các nút điều khiển tích hợp"
+      }
+    },
     "interiorRole": "ảnh nội thất kéo để lia",
     "interiorAlt": "Nội thất {name}: {caption}",
     "prevShot": "Ảnh trước",

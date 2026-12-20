@@ -469,7 +469,18 @@
     "viewMode": "View",
     "modeExterior": "Exterior",
     "modeInterior": "Interior",
-    "interiorShots": {},
+    "interiorShots": {
+      "vf-3": {
+        "cabin": "Minimalist cabin with a central touchscreen"
+      },
+      "vf-9": {
+        "cockpit": "Cockpit with a central touchscreen and leather-trimmed dashboard",
+        "seats": "Quilted leather seats with VinFast-embossed headrests",
+        "secondRow": "Roomy second row with a centre armrest",
+        "rearScreen": "Dedicated rear-seat screen with USB charging ports",
+        "steering": "Leather steering wheel with integrated controls"
+      }
+    },
     "interiorRole": "draggable interior photo",
     "interiorAlt": "{name} interior: {caption}",
     "prevShot": "Previous photo",

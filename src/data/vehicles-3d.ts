@@ -3,6 +3,7 @@
  * Tên màu, ô màu và ảnh từng màu lấy từ trang đặt cọc vinfastauto.com ngày 2026-12-20
  * (/dat-coc-xe-dien-vf3, /dat-coc-xe-vf9). Mã màu đo từ ảnh ô màu gốc; độ kim loại/độ nhám của sơn
  * là ước lượng để hiển thị, không phải thông số nhà sản xuất.
+ * Ảnh nội thất: trang đặt cọc vinfastauto.com ngày 2026-12-20 (VF 3 chỉ có một ảnh khoang lái).
  * Hotspot: vị trí ước lượng từ hình học model, mô tả theo thông tin công khai của VinFast.
  * Model: public/models/*.glb đã chuẩn hoá đơn vị mét, tâm ở gốc, bánh chạm y = 0 (scripts/optimize-models.mjs).
  */
@@ -83,7 +84,13 @@ export const vehicles3D: Record<string, Vehicle3D> = {
       { id: "wheel", position: [0.84, 0.33, 1.03] },
       { id: "taillight", position: [0.42, 0.9, -1.56] },
     ],
-    interior: [],
+    interior: [
+      {
+        id: "cabin",
+        image:
+          "/images/vinfast/statics/car/vf3/xe-dien-vinfast-vf3-noi-that-khoang-lai-man-hinh-cam-ung-desktop.webp",
+      },
+    ],
     colors: [
       {
         id: "infinity-blanc",
@@ -155,7 +162,29 @@ export const vehicles3D: Record<string, Vehicle3D> = {
       { id: "sunroof", position: [0, 1.79, -0.3], polar: 0.62, normal: [0, 1, 0] },
       { id: "taillight", position: [0.75, 1.16, -2.52] },
     ],
-    interior: [],
+    interior: [
+      {
+        id: "cockpit",
+        image:
+          "/images/vinfast/statics/car/vf9/hinh-anh-vinfast-vf9-interior-thumbnail-desktop.webp",
+      },
+      {
+        id: "seats",
+        image: "/images/vinfast/statics/car/vf9/hinh-anh-vinfast-vf9-interior-bento-5-desktop.webp",
+      },
+      {
+        id: "secondRow",
+        image: "/images/vinfast/statics/car/vf9/hinh-anh-vinfast-vf9-interior-bento-1-desktop.webp",
+      },
+      {
+        id: "rearScreen",
+        image: "/images/vinfast/statics/car/vf9/hinh-anh-vinfast-vf9-interior-bento-2-desktop.webp",
+      },
+      {
+        id: "steering",
+        image: "/images/vinfast/statics/car/vf9/hinh-anh-vinfast-vf9-interior-bento-3-desktop.webp",
+      },
+    ],
     colors: [
       {
         id: "infinity-blanc",
