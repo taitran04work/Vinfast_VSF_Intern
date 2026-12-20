@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "@/i18n/navigation";
 import { formatVnd } from "@/lib/format";
+import { LoginPrompt } from "./login-prompt";
 import { useApiData } from "./use-api-data";
 
 type Tone = "neutral" | "brand" | "success" | "warning" | "danger";
@@ -40,6 +41,8 @@ export function TransactionHistory() {
   const label = (key: string, fallback: string) => (t.has(key as Key) ? t(key as Key) : fallback);
   const orderStatus = (s: string) => label(`orderStatus.${s}`, s);
   const bookingStatus = (s: string) => label(`bookingStatus.${s}`, s);
+
+  if (orders.needsLogin) return <LoginPrompt />;
 
   const testDrives = bookings.data?.filter((b) => b.kind === "test_drive") ?? [];
   const services = bookings.data?.filter((b) => b.kind === "service") ?? [];

@@ -9,7 +9,7 @@ import { api, type ApiErrorBody } from "@/lib/api/client";
  * proxy.ts đã chặn khi thiếu cookie, API kiểm tra quyền thật; trang vẫn prerender tĩnh phần khung.
  */
 export function useApiData<T>(path: string) {
-  const { user, openAuth } = useAuth();
+  const { user } = useAuth();
   const [data, setData] = useState<T>();
   const [error, setError] = useState<ApiErrorBody>();
 
@@ -24,11 +24,12 @@ export function useApiData<T>(path: string) {
   }, [path]);
 
   useEffect(() => {
-    // Đồng bộ với API khi phiên sẵn sàng; phiên hết hạn (cookie còn nhưng không hợp lệ) thì mở đăng nhập
+    // Đồng bộ với API khi phiên sẵn sàng. Không tự mở modal khi user = null: lúc đăng xuất trang này còn
+    // hiển thị một nhịp trước khi rời đi, modal sẽ bật lên ở trang chủ. Trang tự hiện nút đăng nhập.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (user) void load();
-    else if (user === null) openAuth("login");
-  }, [user, load, openAuth]);
+  }, [user, load]);
 
-  return { data, error, loading: !data && !error, reload: load };
+  const needsLogin = user === null;
+  return { data, error, loading: !needsLogin && !data && !error, needsLogin, reload: load };
 }

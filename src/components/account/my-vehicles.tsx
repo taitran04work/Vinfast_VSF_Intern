@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { components } from "@/lib/api/schema";
+import { LoginPrompt } from "./login-prompt";
 import { useApiData } from "./use-api-data";
 
 type MyVehicle = components["schemas"]["MyVehicleOut"];
@@ -17,8 +18,9 @@ export function MyVehicles() {
   const t = useTranslations("Account.vehicles");
   const format = useFormatter();
   const { message } = useAuthErrors();
-  const { data, error, loading } = useApiData<MyVehicle[]>("/me/vehicles");
+  const { data, error, loading, needsLogin } = useApiData<MyVehicle[]>("/me/vehicles");
 
+  if (needsLogin) return <LoginPrompt />;
   if (loading) return <div className="h-56 animate-pulse rounded-sm bg-surface" aria-busy />;
   if (error) return <p className="text-danger">{message(error.code)}</p>;
   if (!data?.length) {

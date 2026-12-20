@@ -794,6 +794,8 @@
       "newsletterOn": "Subscribed",
       "newsletterOff": "Unsubscribed",
       "keepSubscription": "Keep subscription"
-    }
+    },
+    "loginRequired": "Please log in to view your account.",
+    "login": "Log in"
   }
 }

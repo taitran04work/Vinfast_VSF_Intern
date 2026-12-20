@@ -794,6 +794,8 @@
       "newsletterOn": "Đã đăng ký nhận tin",
       "newsletterOff": "Đã huỷ đăng ký nhận tin",
       "keepSubscription": "Giữ đăng ký"
-    }
+    },
+    "loginRequired": "Vui lòng đăng nhập để xem thông tin tài khoản.",
+    "login": "Đăng nhập"
   }
 }

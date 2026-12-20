@@ -11,6 +11,7 @@ import { RadioCard, RadioGroup } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { api, type ApiErrorBody } from "@/lib/api/client";
+import { LoginPrompt } from "./login-prompt";
 
 const REASONS = ["tooMany", "notRelevant", "neverSignedUp", "noLongerInterested", "other"] as const;
 type Reason = (typeof REASONS)[number];
@@ -45,6 +46,7 @@ const card = "flex flex-col gap-5 rounded-sm border border-line p-5 sm:p-6";
 /** Thông tin cá nhân (F-42): hồ sơ, đổi mật khẩu, Email Marketing. */
 export function ProfileForms() {
   const { user } = useAuth();
+  if (user === null) return <LoginPrompt />;
   if (!user) return <div className="h-96 animate-pulse rounded-sm bg-surface" aria-busy />;
   return (
     <div className="flex flex-col gap-6">
