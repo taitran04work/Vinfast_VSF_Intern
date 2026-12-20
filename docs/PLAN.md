@@ -172,18 +172,18 @@ Không cắt:
 
 ### 6.5 Tiến độ (cập nhật 20/12/2026)
 
-Các giai đoạn B0–B4 đã commit trên nhánh `nguyenquoctoan0310`, **chưa push, chưa lên staging**. 75 test backend pass, `npm run build` pass, các trang mới đều prerender tĩnh.
+B0–B4 và B1+ đã lên staging (Deploy run 50575741692, commit `85ce3cf`). 75 test backend pass, cả trong job CI `backend`; `npm run build` pass, các trang mới đều prerender tĩnh.
 
-| GĐ  | Commit    | Trạng thái                                                                                                                          |
-| --- | --------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| B0  | `4ef2720` | Xong. Image Docker chạy được (health `db: "ok"`, docs tắt ở production, `Origin` lạ bị 403)                                         |
-| B1  | `ea8cecc` | Xong. Migration lên/xuống sạch, seed chạy lại không nhân đôi                                                                        |
-| B1+ | —         | **Chưa làm** (T-36 deploy service `api`)                                                                                            |
-| B2  | `9f1d307` | Xong. Header lấy trạng thái đăng nhập ở client thay vì `lib/api/server.ts` (xem dòng B2 ở §6.2)                                     |
-| B3  | `607ddee` | Xong ở máy dev: tiêu chí 3 (cả nhánh chưa đăng nhập → đăng ký ở bước 2 → giữ lựa chọn) và 4 đã bấm thử; còn thiếu chạy trên staging |
-| B4  | `977e369` | Xong ở máy dev: tiêu chí 5 đã bấm thử                                                                                               |
-| B5  | —         | Chưa làm                                                                                                                            |
-| B6  | —         | Chưa làm (một phần pytest của T-37 đã có: pricing, trạng thái đơn, quyền sở hữu, voucher)                                           |
+| GĐ  | Commit    | Trạng thái                                                                                                                                                              |
+| --- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B0  | `4ef2720` | Xong. Image Docker chạy được (health `db: "ok"`, docs tắt ở production, `Origin` lạ bị 403)                                                                             |
+| B1  | `ea8cecc` | Xong. Migration lên/xuống sạch, seed chạy lại không nhân đôi                                                                                                            |
+| B1+ | `85ce3cf` | Xong. Staging: `/api/v1/health` trả `db: "ok"`, đăng nhập demo được, `Origin` lạ bị 403, docs 404; image API hỏng thì quay về bản cũ (thử ở máy)                        |
+| B2  | `9f1d307` | Xong. Header lấy trạng thái đăng nhập ở client thay vì `lib/api/server.ts` (xem dòng B2 ở §6.2)                                                                         |
+| B3  | `607ddee` | Xong ở máy dev: tiêu chí 3 (cả nhánh chưa đăng nhập → đăng ký ở bước 2 → giữ lựa chọn) và 4 đã bấm thử; trên staging mới gọi API (quote, login), chưa bấm qua giao diện |
+| B4  | `977e369` | Xong ở máy dev: tiêu chí 5 đã bấm thử                                                                                                                                   |
+| B5  | —         | Chưa làm                                                                                                                                                                |
+| B6  | —         | Chưa làm (một phần pytest của T-37 đã có: pricing, trạng thái đơn, quyền sở hữu, voucher)                                                                               |
 
 Phát sinh ngoài kế hoạch: đặt cọc xe máy dùng chung luồng ô tô (route 7, Should); thêm `data/catalog/services.json`.
 
