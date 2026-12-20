@@ -3,6 +3,7 @@
  * Tên màu, ô màu và ảnh từng màu lấy từ trang đặt cọc vinfastauto.com ngày 2026-12-20
  * (/dat-coc-xe-dien-vf3, /dat-coc-xe-vf9). Mã màu đo từ ảnh ô màu gốc; độ kim loại/độ nhám của sơn
  * là ước lượng để hiển thị, không phải thông số nhà sản xuất.
+ * Hotspot: vị trí ước lượng từ hình học model, mô tả theo thông tin công khai của VinFast.
  * Model: public/models/*.glb đã chuẩn hoá đơn vị mét, tâm ở gốc, bánh chạm y = 0 (scripts/optimize-models.mjs).
  */
 
@@ -27,6 +28,25 @@ export interface VehicleColor {
   image: string;
 }
 
+/**
+ * Điểm tính năng gắn trên model (T-13). Toạ độ theo model đã chuẩn hoá (mét, đầu xe hướng +z),
+ * đo từ khung bao của từng vật liệu trong file glb. Chữ (tên, mô tả) ở messages: Viewer.hotspots.<id>.
+ */
+export interface Hotspot {
+  id: string;
+  position: [number, number, number];
+  /** Góc nhìn từ trên xuống khi bay tới (radian, 0 = đỉnh đầu). Mặc định nhìn ngang tầm đèn */
+  polar?: number;
+  /** Hướng mặt ngoài để ẩn điểm khi quay ra sau xe. Mặc định: từ trục dọc xe ra ngoài */
+  normal?: [number, number, number];
+}
+
+/** Ảnh nội thất cho chế độ Nội thất (model không có khoang lái). Chữ ở Viewer.interiorShots.<id> */
+export interface InteriorShot {
+  id: string;
+  image: string;
+}
+
 export interface Vehicle3D {
   slug: string;
   name: string;
@@ -38,6 +58,9 @@ export interface Vehicle3D {
   /** Model 3D là CC BY: bắt buộc ghi tên tác giả (CREDITS.md) */
   credit: { author: string; url: string };
   colors: VehicleColor[];
+  hotspots: Hotspot[];
+  /** Rỗng: ẩn nút chuyển Ngoại thất / Nội thất */
+  interior: InteriorShot[];
 }
 
 const WHITE = "#E8E8E6";
@@ -54,6 +77,13 @@ export const vehicles3D: Record<string, Vehicle3D> = {
       author: "Hoàng Huy",
       url: "https://sketchfab.com/3d-models/vinfast-vf3-plus-2026-aa87e1cd1fdd42ae92e5a397e3d5b125",
     },
+    hotspots: [
+      { id: "led", position: [0.42, 0.82, 1.5] },
+      { id: "mirror", position: [0.85, 1.14, 0.55] },
+      { id: "wheel", position: [0.84, 0.33, 1.03] },
+      { id: "taillight", position: [0.42, 0.9, -1.56] },
+    ],
+    interior: [],
     colors: [
       {
         id: "infinity-blanc",
@@ -118,6 +148,14 @@ export const vehicles3D: Record<string, Vehicle3D> = {
       author: "Giang Trần",
       url: "https://sketchfab.com/3d-models/vinfast-vf9-model-no-interior-cac6cb95b9084d0abee37dccb46fa10b",
     },
+    hotspots: [
+      { id: "vLight", position: [0, 1.06, 2.47] },
+      { id: "headlight", position: [0.82, 1.0, 2.28] },
+      { id: "wheel", position: [1.14, 0.44, 1.68] },
+      { id: "sunroof", position: [0, 1.79, -0.3], polar: 0.62, normal: [0, 1, 0] },
+      { id: "taillight", position: [0.75, 1.16, -2.52] },
+    ],
+    interior: [],
     colors: [
       {
         id: "infinity-blanc",

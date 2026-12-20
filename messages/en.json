@@ -463,7 +463,59 @@
     "optin": "View 3D model (about 1 MB)",
     "fallback": "3D is not supported on this device, showing images",
     "error": "Could not load the 3D model, showing images",
-    "credit": "3D model: {author} · CC BY 4.0"
+    "credit": "3D model: {author} · CC BY 4.0",
+    "hintHotspots": "Drag to rotate, tap a glowing dot to see a feature",
+    "closeHotspot": "Close description",
+    "viewMode": "View",
+    "modeExterior": "Exterior",
+    "modeInterior": "Interior",
+    "interiorShots": {},
+    "interiorRole": "draggable interior photo",
+    "interiorAlt": "{name} interior: {caption}",
+    "prevShot": "Previous photo",
+    "nextShot": "Next photo",
+    "hotspots": {
+      "vf-3": {
+        "led": {
+          "title": "Front LED light bar",
+          "description": "A light bar across the nose joins the wing-shaped logo, VinFast's signature look."
+        },
+        "mirror": {
+          "title": "Side mirrors",
+          "description": "Large, high-mounted mirrors give a wide view in busy city traffic."
+        },
+        "wheel": {
+          "title": "16-inch alloy wheels",
+          "description": "Big wheels for such a compact body give a planted, confident stance."
+        },
+        "taillight": {
+          "title": "Tail lights",
+          "description": "Horizontal tail lights echo the front design and stand out at night."
+        }
+      },
+      "vf-9": {
+        "vLight": {
+          "title": "V-shaped daytime lights",
+          "description": "A wing-shaped LED strip runs out from the logo to both sides, a VinFast signature."
+        },
+        "headlight": {
+          "title": "LED headlights",
+          "description": "Low-set headlights, separate from the signature strip, light the road without dazzling oncoming traffic."
+        },
+        "wheel": {
+          "title": "Large alloy wheels",
+          "description": "20 or 21-inch wheels depending on trim, in proportion with a 5-metre E-segment SUV."
+        },
+        "sunroof": {
+          "title": "Panoramic glass roof",
+          "description": "Glass stretches over all three rows for a bright, airy cabin."
+        },
+        "taillight": {
+          "title": "LED tail lights",
+          "description": "Wing-shaped tail lights run across the rear, matching the front."
+        }
+      }
+    }
   },
   "Auth": {
     "account": "Account",
@@ -797,5 +849,39 @@
     },
     "loginRequired": "Please log in to view your account.",
     "login": "Log in"
+  },
+  "Locations": {
+    "metaTitle": "Find showrooms & charging stations",
+    "title": "Find showrooms & charging stations",
+    "description": "Find VinFast showrooms, service workshops, charging stations and battery swap cabinets nationwide.",
+    "search": "Search locations",
+    "searchPlaceholder": "Enter a name or address",
+    "province": "Province / city",
+    "allProvinces": "All provinces",
+    "needs": "Filter by need",
+    "clearTypes": "Clear",
+    "resultsLabel": "Location list",
+    "results": "{count, plural, one {# location} other {# locations}}",
+    "empty": "No matching locations. Try removing some filters or choosing another province.",
+    "directions": "Directions",
+    "distance": "{km} km away",
+    "locate": "My location",
+    "locating": "Locating...",
+    "locateError": "Could not get your location. Allow location access in your browser and try again.",
+    "viewMap": "Map",
+    "viewList": "List",
+    "mapLabel": "Map of showrooms and charging stations",
+    "types": {
+      "showroom_car": "Car showroom",
+      "showroom_scooter": "E-scooter showroom",
+      "service_car": "Car service workshop",
+      "service_car_partner": "Partner car workshop",
+      "service_bus": "Bus service workshop",
+      "service_gsm": "GSM service workshop",
+      "service_scooter": "E-scooter workshop",
+      "charging_car": "Car charging station",
+      "charging_scooter": "Scooter charging station",
+      "battery_swap": "Battery swap cabinet"
+    }
   }
 }

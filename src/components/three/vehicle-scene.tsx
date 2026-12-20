@@ -8,6 +8,9 @@
  * không tải thêm file, và các vệt phản chiếu dài trên lớp clearcoat mô tả đường cong thân xe.
  * Môi trường chỉ lo phản chiếu/chiếu sáng; bóng đổ dưới xe do ContactShadows đảm nhận (một lần).
  * Vòng render "demand": chỉ vẽ khi camera chuyển động, đang tự xoay hoặc đang chuyển màu.
+ * Hotspot (T-13): nút là DOM thường ở lớp giao diện, cảnh chỉ chiếu điểm 3D ra toạ độ màn hình mỗi khung
+ * hình (không dùng drei Html: mỗi nút một React root riêng). Chọn một điểm thì camera bay tới nhìn cận,
+ * bỏ chọn hoặc "Đặt lại góc nhìn" thì về góc mặc định.
  */
 import { Suspense, useCallback, useEffect, useMemo, useRef, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
@@ -22,6 +25,7 @@ import {
 } from "@react-three/drei";
 import {
   Box3,
+  type Camera,
   Mesh,
   MeshStandardMaterial,
   NeutralToneMapping,
@@ -30,7 +34,7 @@ import {
   type Material,
   type Object3D,
 } from "three";
-import type { Vehicle3D, VehicleColor } from "@/data/vehicles-3d";
+import type { Hotspot, Vehicle3D, VehicleColor } from "@/data/vehicles-3d";
 import { createCarPaint, type CarPaint } from "./car-paint";
 
 export interface ViewerApi {
@@ -50,6 +54,13 @@ export interface VehicleSceneProps {
   active: boolean;
   reducedMotion: boolean;
   apiRef: RefObject<ViewerApi | null>;
+  /** Hotspot đang chọn (camera bay tới), null: góc nhìn tự do */
+  activeHotspot: string | null;
+  /** Nút hotspot ở lớp giao diện, theo id; cảnh đặt vị trí (transform) và ẩn khi điểm quay ra sau xe */
+  hotspotEls: RefObject<Map<string, HTMLElement>>;
+  /** Nút hotspot đang hiện: đổi thì vẽ lại một khung để đặt vị trí ngay */
+  showHotspots: boolean;
+  onSelectHotspot(id: string | null): void;
   onProgress(progress: number): void;
   onReady(): void;
 }
@@ -61,6 +72,10 @@ const DEFAULT_AZIMUTH = 0.62;
 const DEFAULT_POLAR = 1.2;
 const AUTO_ROTATE_SPEED = 0.22; // rad/giây, ~29 giây một vòng
 const IDLE_BEFORE_ROTATE = 3500; // ms sau lần thao tác cuối
+/** Khoảng cách nhìn cận hotspot, theo tỉ lệ khoảng cách nhìn cả xe */
+const FOCUS_DISTANCE = 0.5;
+/** Góc nhìn mặc định khi bay tới hotspot: hơi cao hơn tâm điểm */
+const FOCUS_POLAR = 1.25;
 
 export default function VehicleScene(props: VehicleSceneProps) {
   return (
@@ -119,6 +134,10 @@ function Stage({
   active,
   reducedMotion,
   apiRef,
+  activeHotspot,
+  hotspotEls,
+  showHotspots,
+  onSelectHotspot,
   onReady,
 }: VehicleSceneProps) {
   const { scene } = useGLTF(vehicle.modelUrl, DRACO_PATH);
@@ -169,7 +188,7 @@ function Stage({
     (transition: boolean) => {
       const c = controls.current;
       if (!c) return;
-      c.minDistance = fitDistance * 0.55;
+      c.minDistance = fitDistance * Math.min(0.55, FOCUS_DISTANCE);
       c.maxDistance = fitDistance * 1.6;
       const position = new Vector3().setFromSphericalCoords(
         fitDistance,
@@ -191,6 +210,36 @@ function Stage({
   );
   useEffect(() => placeCamera(false), [placeCamera]);
 
+  // Bay tới hotspot: nhìn vào điểm từ phía ngoài xe, cùng hướng với mặt có điểm đó
+  const focusHotspot = useCallback(
+    (spot: Hotspot, transition: boolean) => {
+      const c = controls.current;
+      if (!c) return;
+      const [x, y, z] = spot.position;
+      const azimuth = spot.normal
+        ? Math.atan2(spot.normal[0], spot.normal[2]) || c.azimuthAngle
+        : Math.atan2(x, z);
+      const position = new Vector3()
+        .setFromSphericalCoords(fitDistance * FOCUS_DISTANCE, spot.polar ?? FOCUS_POLAR, azimuth)
+        .add(new Vector3(x, y, z));
+      void c.setLookAt(position.x, position.y, position.z, x, y, z, transition);
+    },
+    [fitDistance],
+  );
+
+  const spot = vehicle.hotspots.find((h) => h.id === activeHotspot);
+  const focusedOnce = useRef(false);
+  useEffect(() => {
+    if (spot) {
+      focusHotspot(spot, !reducedMotion);
+      focusedOnce.current = true;
+    } else if (focusedOnce.current) {
+      // Bỏ chọn: về góc mặc định (lần đầu không chạy để khỏi đè lên placeCamera ở trên)
+      placeCamera(!reducedMotion);
+    }
+    invalidate();
+  }, [spot, focusHotspot, placeCamera, reducedMotion, invalidate]);
+
   useEffect(() => {
     // Mặt phẳng cắt theo kích thước xe: tránh nhấp nháy z-fighting ở chi tiết nhỏ
     const camera = getState().camera as PerspectiveCamera;
@@ -202,24 +251,33 @@ function Stage({
   // API cho nút điều khiển và bàn phím ở lớp giao diện
   useEffect(() => {
     apiRef.current = {
-      reset: () => placeCamera(true),
+      reset: () => {
+        onSelectHotspot(null);
+        placeCamera(true);
+      },
       zoom: (dir) => void controls.current?.dolly(dir * fitDistance * 0.18, true),
       rotate: (angle) => void controls.current?.rotate(angle, 0, true),
     };
     return () => {
       apiRef.current = null;
     };
-  }, [apiRef, fitDistance, placeCamera]);
+  }, [apiRef, fitDistance, placeCamera, onSelectHotspot]);
 
   // Tự xoay khi không thao tác; dừng khi đang kéo, ngoài màn hình, tab ẩn hoặc reduced motion
   const lastInteraction = useRef(0);
-  const rotating = autoRotate && active && !reducedMotion;
+  // Đang xem một hotspot thì đứng yên để người dùng đọc mô tả
+  const rotating = autoRotate && active && !reducedMotion && !spot;
   useEffect(() => {
     if (rotating) invalidate();
   }, [rotating, invalidate]);
 
   const readyFired = useRef(false);
-  useFrame((_, delta) => {
+  useEffect(() => invalidate(), [showHotspots, invalidate]);
+
+  useFrame(({ camera, size }, delta) => {
+    if (hotspotEls.current.size > 0) {
+      placeHotspots(vehicle.hotspots, hotspotEls.current, camera, size.width, size.height);
+    }
     const dt = Math.min(delta, 0.1); // tab vừa quay lại: không nhảy cóc
     let again = false;
     if (paint?.step(dt)) again = true;
@@ -278,6 +336,41 @@ function Stage({
       />
     </>
   );
+}
+
+const projected = new Vector3();
+const toCamera = new Vector3();
+const outward = new Vector3();
+
+/**
+ * Đặt nút hotspot theo vị trí điểm trên màn hình. Điểm quay ra phía sau xe (so với camera) thì ẩn và
+ * không bấm/tab được, tránh nút "xuyên" qua thân xe. Ghi thẳng vào DOM, không render lại React.
+ */
+function placeHotspots(
+  spots: Hotspot[],
+  els: Map<string, HTMLElement>,
+  camera: Camera,
+  width: number,
+  height: number,
+) {
+  for (const spot of spots) {
+    const el = els.get(spot.id);
+    if (!el) continue;
+    const [x, y, z] = spot.position;
+    if (spot.normal) outward.set(...spot.normal);
+    else outward.set(x, 0, z);
+    outward.normalize();
+    toCamera.set(x, y, z).negate().add(camera.position).normalize();
+    const facing = toCamera.dot(outward) > 0.05;
+    projected.set(x, y, z).project(camera);
+    const left = ((projected.x + 1) / 2) * width;
+    const top = ((1 - projected.y) / 2) * height;
+    el.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
+    if (el.dataset.hidden !== String(!facing)) {
+      el.dataset.hidden = String(!facing);
+      el.tabIndex = facing ? 0 : -1;
+    }
+  }
 }
 
 /**

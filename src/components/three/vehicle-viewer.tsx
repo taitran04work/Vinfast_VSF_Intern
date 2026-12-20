@@ -10,7 +10,8 @@
  * - Màu do component cha điều khiển qua `colorId` (đồng bộ với ô chọn màu bên ngoài).
  *
  * Dùng: <VehicleViewer vehicle={vehicles3D["vf-3"]} colorId={color} className="aspect-[16/10]" />
- * T-13 bổ sung hotspot và chế độ nội thất.
+ * T-13: hotspot tính năng (bấm thì camera bay tới, thẻ mô tả hiện ở góc), chế độ Ngoại thất / Nội thất
+ * (nội thất là ảnh, xem interior-gallery.tsx; xe chưa có ảnh nội thất thì không hiện nút chuyển).
  */
 import {
   Component,
@@ -24,10 +25,11 @@ import {
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Box, Hand, Pause, Play, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import { Box, Hand, Pause, Play, RotateCcw, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Vehicle3D } from "@/data/vehicles-3d";
 import type { ViewerApi } from "./vehicle-scene";
+import { InteriorGallery } from "./interior-gallery";
 
 const VehicleScene = dynamic(() => import("./vehicle-scene"), { ssr: false });
 
@@ -54,6 +56,8 @@ export function VehicleViewer({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const apiRef = useRef<ViewerApi | null>(null);
+  /** Nút hotspot theo id; cảnh 3D đặt vị trí từng nút mỗi khung hình (xem placeHotspots) */
+  const hotspotEls = useRef(new Map<string, HTMLElement>());
   // Trạng thái bên ngoài React (thiết bị, tuỳ chọn hệ điều hành, tab) đọc qua useSyncExternalStore
   const capability = useSyncExternalStore(noopSubscribe, detectCapability, () => "unknown");
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
@@ -66,6 +70,10 @@ export function VehicleViewer({
   const [onScreen, setOnScreen] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
   const [interacted, setInteracted] = useState(false);
+  const [activeHotspot, setActiveHotspot] = useState<string | null>(null);
+  const [view, setView] = useState<"exterior" | "interior">("exterior");
+  const hasInterior = vehicle.interior.length > 0;
+  const interior = hasInterior && view === "interior";
 
   const mode: Mode =
     capability === "none"
@@ -106,13 +114,27 @@ export function VehicleViewer({
   const handleProgress = useCallback((p: number) => setProgress(p), []);
   const handleReady = useCallback(() => setStatus("ready"), []);
   const handleError = useCallback(() => setStatus("error"), []);
+  const handleSelectHotspot = useCallback((id: string | null) => {
+    setActiveHotspot(id);
+    if (id) setInteracted(true);
+  }, []);
+
+  const hotspotLabels = Object.fromEntries(
+    vehicle.hotspots.map((h) => [h.id, t(`hotspots.${vehicle.slug}.${h.id}.title` as never)]),
+  );
+  const active = vehicle.hotspots.find((h) => h.id === activeHotspot);
 
   const showScene = mode === "loading" || mode === "ready";
   const ready = mode === "ready";
 
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape" && activeHotspot) {
+      e.preventDefault();
+      setActiveHotspot(null);
+      return;
+    }
     const api = apiRef.current;
-    if (!ready || !api) return;
+    if (!ready || !api || interior) return;
     const actions: Record<string, () => void> = {
       ArrowLeft: () => api.rotate(-0.35),
       ArrowRight: () => api.rotate(0.35),
@@ -135,7 +157,7 @@ export function VehicleViewer({
       role="group"
       aria-roledescription={t("roleDescription")}
       aria-label={t("label", { name: vehicle.name, color: color.name })}
-      tabIndex={ready ? 0 : -1}
+      tabIndex={ready && !interior ? 0 : -1}
       onKeyDown={onKeyDown}
       onPointerDown={() => ready && setInteracted(true)}
       className={cn(
@@ -171,7 +193,11 @@ export function VehicleViewer({
               vehicle={vehicle}
               color={color}
               autoRotate={autoRotate && !interacted}
-              active={onScreen && tabVisible}
+              active={onScreen && tabVisible && !interior}
+              activeHotspot={activeHotspot}
+              hotspotEls={hotspotEls}
+              showHotspots={ready && !interior}
+              onSelectHotspot={handleSelectHotspot}
               reducedMotion={reducedMotion}
               apiRef={apiRef}
               onProgress={handleProgress}
@@ -217,7 +243,101 @@ export function VehicleViewer({
         </p>
       )}
 
-      {ready && (
+      {ready && !interior && vehicle.hotspots.length > 0 && (
+        <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+          {vehicle.hotspots.map((h) => {
+            const selected = h.id === activeHotspot;
+            return (
+              <button
+                key={h.id}
+                ref={(el) => {
+                  if (el) hotspotEls.current.set(h.id, el);
+                  else hotspotEls.current.delete(h.id);
+                }}
+                type="button"
+                aria-label={hotspotLabels[h.id]}
+                aria-pressed={selected}
+                title={hotspotLabels[h.id]}
+                onClick={() => handleSelectHotspot(selected ? null : h.id)}
+                // Ẩn tới khi cảnh đặt vị trí lần đầu; sau đó cảnh tự bật/tắt theo hướng camera
+                data-hidden="true"
+                className="group pointer-events-auto absolute top-0 left-0 -mt-5.5 -ml-5.5 grid size-11 place-items-center rounded-full transition-opacity duration-300 outline-none data-[hidden=true]:pointer-events-none data-[hidden=true]:opacity-0"
+              >
+                {/* Vòng lan toả nhẹ thu hút mắt; tắt khi người dùng giảm chuyển động */}
+                {!selected && (
+                  <span className="absolute size-6 animate-ping rounded-full bg-white/70 motion-reduce:hidden" />
+                )}
+                <span
+                  className={cn(
+                    "relative grid size-6 place-items-center rounded-full border-2 border-white shadow-md transition-transform",
+                    "group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-brand group-focus-visible:ring-offset-2",
+                    selected ? "scale-110 bg-brand" : "bg-ink/70",
+                  )}
+                >
+                  <span className="size-1.5 rounded-full bg-white" />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {ready && active && !interior && (
+        <div
+          role="dialog"
+          aria-label={hotspotLabels[active.id]}
+          className="absolute inset-x-3 bottom-17 z-30 rounded-sm bg-white/95 p-4 pr-12 shadow-lg ring-1 ring-line backdrop-blur-sm sm:right-auto sm:bottom-12 sm:left-3 sm:max-w-xs"
+        >
+          <p className="text-sm font-semibold text-ink">{hotspotLabels[active.id]}</p>
+          <p className="mt-1 text-sm text-body">
+            {t(`hotspots.${vehicle.slug}.${active.id}.description` as never)}
+          </p>
+          <button
+            type="button"
+            aria-label={t("closeHotspot")}
+            title={t("closeHotspot")}
+            onClick={() => setActiveHotspot(null)}
+            className="absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-full text-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
+      )}
+
+      {interior && (
+        <InteriorGallery
+          vehicleSlug={vehicle.slug}
+          vehicleName={vehicle.name}
+          shots={vehicle.interior}
+          sizes={sizes}
+        />
+      )}
+
+      {hasInterior && (
+        <div
+          role="radiogroup"
+          aria-label={t("viewMode")}
+          className="absolute top-3 right-3 z-30 flex rounded-full bg-white/95 p-1 text-sm shadow-sm ring-1 ring-line"
+        >
+          {(["exterior", "interior"] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="radio"
+              aria-checked={view === v}
+              onClick={() => {
+                setView(v);
+                setActiveHotspot(null);
+              }}
+              className="min-h-9 rounded-full px-3.5 font-medium text-body transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none aria-checked:bg-ink aria-checked:text-white"
+            >
+              {t(v === "exterior" ? "modeExterior" : "modeInterior")}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {ready && !interior && (
         <>
           <p
             className={cn(
@@ -226,7 +346,7 @@ export function VehicleViewer({
             )}
           >
             <Hand className="size-3.5" aria-hidden />
-            {t("hint")}
+            {vehicle.hotspots.length > 0 ? t("hintHotspots") : t("hint")}
           </p>
 
           <div className="absolute right-3 bottom-3 flex gap-1.5">
@@ -256,14 +376,16 @@ export function VehicleViewer({
         </>
       )}
 
-      <a
-        href={vehicle.credit.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute top-3 left-3 text-[0.6875rem] text-subtle hover:text-ink hover:underline sm:top-auto sm:bottom-3"
-      >
-        {t("credit", { author: vehicle.credit.author })}
-      </a>
+      {!interior && (
+        <a
+          href={vehicle.credit.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute top-3 left-3 text-[0.6875rem] text-subtle hover:text-ink hover:underline sm:top-auto sm:bottom-3"
+        >
+          {t("credit", { author: vehicle.credit.author })}
+        </a>
+      )}
     </div>
   );
 }

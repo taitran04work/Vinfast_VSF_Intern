@@ -463,7 +463,59 @@
     "optin": "Xem mô hình 3D (khoảng 1 MB)",
     "fallback": "Thiết bị không hỗ trợ 3D, đang hiển thị ảnh",
     "error": "Không tải được mô hình 3D, đang hiển thị ảnh",
-    "credit": "Mô hình 3D: {author} · CC BY 4.0"
+    "credit": "Mô hình 3D: {author} · CC BY 4.0",
+    "hintHotspots": "Kéo để xoay, chạm vào điểm sáng để xem tính năng",
+    "closeHotspot": "Đóng mô tả",
+    "viewMode": "Góc nhìn",
+    "modeExterior": "Ngoại thất",
+    "modeInterior": "Nội thất",
+    "interiorShots": {},
+    "interiorRole": "ảnh nội thất kéo để lia",
+    "interiorAlt": "Nội thất {name}: {caption}",
+    "prevShot": "Ảnh trước",
+    "nextShot": "Ảnh sau",
+    "hotspots": {
+      "vf-3": {
+        "led": {
+          "title": "Dải đèn LED phía trước",
+          "description": "Dải đèn chạy ngang đầu xe nối liền logo cánh chim, tạo nhận diện đặc trưng của VinFast."
+        },
+        "mirror": {
+          "title": "Gương chiếu hậu",
+          "description": "Gương bản lớn đặt cao, giúp quan sát rộng khi di chuyển trong phố đông."
+        },
+        "wheel": {
+          "title": "Mâm hợp kim 16 inch",
+          "description": "Bánh xe kích thước lớn so với thân xe nhỏ gọn, tăng độ đầm và dáng đứng khoẻ khoắn."
+        },
+        "taillight": {
+          "title": "Đèn hậu",
+          "description": "Cụm đèn hậu nằm ngang theo ngôn ngữ thiết kế của đèn trước, dễ nhận biết vào ban đêm."
+        }
+      },
+      "vf-9": {
+        "vLight": {
+          "title": "Đèn định vị chữ V",
+          "description": "Dải LED hình cánh chim kéo dài từ logo sang hai bên, dấu hiệu nhận diện của các mẫu VinFast."
+        },
+        "headlight": {
+          "title": "Cụm đèn pha LED",
+          "description": "Đèn pha đặt thấp tách biệt với dải định vị, chiếu sáng rõ mà không gây chói xe ngược chiều."
+        },
+        "wheel": {
+          "title": "Mâm hợp kim cỡ lớn",
+          "description": "Mâm 20–21 inch tuỳ phiên bản, cân đối với thân SUV cỡ E dài hơn 5 mét."
+        },
+        "sunroof": {
+          "title": "Cửa sổ trời toàn cảnh",
+          "description": "Mái kính trải dài trên cả ba hàng ghế, cho khoang xe thoáng và nhiều ánh sáng."
+        },
+        "taillight": {
+          "title": "Đèn hậu LED",
+          "description": "Cụm đèn hậu dạng cánh chim nối dài theo chiều ngang đuôi xe, đồng bộ với đèn trước."
+        }
+      }
+    }
   },
   "Auth": {
     "account": "Tài khoản",
@@ -797,5 +849,39 @@
     },
     "loginRequired": "Vui lòng đăng nhập để xem thông tin tài khoản.",
     "login": "Đăng nhập"
+  },
+  "Locations": {
+    "metaTitle": "Tìm showroom & trạm sạc",
+    "title": "Tìm showroom & trạm sạc",
+    "description": "Tra cứu showroom, xưởng dịch vụ, trạm sạc và tủ đổi pin VinFast trên toàn quốc.",
+    "search": "Tìm địa điểm",
+    "searchPlaceholder": "Nhập tên hoặc địa chỉ",
+    "province": "Tỉnh thành",
+    "allProvinces": "Tất cả tỉnh thành",
+    "needs": "Tìm theo nhu cầu",
+    "clearTypes": "Bỏ chọn",
+    "resultsLabel": "Danh sách địa điểm",
+    "results": "{count, plural, other {# địa điểm}}",
+    "empty": "Không tìm thấy địa điểm phù hợp. Thử bỏ bớt bộ lọc hoặc chọn tỉnh khác.",
+    "directions": "Chỉ đường",
+    "distance": "Cách {km} km",
+    "locate": "Vị trí của tôi",
+    "locating": "Đang định vị...",
+    "locateError": "Không lấy được vị trí. Hãy cho phép trình duyệt truy cập vị trí rồi thử lại.",
+    "viewMap": "Bản đồ",
+    "viewList": "Danh sách",
+    "mapLabel": "Bản đồ showroom và trạm sạc",
+    "types": {
+      "showroom_car": "Showroom ô tô",
+      "showroom_scooter": "Showroom xe máy điện",
+      "service_car": "Xưởng dịch vụ ô tô",
+      "service_car_partner": "Xưởng dịch vụ ô tô đối tác",
+      "service_bus": "Xưởng dịch vụ Bus",
+      "service_gsm": "Xưởng dịch vụ GSM",
+      "service_scooter": "Xưởng dịch vụ xe máy điện",
+      "charging_car": "Trạm sạc ô tô",
+      "charging_scooter": "Trạm sạc xe máy",
+      "battery_swap": "Tủ đổi pin"
+    }
   }
 }
