@@ -893,6 +893,15 @@
       "charging_car": "Trạm sạc ô tô",
       "charging_scooter": "Trạm sạc xe máy",
       "battery_swap": "Tủ đổi pin"
+    },
+    "network": {
+      "provinces": "Tỉnh thành",
+      "showrooms": "Showroom",
+      "workshops": "Xưởng dịch vụ",
+      "chargers": "Trạm sạc",
+      "batterySwap": "Tủ đổi pin",
+      "note": "Dữ liệu minh hoạ cho bản demo. Bấm vào cụm để phóng to, bấm vào điểm để xem chi tiết.",
+      "cta": "Tìm showroom & trạm sạc gần bạn"
     }
   }
 }

@@ -3,6 +3,7 @@ import { Children, isValidElement } from "react";
 import { Link } from "@/i18n/navigation";
 import { Collapse, Note } from "@/components/content/collapse";
 import { SectionHeading } from "@/components/content/section-heading";
+import { NetworkMap } from "@/components/locations/network-map";
 import { slugify } from "@/lib/slug";
 
 /** Lấy chữ thuần của tiêu đề để tạo id; trùng cách src/lib/content.ts dựng mục lục */
@@ -62,6 +63,7 @@ const components: MDXComponents = {
   ),
   Collapse,
   Note,
+  NetworkMap,
 };
 
 export function useMDXComponents(): MDXComponents {

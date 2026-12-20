@@ -31,6 +31,8 @@ interface Props {
   /** Bản đồ vừa hiện lại sau khi bị ẩn (mobile chuyển tab): Leaflet cần đo lại kích thước */
   visible: boolean;
   labels: LocationMapLabels;
+  /** Tắt khi bản đồ nằm giữa trang dài (trang giới thiệu): cuộn trang không bị bản đồ bắt mất */
+  scrollWheelZoom?: boolean;
 }
 
 const VIETNAM: L.LatLngBoundsExpression = [
@@ -88,6 +90,7 @@ export default function LocationMap({
   user,
   visible,
   labels,
+  scrollWheelZoom = true,
 }: Props) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -98,6 +101,7 @@ export default function LocationMap({
   const labelsRef = useRef(labels);
   const itemsRef = useRef(items);
   const pending = useRef<string | null>(null);
+  const wheelZoom = useRef(scrollWheelZoom);
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -108,7 +112,7 @@ export default function LocationMap({
   useEffect(() => {
     if (!el.current) return;
     const placed = markers.current;
-    const m = L.map(el.current, { zoomSnap: 0.5, scrollWheelZoom: true });
+    const m = L.map(el.current, { zoomSnap: 0.5, scrollWheelZoom: wheelZoom.current });
     m.fitBounds(VIETNAM);
     m.getContainer().setAttribute("aria-label", labelsRef.current.region);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {

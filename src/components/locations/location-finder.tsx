@@ -1,14 +1,13 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Clock, LocateFixed, MapPin, Navigation, Phone, Search } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import type { LocationType, Province } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
-import type { LocationMapLabels } from "./location-map";
+import { LocationMap, useMapLabels } from "./lazy-map";
 import {
   directionsUrl,
   distanceKm,
@@ -18,11 +17,6 @@ import {
   type MapFocus,
   type MapLocation,
 } from "./types";
-
-const LocationMap = dynamic(() => import("./location-map"), {
-  ssr: false,
-  loading: () => <div className="size-full animate-pulse bg-surface" />,
-});
 
 type View = "map" | "list";
 type Locate = "idle" | "busy" | "error";
@@ -74,17 +68,7 @@ export function LocationFinder({
     return list;
   }, [locations, haystack, province, types, query, user]);
 
-  const labels = useMemo<LocationMapLabels>(
-    () => ({
-      types: Object.fromEntries(LOCATION_TYPES.map((k) => [k, t(`types.${k}`)])) as Record<
-        LocationType,
-        string
-      >,
-      directions: t("directions"),
-      region: t("mapLabel"),
-    }),
-    [t],
-  );
+  const labels = useMapLabels();
 
   function moveTo(next: MapFocus) {
     setFocus(next);

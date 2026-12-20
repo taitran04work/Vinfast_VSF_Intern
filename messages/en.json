@@ -893,6 +893,15 @@
       "charging_car": "Car charging station",
       "charging_scooter": "Scooter charging station",
       "battery_swap": "Battery swap cabinet"
+    },
+    "network": {
+      "provinces": "Provinces",
+      "showrooms": "Showrooms",
+      "workshops": "Service workshops",
+      "chargers": "Charging stations",
+      "batterySwap": "Battery swap cabinets",
+      "note": "Sample data for the demo. Click a cluster to zoom in, click a point for details.",
+      "cta": "Find a showroom or charger near you"
     }
   }
 }
