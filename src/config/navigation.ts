@@ -3,8 +3,29 @@
  *
  * Tạm thời là cấu hình tĩnh để làm header (T-04). Khi T-20 có `lib/data.ts`,
  * danh sách xe nên được sinh từ dữ liệu xe chung để không lệch giá / tên.
- * `image` để trống: ảnh thật được thêm ở T-11, khi đó thẻ xe tự hiện ảnh.
+ * Ảnh thẻ xe lấy theo slug từ src/data (ảnh "-menu" của trang danh sách, thiếu thì ảnh trang chủ);
+ * xe chưa có ảnh "-menu" ở đó thì khai báo thẳng bên dưới (tên file theo mega menu site gốc).
  */
+import { carGroups, scooterGroups } from "@/data/home";
+import { carCatalog } from "@/data/listing";
+
+const slugOf = (href: string) => href.split("/").pop()!;
+const imageBySlug = new Map<string, string>([
+  ...[...carGroups, ...scooterGroups].flatMap((g) =>
+    g.items.map((v) => [slugOf(v.href), v.image] as const),
+  ),
+  // Ảnh "-menu" là ảnh xe nằm ngang nền trong, hợp với thẻ nhỏ hơn ảnh trang chủ
+  ...carCatalog.map((c) => [c.slug, c.image] as const),
+  ...Object.entries({
+    "minio-green": "/images/vinfast/vinfast-minio-green-mau-hong-menu.webp",
+    "nerio-green": "/images/vinfast/vinfast-nerio-green-mau-xam-menu.webp",
+    ebus: "/images/vinfast/vinfast-ebus-mau-xam-menu_0.webp",
+    fadil: "/images/vinfast/vinfast-fadil-xam-nghieng-menu.webp",
+    "lux-a": "/images/vinfast/vinfast-luxa-xam-nghieng-menu.webp",
+    "lux-sa": "/images/vinfast/vinfast-luxsa-xam-nghieng-menu.webp",
+    president: "/images/vinfast/vinfast-president-xam-nghieng-menu.webp",
+  } satisfies Record<string, string>),
+]);
 
 export type NavSegment =
   | "miniUrban"
@@ -49,12 +70,14 @@ const car = (name: string, slug: string, seats: number, segment: NavSegment): Na
   href: `/o-to/${slug}`,
   seats,
   segment,
+  image: imageBySlug.get(slug),
 });
 
 const scooter = (name: string, slug: string, priceFrom: number): NavScooter => ({
   name,
   href: `/xe-may-dien/${slug}`,
   priceFrom,
+  image: imageBySlug.get(slug),
 });
 
 export const carTabs: NavTab<NavCar>[] = [
