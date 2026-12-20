@@ -1,0 +1,441 @@
+{
+  "$comment": "Thông số so sánh ô tô (SPEC F-24), đọc lúc build, không có bảng DB. Nhãn dòng và giá trị kiểu enum dịch trong messages (Compare.rows, Compare.enum). Giá, số chỗ, quãng đường và tuỳ chọn thuê pin lấy từ vehicles.json, không nhập lại ở đây. `models.<slug>.all` áp cho mọi phiên bản, `models.<slug>.<phiên bản>` ghi đè. Thiếu dòng nào thì trang hiện '—' (chưa có dữ liệu). Số liệu tham khảo từ trang xe và brochure vinfastauto.com; xe mới ra mắt còn thiếu nhiều.",
+  "groups": [
+    {
+      "key": "dimensions",
+      "rows": [
+        { "key": "price", "kind": "price" },
+        { "key": "seats", "kind": "number" },
+        { "key": "lwh", "kind": "text", "unit": "mm" },
+        { "key": "wheelbase", "kind": "number", "unit": "mm" },
+        { "key": "groundClearance", "kind": "number", "unit": "mm" },
+        { "key": "segment", "kind": "text" }
+      ]
+    },
+    {
+      "key": "powertrain",
+      "rows": [
+        { "key": "power", "kind": "number", "unit": "kW" },
+        { "key": "torque", "kind": "number", "unit": "Nm" },
+        { "key": "drive", "kind": "enum" },
+        { "key": "battery", "kind": "number", "unit": "kWh" },
+        { "key": "range", "kind": "range" },
+        { "key": "fastCharge", "kind": "number", "unit": "min" },
+        { "key": "batteryRental", "kind": "bool" },
+        { "key": "driveModes", "kind": "bool" }
+      ]
+    },
+    {
+      "key": "exterior",
+      "rows": [
+        { "key": "wheels", "kind": "number", "unit": "inch" },
+        { "key": "ledHeadlights", "kind": "bool" },
+        { "key": "autoHeadlights", "kind": "bool" },
+        { "key": "sunroof", "kind": "bool" },
+        { "key": "powerTailgate", "kind": "bool" }
+      ]
+    },
+    {
+      "key": "interior",
+      "rows": [
+        { "key": "screen", "kind": "number", "unit": "inch" },
+        { "key": "seatMaterial", "kind": "enum" },
+        { "key": "powerDriverSeat", "kind": "bool" },
+        { "key": "climate", "kind": "enum" },
+        { "key": "rearVents", "kind": "bool" },
+        { "key": "hud", "kind": "bool" }
+      ]
+    },
+    {
+      "key": "safety",
+      "rows": [
+        { "key": "airbags", "kind": "number" },
+        { "key": "abs", "kind": "bool" },
+        { "key": "esc", "kind": "bool" },
+        { "key": "hsa", "kind": "bool" },
+        { "key": "tpms", "kind": "bool" },
+        { "key": "rearCamera", "kind": "bool" }
+      ]
+    },
+    {
+      "key": "adas",
+      "rows": [
+        { "key": "acc", "kind": "bool" },
+        { "key": "lka", "kind": "bool" },
+        { "key": "aeb", "kind": "bool" },
+        { "key": "bsm", "kind": "bool" },
+        { "key": "rcta", "kind": "bool" },
+        { "key": "camera360", "kind": "bool" },
+        { "key": "autoPark", "kind": "bool" }
+      ]
+    },
+    {
+      "key": "smart",
+      "rows": [
+        { "key": "voiceAssistant", "kind": "bool" },
+        { "key": "ota", "kind": "bool" },
+        { "key": "app", "kind": "bool" },
+        { "key": "carplay", "kind": "bool" }
+      ]
+    }
+  ],
+  "models": {
+    "vf-3": {
+      "all": {
+        "lwh": "3.190 x 1.679 x 1.652",
+        "wheelbase": 2075,
+        "groundClearance": 191,
+        "power": 30,
+        "torque": 110,
+        "drive": "rwd",
+        "battery": 18.64,
+        "fastCharge": 36,
+        "wheels": 16,
+        "screen": 10,
+        "climate": "manual",
+        "airbags": 1,
+        "abs": true,
+        "hsa": true,
+        "acc": false,
+        "lka": false,
+        "aeb": false,
+        "camera360": false,
+        "autoPark": false,
+        "hud": false,
+        "sunroof": false,
+        "powerTailgate": false,
+        "app": true
+      }
+    },
+    "vf-5": {
+      "all": {
+        "lwh": "3.967 x 1.723 x 1.579",
+        "wheelbase": 2514,
+        "groundClearance": 182,
+        "power": 100,
+        "torque": 135,
+        "drive": "fwd",
+        "battery": 37.23,
+        "fastCharge": 30,
+        "driveModes": true,
+        "wheels": 17,
+        "ledHeadlights": true,
+        "screen": 8,
+        "seatMaterial": "syntheticLeather",
+        "airbags": 6,
+        "abs": true,
+        "esc": true,
+        "hsa": true,
+        "tpms": true,
+        "rearCamera": true,
+        "acc": false,
+        "lka": false,
+        "aeb": false,
+        "camera360": false,
+        "autoPark": false,
+        "hud": false,
+        "sunroof": false,
+        "powerTailgate": false,
+        "voiceAssistant": true,
+        "ota": true,
+        "app": true
+      }
+    },
+    "herio-green": {
+      "all": {
+        "lwh": "3.967 x 1.723 x 1.579",
+        "wheelbase": 2514,
+        "groundClearance": 182,
+        "power": 100,
+        "torque": 135,
+        "drive": "fwd",
+        "battery": 37.23,
+        "wheels": 17,
+        "airbags": 6,
+        "abs": true,
+        "esc": true,
+        "hsa": true,
+        "rearCamera": true,
+        "acc": false,
+        "lka": false,
+        "aeb": false,
+        "hud": false,
+        "sunroof": false
+      }
+    },
+    "vf-5-green": {
+      "all": {
+        "lwh": "3.967 x 1.723 x 1.579",
+        "wheelbase": 2514,
+        "power": 100,
+        "torque": 135,
+        "drive": "fwd",
+        "battery": 37.23,
+        "airbags": 6,
+        "abs": true,
+        "esc": true,
+        "hsa": true,
+        "rearCamera": true
+      }
+    },
+    "vf-6": {
+      "all": {
+        "lwh": "4.238 x 1.820 x 1.594",
+        "wheelbase": 2730,
+        "groundClearance": 170,
+        "drive": "fwd",
+        "battery": 59.6,
+        "fastCharge": 25,
+        "driveModes": true,
+        "ledHeadlights": true,
+        "autoHeadlights": true,
+        "screen": 12.9,
+        "climate": "auto",
+        "rearVents": true,
+        "hud": false,
+        "airbags": 8,
+        "abs": true,
+        "esc": true,
+        "hsa": true,
+        "tpms": true,
+        "rearCamera": true,
+        "acc": true,
+        "lka": true,
+        "aeb": true,
+        "voiceAssistant": true,
+        "ota": true,
+        "app": true,
+        "carplay": true
+      },
+      "eco": {
+        "power": 130,
+        "torque": 250,
+        "wheels": 17,
+        "seatMaterial": "syntheticLeather",
+        "powerDriverSeat": false,
+        "sunroof": false,
+        "powerTailgate": false
+      },
+      "plus": {
+        "power": 150,
+        "torque": 310,
+        "wheels": 19,
+        "seatMaterial": "syntheticLeather",
+        "powerDriverSeat": true,
+        "sunroof": true,
+        "powerTailgate": true,
+        "bsm": true,
+        "rcta": true,
+        "camera360": true
+      }
+    },
+    "vf-7": {
+      "all": {
+        "lwh": "4.545 x 1.890 x 1.636",
+        "wheelbase": 2840,
+        "groundClearance": 190,
+        "driveModes": true,
+        "ledHeadlights": true,
+        "autoHeadlights": true,
+        "screen": 12.9,
+        "climate": "auto",
+        "rearVents": true,
+        "hud": true,
+        "airbags": 8,
+        "abs": true,
+        "esc": true,
+        "hsa": true,
+        "tpms": true,
+        "rearCamera": true,
+        "acc": true,
+        "lka": true,
+        "aeb": true,
+        "voiceAssistant": true,
+        "ota": true,
+        "app": true,
+        "carplay": true
+      },
+      "eco": {
+        "power": 130,
+        "torque": 250,
+        "drive": "fwd",
+        "battery": 59.6,
+        "wheels": 19,
+        "seatMaterial": "syntheticLeather",
+        "sunroof": false,
+        "powerTailgate": false
+      },
+      "plus": {
+        "power": 260,
+        "torque": 500,
+        "drive": "awd",
+        "battery": 75.3,
+        "wheels": 20,
+        "seatMaterial": "syntheticLeather",
+        "powerDriverSeat": true,
+        "sunroof": true,
+        "powerTailgate": true,
+        "bsm": true,
+        "rcta": true,
+        "camera360": true,
+        "autoPark": true
+      }
+    },
+    "vf-8": {
+      "all": {
+        "lwh": "4.750 x 1.934 x 1.667",
+        "wheelbase": 2950,
+        "groundClearance": 175,
+        "drive": "awd",
+        "battery": 87.7,
+        "driveModes": true,
+        "ledHeadlights": true,
+        "autoHeadlights": true,
+        "screen": 15.6,
+        "powerDriverSeat": true,
+        "climate": "autoDual",
+        "rearVents": true,
+        "hud": true,
+        "powerTailgate": true,
+        "airbags": 11,
+        "abs": true,
+        "esc": true,
+        "hsa": true,
+        "tpms": true,
+        "rearCamera": true,
+        "acc": true,
+        "lka": true,
+        "aeb": true,
+        "bsm": true,
+        "rcta": true,
+        "camera360": true,
+        "voiceAssistant": true,
+        "ota": true,
+        "app": true,
+        "carplay": true
+      },
+      "eco": {
+        "power": 260,
+        "torque": 500,
+        "wheels": 19,
+        "seatMaterial": "syntheticLeather",
+        "sunroof": false,
+        "autoPark": false
+      },
+      "plus": {
+        "power": 300,
+        "torque": 620,
+        "wheels": 20,
+        "seatMaterial": "leather",
+        "sunroof": true,
+        "autoPark": true
+      }
+    },
+    "vf-9": {
+      "all": {
+        "lwh": "5.118 x 2.254 x 1.696",
+        "wheelbase": 3149,
+        "power": 300,
+        "torque": 620,
+        "drive": "awd",
+        "battery": 123,
+        "driveModes": true,
+        "ledHeadlights": true,
+        "autoHeadlights": true,
+        "screen": 15.6,
+        "powerDriverSeat": true,
+        "climate": "autoTri",
+        "rearVents": true,
+        "hud": true,
+        "powerTailgate": true,
+        "airbags": 11,
+        "abs": true,
+        "esc": true,
+        "hsa": true,
+        "tpms": true,
+        "rearCamera": true,
+        "acc": true,
+        "lka": true,
+        "aeb": true,
+        "bsm": true,
+        "rcta": true,
+        "camera360": true,
+        "voiceAssistant": true,
+        "ota": true,
+        "app": true,
+        "carplay": true
+      },
+      "eco": {
+        "wheels": 20,
+        "seatMaterial": "syntheticLeather",
+        "sunroof": false,
+        "autoPark": false
+      },
+      "plus": { "wheels": 21, "seatMaterial": "leather", "sunroof": true, "autoPark": true },
+      "plus-ghe-co-truong": {
+        "wheels": 21,
+        "seatMaterial": "leather",
+        "sunroof": true,
+        "autoPark": true
+      }
+    },
+    "vf-mpv-7": {
+      "all": {
+        "lwh": "4.740 x 1.872 x 1.728",
+        "wheelbase": 2840,
+        "power": 150,
+        "torque": 280,
+        "drive": "fwd",
+        "battery": 60.13,
+        "screen": 10.1,
+        "rearVents": true,
+        "abs": true,
+        "esc": true,
+        "hsa": true,
+        "rearCamera": true
+      }
+    },
+    "vf-limo-green": {
+      "all": {
+        "lwh": "4.740 x 1.872 x 1.728",
+        "wheelbase": 2840,
+        "power": 150,
+        "torque": 280,
+        "drive": "fwd",
+        "battery": 60.13,
+        "screen": 10.1,
+        "rearVents": true,
+        "abs": true,
+        "esc": true,
+        "hsa": true,
+        "rearCamera": true
+      }
+    },
+    "minio-green": {
+      "all": {
+        "lwh": "3.090 x 1.496 x 1.625",
+        "wheelbase": 2065,
+        "drive": "rwd",
+        "airbags": 1,
+        "abs": true,
+        "acc": false,
+        "lka": false,
+        "aeb": false,
+        "sunroof": false
+      }
+    },
+    "vf-2": {
+      "all": {
+        "lwh": "3.090 x 1.496 x 1.625",
+        "wheelbase": 2065,
+        "drive": "rwd",
+        "airbags": 1,
+        "abs": true,
+        "acc": false,
+        "lka": false,
+        "aeb": false,
+        "sunroof": false
+      }
+    }
+  }
+}

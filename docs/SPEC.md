@@ -212,17 +212,20 @@ Họ tên*, SĐT* (≥10 số), Email, Mẫu xe* (nhận `?modelId=` từ URL), 
 
 - Chọn 2–3 xe (mỗi cột có ô chọn xe và phiên bản). Lọc: Tất cả / Giống nhau / Khác nhau.
 - Nhóm thông số: Kích thước · Hệ thống truyền động · Ngoại thất · Nội thất · An ninh & An toàn · ADAS · Tính năng thông minh. Khoảng 40 dòng, lấy từ JSON specs.
+- Đã làm (T-17): `/so-sanh`, 42 dòng trong `data/catalog/car-specs.json` (giá, số chỗ, quãng đường, thuê pin lấy từ `vehicles.json`). Thông số tham khảo; xe mới ra mắt (VF WILD, EC Van, VF 5/6/8 mới…) còn nhiều ô "Chưa có". Lọc Giống nhau / Khác nhau bỏ qua dòng mà mọi xe chưa có dữ liệu.
 
 ### F-25 Dự toán chi phí lăn bánh
 
 - Tab Ô tô / Xe máy.
 - Ô tô: dòng xe → phiên bản → pin → màu; ưu đãi (thành viên VinClub, các chương trình); tỉnh đăng ký biển.
 - Đầu ra: bảng giá xe, các khoản ưu đãi (âm), phí trước bạ (theo tỉnh; xe điện có thể 0%, để trong config), phí bảo trì đường bộ 1 năm, bảo hiểm TNDS 1 năm, phí biển số (theo tỉnh), phí đăng kiểm, phí khác, **tổng lăn bánh**.
+- Đã làm (T-18): `/du-toan/lan-banh`, biểu phí trong `data/catalog/fees.json` (ô tô điện 0% trước bạ đến 28/02/2027, biển số theo khu vực I/II/III, xe bán tải và van tính phí như xe chở hàng; xe máy 5%/2% và biển theo mức giá). Ưu đãi VinClub và chương trình là minh hoạ. Công thức ở `src/lib/estimate.ts`, test bằng `npm test`.
 
 ### F-26 Dự toán trả góp
 
 - Mẫu xe, phiên bản, pin; chọn tính theo giá niêm yết hoặc giá sau ưu đãi (nhập tay); gói vay; thời gian vay; số tiền trả trước (%); ngân hàng → lãi suất.
 - Đầu ra: số tiền vay, lãi, tổng vay + lãi, VinFast hỗ trợ lãi, **bảng trả hàng tháng** (dư nợ giảm dần).
+- Đã làm (T-19): `/du-toan/tra-gop` (nhận `?model=&variant=` từ trang lăn bánh), gói vay trong `data/catalog/loans.json`: 6 ngân hàng lãi tham khảo cố định rồi thả nổi; gói VinFast hỗ trợ lãi cho ô tô (khách trả 6%/năm trong 36 tháng đầu). Gốc chia đều, lãi tính trên dư nợ đầu kỳ.
 
 ### F-27 Tính chi phí sử dụng xe máy điện
 

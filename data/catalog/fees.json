@@ -1,0 +1,57 @@
+{
+  "$comment": "Biểu phí cho công cụ dự toán lăn bánh (SPEC F-25), chạy ở client, không có bảng DB. Mức phí lấy theo quy định hiện hành tại 2026-12-20: lệ phí trước bạ (Nghị định 10/2022, ô tô điện chạy pin 0% đến 28/02/2027), lệ phí cấp biển (Thông tư 60/2023: khu vực I là Hà Nội và TP. Hồ Chí Minh), phí bảo trì đường bộ (Thông tư 70/2021), bảo hiểm TNDS bắt buộc (Nghị định 67/2023, đã gồm VAT), phí đăng kiểm và cấp giấy chứng nhận. Ưu đãi là minh hoạ. Khi chính sách đổi, sửa file này rồi build lại.",
+  "asOf": "2026-12-20",
+  "car": {
+    "registrationTax": {
+      "evRate": 0,
+      "evUntil": "2027-02-28",
+      "standardRate": 10,
+      "byProvince": {
+        "ha-noi": 12,
+        "hai-phong": 12,
+        "can-tho": 12,
+        "quang-ninh": 12,
+        "lang-son": 12,
+        "cao-bang": 12,
+        "son-la": 12,
+        "lao-cai": 12,
+        "ha-tinh": 11
+      }
+    },
+    "plateFee": { "areaI": 20000000, "areaII": 1000000, "areaIII": 200000 },
+    "roadFeePerYear": { "passenger": 1560000, "cargo": 2160000 },
+    "insurancePerYear": { "under6Seats": 480700, "from6To11Seats": 873400, "cargo": 1026300 },
+    "inspectionFee": 340000,
+    "otherFees": 0,
+    "cargoSegments": ["Pickup", "VAN"]
+  },
+  "scooter": {
+    "registrationTax": { "areaIRate": 5, "standardRate": 2 },
+    "plateFee": {
+      "brackets": [15000000, 40000000],
+      "areaI": [1000000, 2000000, 4000000],
+      "areaII": [200000, 400000, 800000],
+      "areaIII": [150000, 150000, 150000]
+    },
+    "roadFeePerYear": 0,
+    "insurancePerYear": 60500,
+    "inspectionFee": 0,
+    "otherFees": 0
+  },
+  "areas": {
+    "areaI": ["ha-noi", "ho-chi-minh"],
+    "areaII": ["hai-phong", "da-nang", "can-tho", "hue"]
+  },
+  "promotions": {
+    "vinclub": [
+      { "code": "none", "percent": 0 },
+      { "code": "gold", "percent": 0.5 },
+      { "code": "platinum", "percent": 1 },
+      { "code": "diamond", "percent": 1.5 }
+    ],
+    "programs": [
+      { "code": "greenSwitch", "percent": 4, "types": ["car"] },
+      { "code": "scooterTradeIn", "amount": 1000000, "types": ["scooter"] }
+    ]
+  }
+}

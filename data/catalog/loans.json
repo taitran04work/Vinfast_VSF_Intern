@@ -1,0 +1,38 @@
+{
+  "$comment": "Gói vay cho công cụ dự toán trả góp (SPEC F-26), chạy ở client, không có bảng DB. Lãi suất ngân hàng là mức tham khảo (%/năm): cố định trong `fixedMonths` tháng đầu, sau đó thả nổi theo `floatingRate`. Gói hỗ trợ lãi: VinFast trả phần chênh giữa lãi ngân hàng và `customerRate` trong `supportMonths` tháng đầu. Lãi tính trên dư nợ giảm dần, gốc chia đều mỗi tháng.",
+  "asOf": "2026-12-20",
+  "minDownPaymentPercent": 20,
+  "maxDownPaymentPercent": 90,
+  "downPaymentStep": 5,
+  "terms": [12, 24, 36, 48, 60, 72, 84, 96],
+  "banks": [
+    {
+      "code": "vietcombank",
+      "name": "Vietcombank",
+      "rate": 7.0,
+      "fixedMonths": 12,
+      "floatingRate": 9.5
+    },
+    { "code": "bidv", "name": "BIDV", "rate": 7.3, "fixedMonths": 12, "floatingRate": 9.8 },
+    { "code": "mb", "name": "MB Bank", "rate": 7.7, "fixedMonths": 12, "floatingRate": 10.0 },
+    {
+      "code": "techcombank",
+      "name": "Techcombank",
+      "rate": 7.9,
+      "fixedMonths": 12,
+      "floatingRate": 10.2
+    },
+    { "code": "vpbank", "name": "VPBank", "rate": 8.2, "fixedMonths": 24, "floatingRate": 10.5 },
+    { "code": "tpbank", "name": "TPBank", "rate": 8.5, "fixedMonths": 24, "floatingRate": 10.5 }
+  ],
+  "packages": [
+    { "code": "standard", "maxTermMonths": 96, "types": ["car", "scooter"] },
+    {
+      "code": "vinfastSupport",
+      "customerRate": 6,
+      "supportMonths": 36,
+      "maxTermMonths": 96,
+      "types": ["car"]
+    }
+  ]
+}

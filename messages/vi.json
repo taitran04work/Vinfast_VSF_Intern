@@ -967,5 +967,205 @@
         "a": "Bấm “Đặt cọc ngay”, chọn phiên bản, màu xe và điểm nhận xe, rồi thanh toán tiền cọc. Tư vấn viên VinFast sẽ liên hệ để hướng dẫn thủ tục và hẹn lịch nhận xe."
       }
     }
+  },
+  "Compare": {
+    "metaTitle": "So sánh xe điện VinFast",
+    "title": "So sánh xe",
+    "description": "Chọn 2 hoặc 3 mẫu xe và phiên bản để so sánh giá, kích thước, pin, trang bị an toàn và tiện nghi.",
+    "filter": "Hiển thị",
+    "filters": {
+      "all": "Tất cả",
+      "same": "Giống nhau",
+      "diff": "Khác nhau"
+    },
+    "carN": "Xe thứ {n}",
+    "variantN": "Phiên bản xe thứ {n}",
+    "pickCar": "Chọn xe",
+    "caption": "Bảng so sánh thông số các xe đã chọn",
+    "needTwo": "Chọn ít nhất 2 xe để lọc thông số giống nhau hoặc khác nhau.",
+    "emptyFilter": "Không có thông số nào khớp bộ lọc.",
+    "noData": "Chưa có",
+    "yes": "Có",
+    "no": "Không",
+    "note": "Thông số tham khảo từ trang xe và brochure VinFast; ô \"Chưa có\" là chưa có dữ liệu. Giá là giá niêm yết của phiên bản, chưa gồm phụ phí màu và chi phí lăn bánh.",
+    "toOnRoad": "Dự toán chi phí lăn bánh",
+    "toLoan": "Dự toán trả góp",
+    "groups": {
+      "dimensions": "Kích thước",
+      "powertrain": "Hệ thống truyền động",
+      "exterior": "Ngoại thất",
+      "interior": "Nội thất",
+      "safety": "An ninh & An toàn",
+      "adas": "Hỗ trợ lái nâng cao (ADAS)",
+      "smart": "Tính năng thông minh"
+    },
+    "rows": {
+      "price": "Giá niêm yết",
+      "seats": "Số chỗ ngồi",
+      "lwh": "Dài x Rộng x Cao",
+      "wheelbase": "Chiều dài cơ sở",
+      "groundClearance": "Khoảng sáng gầm",
+      "segment": "Phân khúc",
+      "power": "Công suất tối đa",
+      "torque": "Mô men xoắn cực đại",
+      "drive": "Hệ dẫn động",
+      "battery": "Dung lượng pin",
+      "range": "Quãng đường mỗi lần sạc",
+      "fastCharge": "Sạc nhanh 10% - 70%",
+      "batteryRental": "Có gói thuê pin",
+      "driveModes": "Chế độ lái",
+      "wheels": "La-zăng",
+      "ledHeadlights": "Đèn pha LED",
+      "autoHeadlights": "Đèn pha tự động",
+      "sunroof": "Cửa sổ trời",
+      "powerTailgate": "Cốp điện",
+      "screen": "Màn hình trung tâm",
+      "seatMaterial": "Chất liệu ghế",
+      "powerDriverSeat": "Ghế lái chỉnh điện",
+      "climate": "Điều hoà",
+      "rearVents": "Cửa gió hàng ghế sau",
+      "hud": "Hiển thị kính lái (HUD)",
+      "airbags": "Số túi khí",
+      "abs": "Chống bó cứng phanh (ABS)",
+      "esc": "Cân bằng điện tử (ESC)",
+      "hsa": "Hỗ trợ khởi hành ngang dốc (HSA)",
+      "tpms": "Cảnh báo áp suất lốp (TPMS)",
+      "rearCamera": "Camera lùi",
+      "acc": "Kiểm soát hành trình thích ứng",
+      "lka": "Hỗ trợ giữ làn",
+      "aeb": "Phanh khẩn cấp tự động",
+      "bsm": "Cảnh báo điểm mù",
+      "rcta": "Cảnh báo phương tiện cắt ngang phía sau",
+      "camera360": "Camera 360 độ",
+      "autoPark": "Hỗ trợ đỗ xe tự động",
+      "voiceAssistant": "Trợ lý ảo điều khiển bằng giọng nói",
+      "ota": "Cập nhật phần mềm từ xa (OTA)",
+      "app": "Kết nối ứng dụng VinFast",
+      "carplay": "Apple CarPlay / Android Auto"
+    },
+    "enum": {
+      "drive": {
+        "fwd": "Cầu trước (FWD)",
+        "rwd": "Cầu sau (RWD)",
+        "awd": "2 cầu (AWD)"
+      },
+      "seatMaterial": {
+        "fabric": "Nỉ",
+        "syntheticLeather": "Da tổng hợp",
+        "leather": "Da"
+      },
+      "climate": {
+        "manual": "Chỉnh tay",
+        "auto": "Tự động",
+        "autoDual": "Tự động 2 vùng",
+        "autoTri": "Tự động 3 vùng"
+      }
+    },
+    "unit": {
+      "mm": "mm",
+      "kW": "kW",
+      "Nm": "Nm",
+      "kWh": "kWh",
+      "min": "phút",
+      "inch": "inch"
+    }
+  },
+  "Tools": {
+    "cars": "Ô tô",
+    "scooters": "Xe máy điện",
+    "model": "Dòng xe",
+    "variant": "Phiên bản",
+    "battery": "Pin",
+    "batteryKind": {
+      "included": "Mua kèm pin",
+      "rental": "Thuê pin"
+    },
+    "color": "Màu ngoại thất",
+    "deposit": "Đặt cọc ngay",
+    "onRoad": {
+      "metaTitle": "Dự toán chi phí lăn bánh",
+      "title": "Dự toán chi phí lăn bánh",
+      "description": "Chọn xe, ưu đãi và tỉnh đăng ký biển số để ước tính tổng chi phí lăn bánh.",
+      "vehicleType": "Loại xe",
+      "vehicle": "Thông tin xe",
+      "promotions": "Ưu đãi",
+      "vinclub": "Hạng thành viên VinClub",
+      "vinclubTier": {
+        "none": "Chưa là thành viên",
+        "gold": "Vàng",
+        "platinum": "Bạch kim",
+        "diamond": "Kim cương"
+      },
+      "program": {
+        "greenSwitch": "Chuyển đổi xanh (đang dùng xe xăng)",
+        "scooterTradeIn": "Thu cũ đổi mới xe máy xăng"
+      },
+      "promotionsNote": "Mức ưu đãi minh hoạ, áp dụng theo chương trình từng thời kỳ.",
+      "registration": "Nơi đăng ký",
+      "province": "Tỉnh/thành đăng ký biển số",
+      "result": "Chi phí dự tính",
+      "price": "Giá xe niêm yết",
+      "discount": {
+        "vinclub": "Ưu đãi VinClub hạng {name}",
+        "program": "Ưu đãi: {name}"
+      },
+      "fee": {
+        "registrationTaxRate": "Lệ phí trước bạ ({rate}%)",
+        "plateFee": "Phí cấp biển số",
+        "roadFee": "Phí bảo trì đường bộ (1 năm)",
+        "insurance": "Bảo hiểm TNDS bắt buộc (1 năm)",
+        "inspectionFee": "Phí đăng kiểm",
+        "otherFees": "Phí khác"
+      },
+      "total": "Tổng chi phí lăn bánh",
+      "evTaxNote": "Ô tô điện chạy pin được miễn lệ phí trước bạ đến {until}; sau đó mức của tỉnh này là {rate}%.",
+      "scooterNote": "Lệ phí trước bạ xe máy lần đầu ở Hà Nội, TP. Hồ Chí Minh là 5%, nơi khác 2%.",
+      "disclaimer": "Biểu phí cập nhật ngày {date}, chỉ để tham khảo; chi phí thực tế theo showroom và cơ quan đăng ký.",
+      "toLoan": "Dự toán trả góp"
+    },
+    "loan": {
+      "metaTitle": "Dự toán trả góp",
+      "title": "Dự toán trả góp",
+      "description": "Ước tính số tiền vay, tiền lãi và lịch trả hàng tháng theo dư nợ giảm dần.",
+      "priceBasis": "Giá tính vay",
+      "listPrice": "Theo giá niêm yết",
+      "manualPrice": "Theo giá sau ưu đãi (tự nhập)",
+      "manualPriceLabel": "Giá xe sau ưu đãi (đồng)",
+      "manualPriceHint": "Nhập giá showroom báo sau khi trừ ưu đãi.",
+      "manualPriceInvalid": "Giá phải lớn hơn 0 và không vượt giá niêm yết.",
+      "loan": "Khoản vay",
+      "package": "Gói vay",
+      "packages": {
+        "standard": "Vay thông thường",
+        "vinfastSupport": "VinFast hỗ trợ lãi suất"
+      },
+      "bank": "Ngân hàng",
+      "term": "Thời gian vay",
+      "months": "{count} tháng",
+      "downPayment": "Trả trước",
+      "rateNote": "Lãi suất {rate}/năm cố định {fixed} tháng đầu, sau đó thả nổi khoảng {floating}/năm.",
+      "supportNote": "Gói hỗ trợ: khách trả {rate}/năm trong {months} tháng đầu, VinFast trả phần lãi chênh lệch.",
+      "result": "Kết quả dự toán",
+      "loanPrice": "Giá tính vay",
+      "downPaymentAmount": "Trả trước ({percent}%)",
+      "loanAmount": "Số tiền vay",
+      "totalInterest": "Tổng lãi ngân hàng",
+      "totalSupport": "VinFast hỗ trợ lãi",
+      "totalPayable": "Tổng gốc và lãi phải trả",
+      "firstPayment": "Trả tháng đầu",
+      "disclaimer": "Lãi suất tham khảo cập nhật ngày {date}; điều kiện vay thực tế theo thẩm định của ngân hàng.",
+      "schedule": "Lịch trả nợ hàng tháng",
+      "scheduleNote": "Gốc chia đều mỗi tháng, lãi tính trên dư nợ còn lại (dư nợ giảm dần). Đơn vị: đồng.",
+      "col": {
+        "month": "Tháng",
+        "opening": "Dư nợ đầu kỳ",
+        "principal": "Gốc",
+        "interest": "Lãi",
+        "support": "VinFast hỗ trợ",
+        "payment": "Khách trả",
+        "closing": "Dư nợ cuối kỳ",
+        "total": "Tổng"
+      }
+    }
   }
 }

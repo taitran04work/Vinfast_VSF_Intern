@@ -967,5 +967,205 @@
         "a": "Press “Deposit now”, choose the version, colour and pickup point, then pay the deposit. A VinFast consultant will contact you about paperwork and a handover date."
       }
     }
+  },
+  "Compare": {
+    "metaTitle": "Compare VinFast electric cars",
+    "title": "Compare cars",
+    "description": "Pick 2 or 3 models and versions to compare price, size, battery, safety and comfort features.",
+    "filter": "Show",
+    "filters": {
+      "all": "All",
+      "same": "Same",
+      "diff": "Different"
+    },
+    "carN": "Car {n}",
+    "variantN": "Version of car {n}",
+    "pickCar": "Choose a car",
+    "caption": "Specification comparison of the selected cars",
+    "needTwo": "Choose at least 2 cars to filter specifications that are the same or different.",
+    "emptyFilter": "No specifications match this filter.",
+    "noData": "N/A",
+    "yes": "Yes",
+    "no": "No",
+    "note": "Reference specifications from VinFast model pages and brochures; \"N/A\" means no data yet. Prices are the version's list price, before colour surcharges and on-road costs.",
+    "toOnRoad": "Estimate on-road cost",
+    "toLoan": "Estimate instalments",
+    "groups": {
+      "dimensions": "Dimensions",
+      "powertrain": "Powertrain",
+      "exterior": "Exterior",
+      "interior": "Interior",
+      "safety": "Security & safety",
+      "adas": "Advanced driver assistance (ADAS)",
+      "smart": "Smart features"
+    },
+    "rows": {
+      "price": "List price",
+      "seats": "Seats",
+      "lwh": "Length x Width x Height",
+      "wheelbase": "Wheelbase",
+      "groundClearance": "Ground clearance",
+      "segment": "Segment",
+      "power": "Maximum power",
+      "torque": "Maximum torque",
+      "drive": "Drivetrain",
+      "battery": "Battery capacity",
+      "range": "Range per charge",
+      "fastCharge": "Fast charge 10% - 70%",
+      "batteryRental": "Battery rental available",
+      "driveModes": "Drive modes",
+      "wheels": "Wheels",
+      "ledHeadlights": "LED headlights",
+      "autoHeadlights": "Automatic headlights",
+      "sunroof": "Sunroof",
+      "powerTailgate": "Power tailgate",
+      "screen": "Centre screen",
+      "seatMaterial": "Seat material",
+      "powerDriverSeat": "Power-adjustable driver's seat",
+      "climate": "Air conditioning",
+      "rearVents": "Rear air vents",
+      "hud": "Head-up display (HUD)",
+      "airbags": "Airbags",
+      "abs": "Anti-lock braking (ABS)",
+      "esc": "Electronic stability control (ESC)",
+      "hsa": "Hill start assist (HSA)",
+      "tpms": "Tyre pressure monitoring (TPMS)",
+      "rearCamera": "Rear-view camera",
+      "acc": "Adaptive cruise control",
+      "lka": "Lane keeping assist",
+      "aeb": "Automatic emergency braking",
+      "bsm": "Blind spot monitoring",
+      "rcta": "Rear cross-traffic alert",
+      "camera360": "360° camera",
+      "autoPark": "Automatic parking assist",
+      "voiceAssistant": "Voice assistant",
+      "ota": "Over-the-air updates (OTA)",
+      "app": "VinFast app connectivity",
+      "carplay": "Apple CarPlay / Android Auto"
+    },
+    "enum": {
+      "drive": {
+        "fwd": "Front-wheel drive (FWD)",
+        "rwd": "Rear-wheel drive (RWD)",
+        "awd": "All-wheel drive (AWD)"
+      },
+      "seatMaterial": {
+        "fabric": "Fabric",
+        "syntheticLeather": "Synthetic leather",
+        "leather": "Leather"
+      },
+      "climate": {
+        "manual": "Manual",
+        "auto": "Automatic",
+        "autoDual": "Dual-zone automatic",
+        "autoTri": "Three-zone automatic"
+      }
+    },
+    "unit": {
+      "mm": "mm",
+      "kW": "kW",
+      "Nm": "Nm",
+      "kWh": "kWh",
+      "min": "min",
+      "inch": "inch"
+    }
+  },
+  "Tools": {
+    "cars": "Cars",
+    "scooters": "Electric scooters",
+    "model": "Model",
+    "variant": "Version",
+    "battery": "Battery",
+    "batteryKind": {
+      "included": "Battery included",
+      "rental": "Battery rental"
+    },
+    "color": "Exterior colour",
+    "deposit": "Reserve now",
+    "onRoad": {
+      "metaTitle": "On-road cost estimate",
+      "title": "On-road cost estimate",
+      "description": "Choose a vehicle, promotions and the province of registration to estimate the total on-road cost.",
+      "vehicleType": "Vehicle type",
+      "vehicle": "Vehicle",
+      "promotions": "Promotions",
+      "vinclub": "VinClub membership tier",
+      "vinclubTier": {
+        "none": "Not a member",
+        "gold": "Gold",
+        "platinum": "Platinum",
+        "diamond": "Diamond"
+      },
+      "program": {
+        "greenSwitch": "Go green (currently driving a petrol car)",
+        "scooterTradeIn": "Petrol scooter trade-in"
+      },
+      "promotionsNote": "Sample promotion amounts; actual offers depend on the programme at the time.",
+      "registration": "Registration",
+      "province": "Province of registration",
+      "result": "Estimated cost",
+      "price": "List price",
+      "discount": {
+        "vinclub": "VinClub {name} discount",
+        "program": "Promotion: {name}"
+      },
+      "fee": {
+        "registrationTaxRate": "Registration fee ({rate}%)",
+        "plateFee": "Number plate fee",
+        "roadFee": "Road maintenance fee (1 year)",
+        "insurance": "Compulsory liability insurance (1 year)",
+        "inspectionFee": "Inspection fee",
+        "otherFees": "Other fees"
+      },
+      "total": "Total on-road cost",
+      "evTaxNote": "Battery electric cars are exempt from the registration fee until {until}; after that this province charges {rate}%.",
+      "scooterNote": "The first-time registration fee for scooters is 5% in Hanoi and Ho Chi Minh City and 2% elsewhere.",
+      "disclaimer": "Fees as of {date}, for reference only; actual costs depend on the showroom and the registration office.",
+      "toLoan": "Estimate instalments"
+    },
+    "loan": {
+      "metaTitle": "Instalment estimate",
+      "title": "Instalment estimate",
+      "description": "Estimate the loan amount, interest and monthly schedule on a declining balance.",
+      "priceBasis": "Price to finance",
+      "listPrice": "List price",
+      "manualPrice": "Price after promotions (enter it yourself)",
+      "manualPriceLabel": "Price after promotions (VND)",
+      "manualPriceHint": "Enter the price the showroom quoted after promotions.",
+      "manualPriceInvalid": "The price must be above 0 and not above the list price.",
+      "loan": "Loan",
+      "package": "Loan package",
+      "packages": {
+        "standard": "Standard loan",
+        "vinfastSupport": "VinFast interest support"
+      },
+      "bank": "Bank",
+      "term": "Loan term",
+      "months": "{count} months",
+      "downPayment": "Down payment",
+      "rateNote": "{rate} a year fixed for the first {fixed} months, then floating at about {floating} a year.",
+      "supportNote": "Support package: you pay {rate} a year for the first {months} months and VinFast pays the difference.",
+      "result": "Estimate",
+      "loanPrice": "Price to finance",
+      "downPaymentAmount": "Down payment ({percent}%)",
+      "loanAmount": "Loan amount",
+      "totalInterest": "Total bank interest",
+      "totalSupport": "VinFast interest support",
+      "totalPayable": "Total principal and interest you pay",
+      "firstPayment": "First monthly payment",
+      "disclaimer": "Reference rates as of {date}; actual loan terms depend on the bank's assessment.",
+      "schedule": "Monthly repayment schedule",
+      "scheduleNote": "Equal principal each month, interest on the remaining balance (declining balance). Amounts in VND.",
+      "col": {
+        "month": "Month",
+        "opening": "Opening balance",
+        "principal": "Principal",
+        "interest": "Interest",
+        "support": "VinFast support",
+        "payment": "You pay",
+        "closing": "Closing balance",
+        "total": "Total"
+      }
+    }
   }
 }
