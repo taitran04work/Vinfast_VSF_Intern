@@ -204,6 +204,7 @@ Họ tên*, SĐT* (≥10 số), Email, Mẫu xe* (nhận `?modelId=` từ URL), 
 - Cột trái: ô tìm theo tên địa điểm; Tỉnh thành → Phường xã; checkbox **Tìm theo nhu cầu** gồm 10 loại: Showroom ô tô, Showroom xe máy điện, Xưởng DV ô tô, Xưởng DV ô tô đối tác, Xưởng DV Bus, Xưởng DV GSM, Xưởng DV xe máy điện, Trạm sạc ô tô, Trạm sạc xe máy, Tủ đổi pin. Danh sách kết quả hiển thị tên, địa chỉ, giờ mở cửa, nút chỉ đường.
 - Phải: bản đồ có marker gom cụm, icon theo loại. Bấm marker mở popup. Có nút định vị vị trí của tôi. Chọn tỉnh thì bản đồ zoom tới tỉnh đó.
 - Mobile: chuyển đổi Bản đồ / Danh sách.
+- Đã làm (T-28): Leaflet + OSM, gom cụm bằng `leaflet.markercluster`; tìm không dấu theo từng từ; danh sách sắp theo khoảng cách khi đã định vị; nút "Chỉ đường" mở Google Maps. Chưa có lọc Phường xã (chưa có dữ liệu phường).
 - Dữ liệu seed: tối thiểu 34 tỉnh/thành theo đơn vị hành chính mới, khoảng 150–300 điểm (toạ độ tạo hợp lý trong địa bàn).
 
 ### F-24 So sánh xe

@@ -320,6 +320,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/locations": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Locations */
+    get: operations["list_locations_api_v1_locations_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -441,6 +458,29 @@ export interface components {
       db: "ok" | "down";
       /** Version */
       version: string;
+    };
+    /** LocationOut */
+    LocationOut: {
+      /** Slug */
+      slug: string;
+      /** Type */
+      type: string;
+      /** Name */
+      name: string;
+      /** Address */
+      address: string;
+      /** Provincecode */
+      provinceCode: string;
+      /** Wardcode */
+      wardCode: string | null;
+      /** Lat */
+      lat: number;
+      /** Lng */
+      lng: number;
+      /** Phone */
+      phone: string | null;
+      /** Openhours */
+      openHours: string | null;
     };
     /** LoginIn */
     LoginIn: {
@@ -1448,6 +1488,42 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["BookingOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_locations_api_v1_locations_get: {
+    parameters: {
+      query?: {
+        /** @description Lặp lại hoặc ngăn bằng dấu phẩy */
+        type?: string[];
+        province?: string | null;
+        ward?: string | null;
+        q?: string | null;
+        bbox?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LocationOut"][];
         };
       };
       /** @description Validation Error */
