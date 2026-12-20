@@ -547,7 +547,12 @@
       "voucherExhausted": "This voucher has been fully redeemed.",
       "orderNotPending": "This order is no longer awaiting payment (paid or expired).",
       "orderNotRetryable": "Only failed payments can be retried.",
-      "notFound": "Deposit order not found."
+      "notFound": "Deposit order not found.",
+      "dateInPast": "You cannot pick a past date.",
+      "dateTooFar": "Bookings are open for the next 60 days only.",
+      "plateInvalid": "Invalid plate number, e.g. 30A-123.45.",
+      "birthDateInvalid": "Invalid date of birth.",
+      "outOfRange": "Value is out of range."
     }
   },
   "Deposit": {
@@ -651,6 +656,144 @@
       "newOrder": "Reserve another vehicle",
       "home": "Back to home",
       "loginToView": "Log in to view your deposit order."
+    }
+  },
+  "Booking": {
+    "fullName": "Full name",
+    "phone": "Phone number",
+    "email": "Email",
+    "model": "Model",
+    "date": "Date",
+    "timeslot": "Time slot",
+    "province": "Province",
+    "choose": "Select",
+    "note": "Notes",
+    "submit": "Submit",
+    "loggedInHint": "The booking will appear in your transaction history.",
+    "guestHint": "Log in first to track this booking in your account.",
+    "login": "Log in",
+    "viewHistory": "View my bookings",
+    "again": "Make another booking",
+    "testDrive": {
+      "metaTitle": "Book a test drive",
+      "title": "Book a test drive",
+      "description": "Try a VinFast EV at a showroom near you or at home. An advisor will call to confirm.",
+      "address": "Detailed address",
+      "staffCode": "Referring staff code",
+      "newsletter": "I want to receive offers from VinFast",
+      "consent": "I agree to VinFast's <link>personal data protection policy</link>",
+      "success": "Test drive booked",
+      "successText": "Your {model} test drive on {date}, {timeslot} has been recorded. VinFast will contact you to confirm."
+    },
+    "service": {
+      "metaTitle": "Book a maintenance service",
+      "title": "Book a service",
+      "description": "Book maintenance or repairs at a VinFast service workshop.",
+      "customer": "Customer details",
+      "vehicle": "Vehicle details",
+      "services": "Services",
+      "workshop": "Workshop and time",
+      "odoKm": "Odometer (km)",
+      "licensePlate": "Plate number",
+      "licensePlateHint": "e.g. 30A-123.45",
+      "location": "Service workshop",
+      "servicesHint": "Select at least one item.",
+      "success": "Service booked",
+      "successText": "Service for {plate} on {date}, {timeslot} at {location} has been recorded."
+    }
+  },
+  "Account": {
+    "metaTitle": "Account",
+    "greeting": "Hello,",
+    "vinclub": "VinClub member",
+    "vinclubText": "Earn points and get offers on maintenance and charging.",
+    "nav": {
+      "vehicles": "My vehicles",
+      "history": "Transaction history",
+      "profile": "Personal info",
+      "password": "Change password",
+      "logout": "Log out"
+    },
+    "vehicles": {
+      "metaTitle": "My vehicles",
+      "title": "My vehicles",
+      "empty": "No vehicles yet",
+      "emptyText": "Vehicles you have reserved successfully will show up here.",
+      "reserve": "Reserve a vehicle",
+      "order": "Order code",
+      "showroom": "Pick-up showroom",
+      "paidAt": "Reserved on",
+      "nextMaintenance": "Next maintenance",
+      "booked": "Booked",
+      "suggested": "Suggested",
+      "bookService": "Book a service"
+    },
+    "history": {
+      "metaTitle": "Transaction history",
+      "title": "Transaction history",
+      "tabs": {
+        "orders": "Deposits",
+        "testDrives": "Test drives",
+        "services": "Services"
+      },
+      "code": "Order code",
+      "vehicle": "Vehicle",
+      "date": "Date",
+      "deposit": "Deposit",
+      "status": "Status",
+      "timeslot": "Time slot",
+      "place": "Place",
+      "plate": "Plate",
+      "emptyOrders": "No deposit orders yet.",
+      "emptyTestDrives": "No test drives yet.",
+      "emptyServices": "No service bookings yet.",
+      "orderStatus": {
+        "pending": "Awaiting payment",
+        "paid": "Paid",
+        "failed": "Failed",
+        "cancelled": "Cancelled"
+      },
+      "bookingStatus": {
+        "new": "New",
+        "confirmed": "Confirmed",
+        "done": "Done",
+        "cancelled": "Cancelled"
+      }
+    },
+    "profile": {
+      "metaTitle": "Personal info",
+      "title": "Personal info",
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone number",
+      "birthDate": "Date of birth",
+      "address": "Address",
+      "save": "Save changes",
+      "saved": "Personal info saved",
+      "password": "Change password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "changePassword": "Change password",
+      "passwordChanged": "Password changed",
+      "newsletter": "Email marketing",
+      "subscribed": "You are receiving offers from VinFast.",
+      "notSubscribed": "You are not subscribed to offers.",
+      "subscribe": "Subscribe",
+      "unsubscribe": "Unsubscribe",
+      "reasonTitle": "Why do you want to unsubscribe?",
+      "reasons": {
+        "tooMany": "Too many emails",
+        "notRelevant": "Content is not relevant",
+        "neverSignedUp": "I never signed up",
+        "noLongerInterested": "No longer interested",
+        "other": "Other reason"
+      },
+      "reasonText": "Your reason",
+      "confirmUnsubscribe": "Confirm unsubscribe",
+      "newsletterOn": "Subscribed",
+      "newsletterOff": "Unsubscribed",
+      "keepSubscription": "Keep subscription"
     }
   }
 }

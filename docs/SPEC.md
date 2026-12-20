@@ -456,7 +456,7 @@ Tiền tố chung `/api/v1`. Auth: `—` công khai, `user` cần đăng nhập,
 | POST   | `/auth/forgot-password` · `/auth/reset-password`  | —     | Quên, đặt lại mật khẩu                                                          | F-03             |
 | POST   | `/auth/change-password`                           | user  | Đổi mật khẩu                                                                    | F-03, F-42       |
 | GET    | `/me` · PATCH `/me`                               | user  | Thông tin cá nhân, cập nhật                                                     | F-42             |
-| PUT    | `/me/newsletter`                                  | user  | `{ subscribed, reason? }`                                                       | F-42             |
+| PUT    | `/me/newsletter`                                  | user  | `{ subscribed, reason?, reasonText? }` (`reason`: 4 lý do hoặc `other`)         | F-42             |
 | GET    | `/me/vehicles`                                    | user  | Xe của tôi (đơn `paid`) + lịch bảo dưỡng tiếp theo                              | F-40             |
 | POST   | `/vouchers/validate`                              | user  | Lựa chọn xe + `code` → `{ code, discount, price }` (chỉ xem trước)              | F-20             |
 | POST   | `/orders/quote`                                   | —     | Tính giá theo lựa chọn (trả `priceBreakdown`), để kiểm tra số hiển thị ở bước 1 | F-20             |
@@ -503,7 +503,7 @@ Tiền tố chung `/api/v1`. Auth: `—` công khai, `user` cần đăng nhập,
 **Đặt lịch (F-21, F-22)**
 
 - Không bắt buộc đăng nhập. Có cookie hợp lệ thì gắn `user_id` để lịch hiện trong F-41.
-- `modelSlug` phải là xe đang bán. Riêng lịch dịch vụ: `locationId` phải là xưởng dịch vụ trong tỉnh đã chọn, `services` chỉ chứa mã có trong cây dịch vụ cấu hình (ít nhất 1 mã), `odoKm` từ 0 đến 1.000.000.
+- `modelSlug` phải là xe đang bán. `timeslot` phải là khung giờ cấu hình. Riêng lịch dịch vụ: `locationSlug` phải là xưởng dịch vụ trong tỉnh đã chọn, `services` chỉ chứa mã hạng mục (mã lá) có trong cây dịch vụ (ít nhất 1 mã), `odoKm` từ 0 đến 1.000.000. Khung giờ và cây dịch vụ nằm ở `data/catalog/services.json`, dùng chung cho Next.js (hiển thị) và API (kiểm tra).
 
 **Hỗ trợ (F-43)**
 

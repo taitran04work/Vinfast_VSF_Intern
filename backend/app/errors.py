@@ -71,8 +71,10 @@ def error_body(code: str, message: str, fields: dict[str, str] | None = None) ->
 
 
 def _field_name(loc: tuple[Any, ...]) -> str:
-    # loc dạng ("body", "fullName") hoặc ("query", "page"); lấy phần tên trường cuối cùng
-    names = [str(p) for p in loc[1:] if not isinstance(p, int)] or [str(loc[-1])]
+    # loc dạng ("body", "fullName") hoặc ("query", "page"); lấy phần tên trường cuối cùng.
+    # Bỏ chỉ số mảng và tag của union có phân biệt (đặt tiền tố "@", vd schemas/bookings.py)
+    names = [str(p) for p in loc[1:] if not isinstance(p, int) and not str(p).startswith("@")]
+    names = names or [str(loc[-1])]
     return ".".join(names)
 
 

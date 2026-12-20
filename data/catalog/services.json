@@ -1,0 +1,96 @@
+{
+  "$comment": "Cây dịch vụ của form đặt lịch (F-22) và khung giờ đặt lịch (F-21, F-22). Dùng chung: Next.js hiển thị, API kiểm tra mã gửi lên (SPEC §6.8). Chỉ mã lá (hạng mục) được gửi lên.",
+  "timeslots": [
+    "08:00-09:00",
+    "09:00-10:00",
+    "10:00-11:00",
+    "11:00-12:00",
+    "13:30-14:30",
+    "14:30-15:30",
+    "15:30-16:30",
+    "16:30-17:30"
+  ],
+  "groups": [
+    {
+      "code": "maintenance",
+      "name": { "vi": "Bảo dưỡng", "en": "Maintenance" },
+      "children": [
+        {
+          "code": "maintenance-small",
+          "name": { "vi": "Bảo dưỡng định kỳ cấp nhỏ", "en": "Minor periodic service" },
+          "items": [
+            {
+              "code": "ms-inspection",
+              "name": { "vi": "Kiểm tra tổng quát", "en": "General inspection" }
+            },
+            { "code": "ms-wiper", "name": { "vi": "Thay gạt mưa", "en": "Wiper blades" } },
+            {
+              "code": "ms-cabin-filter",
+              "name": { "vi": "Thay lọc gió điều hoà", "en": "Cabin air filter" }
+            }
+          ]
+        },
+        {
+          "code": "maintenance-medium",
+          "name": {
+            "vi": "Bảo dưỡng định kỳ cấp trung bình",
+            "en": "Intermediate periodic service"
+          },
+          "items": [
+            { "code": "mm-brake-fluid", "name": { "vi": "Thay dầu phanh", "en": "Brake fluid" } },
+            {
+              "code": "mm-coolant",
+              "name": { "vi": "Kiểm tra nước làm mát pin", "en": "Battery coolant check" }
+            },
+            { "code": "mm-tire-rotation", "name": { "vi": "Đảo lốp", "en": "Tire rotation" } }
+          ]
+        },
+        {
+          "code": "maintenance-large",
+          "name": { "vi": "Bảo dưỡng định kỳ cấp lớn", "en": "Major periodic service" },
+          "items": [
+            { "code": "ml-gear-oil", "name": { "vi": "Thay dầu hộp số", "en": "Gearbox oil" } },
+            {
+              "code": "ml-coolant-replace",
+              "name": { "vi": "Thay nước làm mát", "en": "Coolant replacement" }
+            },
+            {
+              "code": "ml-battery-check",
+              "name": {
+                "vi": "Kiểm tra sức khoẻ pin cao áp",
+                "en": "High-voltage battery health check"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "repair",
+      "name": { "vi": "Sửa chữa chung", "en": "General repair" },
+      "children": [
+        {
+          "code": "repair-brake",
+          "name": { "vi": "Hệ thống phanh", "en": "Brake system" },
+          "items": [
+            { "code": "rb-pads", "name": { "vi": "Má phanh", "en": "Brake pads" } },
+            { "code": "rb-discs", "name": { "vi": "Đĩa phanh", "en": "Brake discs" } },
+            { "code": "rb-abs", "name": { "vi": "Hệ thống ABS", "en": "ABS" } }
+          ]
+        },
+        {
+          "code": "repair-other",
+          "name": { "vi": "Hạng mục khác", "en": "Other" },
+          "items": [
+            { "code": "ro-suspension", "name": { "vi": "Hệ thống treo", "en": "Suspension" } },
+            { "code": "ro-aircon", "name": { "vi": "Điều hoà", "en": "Air conditioning" } },
+            {
+              "code": "ro-electrical",
+              "name": { "vi": "Hệ thống điện", "en": "Electrical system" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

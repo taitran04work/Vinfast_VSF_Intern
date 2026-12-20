@@ -117,7 +117,7 @@ export function DepositResult() {
         )}
         {status === "paid" && (
           <Button asChild>
-            <Link href="/tai-khoan/lich-su">{t("history")}</Link>
+            <Link href="/tai-khoan/lich-su-giao-dich">{t("history")}</Link>
           </Button>
         )}
         {status === "cancelled" && (

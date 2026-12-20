@@ -140,6 +140,47 @@ export interface paths {
     delete?: never;
     options?: never;
     head?: never;
+    /** Update Me */
+    patch: operations["update_me_api_v1_me_patch"];
+    trace?: never;
+  };
+  "/api/v1/me/newsletter": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Set Newsletter
+     * @description Đăng ký / huỷ nhận Email Marketing; huỷ thì lưu lý do (F-42).
+     */
+    put: operations["set_newsletter_api_v1_me_newsletter_put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/me/vehicles": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * My Vehicles
+     * @description Xe của tôi = đơn đã thanh toán, kèm lịch bảo dưỡng tiếp theo (SPEC §6.8 mục 8).
+     */
+    get: operations["my_vehicles_api_v1_me_vehicles_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
     patch?: never;
     trace?: never;
   };
@@ -258,10 +299,93 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/bookings": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Bookings
+     * @description Lịch của tôi (F-41), mới nhất trước.
+     */
+    get: operations["list_bookings_api_v1_bookings_get"];
+    put?: never;
+    /** Create Booking */
+    post: operations["create_booking_api_v1_bookings_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /** BookingLocationOut */
+    BookingLocationOut: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+      /** Address */
+      address: string;
+    };
+    /** BookingModelOut */
+    BookingModelOut: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+      /** Image */
+      image: string | null;
+    };
+    /** BookingOut */
+    BookingOut: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Kind */
+      kind: string;
+      /** Status */
+      status: string;
+      model: components["schemas"]["BookingModelOut"];
+      /** Fullname */
+      fullName: string;
+      /** Phone */
+      phone: string;
+      /** Email */
+      email: string | null;
+      /**
+       * Date
+       * Format: date
+       */
+      date: string;
+      /** Timeslot */
+      timeslot: string;
+      /** Provincecode */
+      provinceCode: string;
+      /** Address */
+      address: string | null;
+      location: components["schemas"]["BookingLocationOut"] | null;
+      /** Odokm */
+      odoKm: number | null;
+      /** Licenseplate */
+      licensePlate: string | null;
+      /** Services */
+      services: string[] | null;
+      /** Note */
+      note: string | null;
+      /**
+       * Createdat
+       * Format: date-time
+       */
+      createdAt: string;
+    };
     /** ChangePasswordIn */
     ChangePasswordIn: {
       /** Currentpassword */
@@ -347,12 +471,49 @@ export interface components {
       /** Image */
       image: string | null;
     };
+    /** MyVehicleOut */
+    MyVehicleOut: {
+      /** Ordercode */
+      orderCode: string;
+      model: components["schemas"]["ModelOut"];
+      variant: components["schemas"]["NamedOut"];
+      extColor: components["schemas"]["ColorOut"];
+      showroom: components["schemas"]["ShowroomOut"];
+      /**
+       * Paidat
+       * Format: date-time
+       */
+      paidAt: string;
+      /**
+       * Nextmaintenance
+       * Format: date
+       */
+      nextMaintenance: string;
+      /** Maintenancebooked */
+      maintenanceBooked: boolean;
+    };
     /** NamedOut */
     NamedOut: {
       /** Slug */
       slug: string;
       /** Name */
       name: string;
+    };
+    /** NewsletterIn */
+    NewsletterIn: {
+      /** Subscribed */
+      subscribed: boolean;
+      /** Reason */
+      reason?:
+        ("tooMany" | "notRelevant" | "neverSignedUp" | "noLongerInterested" | "other") | null;
+      /** Reasontext */
+      reasonText?: string | null;
+      /**
+       * Locale
+       * @default vi
+       * @enum {string}
+       */
+      locale: "vi" | "en";
     };
     /** OkOut */
     OkOut: {
@@ -485,6 +646,20 @@ export interface components {
       /** Total */
       total: number;
     };
+    /**
+     * ProfileIn
+     * @description PATCH /me: trường nào gửi lên thì cập nhật; gửi null để xoá trường tuỳ chọn.
+     */
+    ProfileIn: {
+      /** Name */
+      name?: string | null;
+      /** Phone */
+      phone?: string | null;
+      /** Birthdate */
+      birthDate?: string | null;
+      /** Address */
+      address?: string | null;
+    };
     /** QuoteOut */
     QuoteOut: {
       price: components["schemas"]["PriceOut"];
@@ -540,6 +715,50 @@ export interface components {
       /** Battery */
       battery?: ("included" | "rental") | null;
     };
+    /**
+     * ServiceIn
+     * @description F-22: xe, số km, biển số, hạng mục dịch vụ, xưởng dịch vụ trong tỉnh đã chọn.
+     */
+    ServiceIn: {
+      /** Modelslug */
+      modelSlug: string;
+      /** Fullname */
+      fullName: string;
+      /** Phone */
+      phone: string;
+      /** Email */
+      email?: string | null;
+      /**
+       * Date
+       * Format: date
+       */
+      date: string;
+      /** Timeslot */
+      timeslot: string;
+      /** Provincecode */
+      provinceCode: string;
+      /** Note */
+      note?: string | null;
+      /**
+       * Locale
+       * @default vi
+       * @enum {string}
+       */
+      locale: "vi" | "en";
+      /**
+       * Kind
+       * @constant
+       */
+      kind: "service";
+      /** Odokm */
+      odoKm: number;
+      /** Licenseplate */
+      licensePlate: string;
+      /** Services */
+      services: string[];
+      /** Locationslug */
+      locationSlug: string;
+    };
     /** ShowroomOut */
     ShowroomOut: {
       /** Slug */
@@ -548,6 +767,53 @@ export interface components {
       name: string;
       /** Address */
       address: string;
+    };
+    /**
+     * TestDriveIn
+     * @description F-21: không cần đăng nhập.
+     */
+    TestDriveIn: {
+      /** Modelslug */
+      modelSlug: string;
+      /** Fullname */
+      fullName: string;
+      /** Phone */
+      phone: string;
+      /** Email */
+      email?: string | null;
+      /**
+       * Date
+       * Format: date
+       */
+      date: string;
+      /** Timeslot */
+      timeslot: string;
+      /** Provincecode */
+      provinceCode: string;
+      /** Note */
+      note?: string | null;
+      /**
+       * Locale
+       * @default vi
+       * @enum {string}
+       */
+      locale: "vi" | "en";
+      /**
+       * Kind
+       * @constant
+       */
+      kind: "test_drive";
+      /** Address */
+      address?: string | null;
+      /** Staffcode */
+      staffCode?: string | null;
+      /**
+       * Newsletter
+       * @default false
+       */
+      newsletter: boolean;
+      /** Consent */
+      consent: boolean;
     };
     /** UserOut */
     UserOut: {
@@ -839,6 +1105,92 @@ export interface operations {
       };
     };
   };
+  update_me_api_v1_me_patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ProfileIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["UserOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  set_newsletter_api_v1_me_newsletter_put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["NewsletterIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["UserOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  my_vehicles_api_v1_me_vehicles_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MyVehicleOut"][];
+        };
+      };
+    };
+  };
   quote_api_v1_orders_quote_post: {
     parameters: {
       query?: never;
@@ -1042,6 +1394,60 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["OrderOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_bookings_api_v1_bookings_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"][];
+        };
+      };
+    };
+  };
+  create_booking_api_v1_bookings_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json":
+          components["schemas"]["TestDriveIn"] | components["schemas"]["ServiceIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"];
         };
       };
       /** @description Validation Error */

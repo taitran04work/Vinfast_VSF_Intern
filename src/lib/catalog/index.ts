@@ -6,6 +6,7 @@
  */
 import locationsFile from "../../../data/catalog/locations.json";
 import provincesFile from "../../../data/catalog/provinces.json";
+import servicesFile from "../../../data/catalog/services.json";
 import vehiclesFile from "../../../data/catalog/vehicles.json";
 
 export type VehicleType = "car" | "scooter" | "bus";
@@ -113,4 +114,17 @@ export function previewPrice(
   if (!variant || !color) return null;
   const battery = model.batteryOptions.find((b) => b.kind === (sel.battery ?? "included"));
   return variant.price + color.surcharge + (battery?.priceDelta ?? 0);
+}
+
+export type LocalizedName = { vi: string; en: string };
+export type ServiceItem = { code: string; name: LocalizedName };
+export type ServiceGroup = {
+  code: string;
+  name: LocalizedName;
+  children: { code: string; name: LocalizedName; items: ServiceItem[] }[];
+};
+
+/** Khung giờ đặt lịch và cây dịch vụ (F-21, F-22). API kiểm tra lại mã gửi lên từ cùng file. */
+export function getBookingConfig(): { timeslots: string[]; groups: ServiceGroup[] } {
+  return { timeslots: servicesFile.timeslots, groups: servicesFile.groups };
 }
