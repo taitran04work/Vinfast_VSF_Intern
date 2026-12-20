@@ -1,0 +1,6 @@
+{
+  "VinFast.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\AIThucChienVin\\Vinfasst_VSF_Intern\\server\\VinFast.Api",
+  "VinFast.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\AIThucChienVin\\Vinfasst_VSF_Intern\\server\\VinFast.Application",
+  "VinFast.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\AIThucChienVin\\Vinfasst_VSF_Intern\\server\\VinFast.Domain",
+  "VinFast.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\AIThucChienVin\\Vinfasst_VSF_Intern\\server\\VinFast.Infrastructure"
+}

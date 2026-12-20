@@ -18,8 +18,6 @@ import {
   CameraControls,
   CameraControlsImpl,
   ContactShadows,
-  Environment,
-  Lightformer,
   useGLTF,
   useProgress,
 } from "@react-three/drei";
@@ -27,15 +25,14 @@ import {
   Box3,
   type Camera,
   Mesh,
-  MeshStandardMaterial,
   NeutralToneMapping,
   PerspectiveCamera,
   Vector3,
-  type Material,
   type Object3D,
 } from "three";
 import type { Hotspot, Vehicle3D, VehicleColor } from "@/data/vehicles-3d";
 import { createCarPaint, type CarPaint } from "./car-paint";
+import { DRACO_PATH, fixBlackMetal, StudioEnvironment } from "./studio";
 
 export interface ViewerApi {
   reset(): void;
@@ -65,11 +62,10 @@ export interface VehicleSceneProps {
   onReady(): void;
 }
 
-const DRACO_PATH = "/draco/";
 const FOV = 30;
-/** Góc nhìn mặc định: 3/4 đầu xe (đầu xe hướng +z), mắt hơi cao hơn nóc */
+/** Góc nhìn mặc định: 3/4 đầu xe (đầu xe hướng +z), mắt ngang tầm nóc xe như ảnh catalog */
 const DEFAULT_AZIMUTH = 0.62;
-const DEFAULT_POLAR = 1.2;
+const DEFAULT_POLAR = 1.34;
 const AUTO_ROTATE_SPEED = 0.22; // rad/giây, ~29 giây một vòng
 const IDLE_BEFORE_ROTATE = 3500; // ms sau lần thao tác cuối
 /** Khoảng cách nhìn cận hotspot, theo tỉ lệ khoảng cách nhìn cả xe */
@@ -96,29 +92,6 @@ export default function VehicleScene(props: VehicleSceneProps) {
       </Suspense>
     </Canvas>
   );
-}
-
-/**
- * Model Sketchfab hay xuất ốp nhựa/cản đen thành "kim loại đen" (metalness ~1). Kim loại chỉ phản chiếu
- * môi trường nên thành mảng đen kịt, mất khối. Vật liệu tối, đục, kim loại cao -> nhựa nhám.
- * Kính (trong suốt) giữ nguyên để còn phản chiếu.
- */
-const fixed = new WeakMap<Material, Material>();
-function fixBlackMetal(material: Material): Material {
-  if (!(material instanceof MeshStandardMaterial) || material.transparent) return material;
-  const { r, g, b } = material.color;
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  if (luminance > 0.04 || material.metalness < 0.5) return material;
-  let copy = fixed.get(material);
-  if (!copy) {
-    const plastic = material.clone();
-    plastic.metalness = 0;
-    plastic.roughness = Math.max(plastic.roughness, 0.55);
-    plastic.color.setRGB(0.012, 0.013, 0.015);
-    fixed.set(material, plastic);
-    copy = plastic;
-  }
-  return copy;
 }
 
 function ProgressReporter({ onProgress }: { onProgress(p: number): void }) {
@@ -160,19 +133,28 @@ function Stage({
         o.material = fixBlackMetal(source);
       }
     });
-    return { model, paint, box: new Box3().setFromObject(model) };
+    // precise: đo theo đỉnh thật; mặc định đo theo hộp bao của từng mesh đã xoay nên phình to
+    // (VF 9 thành 4,4 m chiều cao) làm camera lùi quá xa và nhìn quá cao
+    return { model, paint, box: new Box3().setFromObject(model, true) };
   }, [scene, vehicle.paintMaterial, vehicle.roofFromY]);
   useEffect(() => () => paint?.dispose(), [paint]);
 
   const length = box.max.z - box.min.z;
   const target = useMemo(() => new Vector3(0, (box.max.y - box.min.y) * 0.42, 0), [box]);
 
-  // Khoảng cách để cả xe nằm gọn trong khung, tính theo góc nhìn hẹp hơn (dọc hoặc ngang)
+  // Khoảng cách để cả xe nằm gọn trong khung: chiếu hộp bao của xe theo góc nhìn mặc định rồi lấy
+  // chiều nào chật hơn (ngang hay dọc). Chừa lề để khi tự xoay, đầu/đuôi xe không chạm mép khung.
   const fitDistance = useMemo(() => {
-    const radius = box.getSize(new Vector3()).length() / 2;
+    const { x: width, y: height, z: carLength } = box.getSize(new Vector3());
     const vFov = (FOV * Math.PI) / 180;
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * (size.width / Math.max(size.height, 1)));
-    return (radius / Math.sin(Math.min(vFov, hFov) / 2)) * 0.86;
+    const elevation = Math.PI / 2 - DEFAULT_POLAR;
+    // Bề ngang lớn nhất khi xoay quanh xe ≈ đường chéo mặt bằng; bề cao gồm cả phần nóc nhìn từ trên
+    const across = Math.hypot(carLength, width) * 0.92;
+    const tall = height * Math.cos(elevation) + carLength * Math.sin(elevation);
+    const byWidth = across / 2 / Math.tan(hFov / 2);
+    const byHeight = tall / 2 / Math.tan(vFov / 2);
+    return Math.max(byWidth, byHeight) * 1.22 + carLength * 0.2;
   }, [box, size.width, size.height]);
 
   // Màu sơn: lần đầu đặt ngay, các lần sau chuyển mượt (tắt khi người dùng giảm chuyển động)
@@ -371,45 +353,4 @@ function placeHotspots(
       el.tabIndex = facing ? 0 : -1;
     }
   }
-}
-
-/**
- * Studio sáng: soft box lớn trên nóc, hai dải đèn hai bên, đèn viền phía sau. Nền xám sáng để sơn trắng
- * vẫn trắng ở vùng không có soft box (nền tối làm sơn trắng ngả xám, ốp nhựa đen mất khối).
- */
-function StudioEnvironment() {
-  return (
-    <Environment resolution={256} frames={1}>
-      <color attach="background" args={["#9ba1a9"]} />
-      <Lightformer
-        form="rect"
-        intensity={3}
-        position={[0, 6, 0]}
-        rotation-x={Math.PI / 2}
-        scale={[10, 5, 1]}
-      />
-      <Lightformer
-        form="rect"
-        intensity={1.6}
-        position={[-6, 1.6, 0]}
-        rotation-y={Math.PI / 2}
-        scale={[14, 1.1, 1]}
-      />
-      <Lightformer
-        form="rect"
-        intensity={1.6}
-        position={[6, 1.6, 0]}
-        rotation-y={-Math.PI / 2}
-        scale={[14, 1.1, 1]}
-      />
-      <Lightformer form="rect" intensity={0.9} position={[0, 2, 8]} scale={[8, 2.5, 1]} />
-      <Lightformer
-        form="rect"
-        intensity={1.2}
-        position={[0, 2.5, -8]}
-        rotation-y={Math.PI}
-        scale={[8, 1.5, 1]}
-      />
-    </Environment>
-  );
 }

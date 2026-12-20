@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AfterSalesShowcase } from "@/components/home/after-sales-showcase";
-import { HeroCarousel } from "@/components/home/hero-carousel";
+import { HomeHero } from "@/components/home/home-hero";
+import { EcosystemPanel, StartPanel } from "@/components/home/home-panels";
+import { JourneySection } from "@/components/home/journey-section";
 import { RevealSection } from "@/components/home/reveal-section";
+import { Showroom, type ShowroomItem } from "@/components/home/showroom";
+import { PanelPager } from "@/components/motion/panel-pager";
 import {
-  AccessoriesSection,
-  EcosystemSection,
-  ToolsSection,
-} from "@/components/home/static-sections";
-import { VehicleShowcase } from "@/components/home/vehicle-showcase";
-import { carGroups, heroSlides, scooterGroups } from "@/data/home";
+  carGroups,
+  homeHeroSlides,
+  scooterGroups,
+  showroomCars,
+  showroomScooters,
+  type ShowcaseGroup,
+} from "@/data/home";
 import type { AppLocale } from "@/i18n/routing";
 import { withCatalog } from "@/lib/catalog";
-import type { ShowcaseGroup } from "@/data/home";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -21,31 +24,45 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return { title: { absolute: t("title") } };
 }
 
-/** Trang chủ (SPEC F-10), thứ tự section giống vinfastauto.com/vn_vi. */
+const slugOf = (href: string) => href.split("/").pop()!;
+
+/** Mẫu xe cho phòng trưng bày: giá và trạng thái đang bán theo danh mục (admin sửa được), giữ thứ tự `slugs` */
+async function showroomItems(groups: ShowcaseGroup[], slugs: string[]): Promise<ShowroomItem[]> {
+  const items = await withCatalog(
+    groups.flatMap((g) => g.items),
+    (v) => slugOf(v.href),
+  );
+  return slugs.flatMap((slug) => {
+    const v = items.find((i) => slugOf(i.href) === slug);
+    return v ? [{ slug, ...v }] : [];
+  });
+}
+
+/**
+ * Trang chủ (SPEC F-10): chuỗi panel toàn màn hình, lăn chuột là trượt sang panel kế tiếp
+ * (PanelPager, chỉ trên màn hình lớn). Panel sáng / tối xen kẽ:
+ * mở đầu → ô tô 3D → xe máy điện 3D → tương lai xanh → hành trình (lướt ngang) → hệ sinh thái → bắt đầu.
+ */
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as AppLocale;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Home" });
-  // Giá "từ" và xe đang bán lấy theo danh mục (admin sửa được)
-  const sync = (groups: ShowcaseGroup[]) =>
-    Promise.all(
-      groups.map(async (g) => ({
-        ...g,
-        items: await withCatalog(g.items, (v) => v.href.split("/").pop()!),
-      })),
-    );
+  const [cars, scooters] = await Promise.all([
+    showroomItems(carGroups, showroomCars),
+    showroomItems(scooterGroups, showroomScooters),
+  ]);
 
   return (
     <main>
       <h1 className="sr-only">{t("title")}</h1>
-      <HeroCarousel slides={heroSlides} />
-      <VehicleShowcase groups={await sync(carGroups)} kind="cars" />
-      <VehicleShowcase groups={await sync(scooterGroups)} kind="scooters" />
-      <AfterSalesShowcase />
+      <HomeHero slides={homeHeroSlides} />
+      {cars.length > 0 && <Showroom kind="cars" theme="light" items={cars} />}
+      {scooters.length > 0 && <Showroom kind="scooters" theme="dark" items={scooters} />}
       <RevealSection />
-      <EcosystemSection />
-      <ToolsSection />
-      <AccessoriesSection />
+      <JourneySection />
+      <EcosystemPanel />
+      <StartPanel />
+      <PanelPager />
     </main>
   );
 }

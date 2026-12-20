@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { ColorConfigurator } from "./color-configurator";
 import { SectionNav } from "./section-nav";
 import { SpecTabs, type SpecTable } from "./spec-tabs";
+import { HorizontalTrack } from "@/components/motion/horizontal-track";
 import { StickyCta } from "./sticky-cta";
 
 const HERO_ID = "tong-quan";
@@ -121,22 +122,20 @@ export function CarDetailPage({ model, detail }: { model: CatalogVehicle; detail
 
           <Section id={SECTION.exterior} className="bg-surface">
             <SectionTitle title={t(`nav.${SECTION.exterior}`)} />
-            {/* Dải ảnh vuốt ngang, mỗi ảnh dừng đúng khung (scroll-snap) */}
-            <ul
-              className="mt-8 flex snap-x snap-mandatory [scrollbar-width:thin] gap-4 overflow-x-auto pb-2"
-              aria-label={t("galleryLabel", { name: model.name })}
-            >
+            {/* Desktop: ghim section, cuộn dọc thì dải ảnh lướt ngang. Mobile: vuốt ngang (scroll-snap) */}
+            <HorizontalTrack className="mt-8" label={t("galleryLabel", { name: model.name })}>
               {detail.exterior.gallery.map((src, i) => (
-                <li key={src} className="w-[85%] shrink-0 snap-start md:w-[60%]">
+                <li key={src} className="w-[85%] shrink-0 snap-start md:w-[56%]">
                   <Photo
                     src={src}
                     alt={t("exteriorAlt", { name: model.name, index: i + 1 })}
                     className="aspect-[16/9]"
                     sizes="(min-width: 768px) 60vw, 85vw"
+                    trackMedia
                   />
                 </li>
               ))}
-            </ul>
+            </HorizontalTrack>
             <ul className="mt-10 grid gap-8 md:grid-cols-3">
               {detail.exterior.features.map((f) => (
                 <li key={f.image}>
@@ -438,15 +437,25 @@ function Photo({
   alt,
   className,
   sizes,
+  trackMedia,
 }: {
   src: string;
   alt: string;
   className?: string;
   sizes: string;
+  /** Ảnh trong HorizontalTrack: trôi nhẹ (parallax) khi dải lướt ngang */
+  trackMedia?: boolean;
 }) {
   return (
-    <div className={cn("relative overflow-hidden rounded-sm bg-line", className)}>
-      <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+    <div className={cn("group/photo relative overflow-hidden rounded-sm bg-line", className)}>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        data-track-media={trackMedia ? "" : undefined}
+        className="object-cover transition-[scale] duration-700 ease-(--ease-out-soft) group-hover/photo:scale-[1.04] motion-reduce:transition-none"
+      />
     </div>
   );
 }

@@ -2,12 +2,7 @@
   "Metadata": {
     "siteName": "VinFast Web Clone 3D",
     "title": "VinFast - Ô tô điện, xe máy điện",
-    "description": "Khám phá ô tô điện, xe máy điện VinFast với trình xem 3D. Dự án thực tập — không phải website chính thức của VinFast."
-  },
-  "InternBanner": {
-    "text": "Dự án thực tập — không phải website chính thức của VinFast.",
-    "label": "Thông báo về dự án",
-    "close": "Đóng thông báo"
+    "description": "Khám phá ô tô điện, xe máy điện VinFast với trình xem 3D."
   },
   "LocaleSwitcher": {
     "label": "Ngôn ngữ",
@@ -140,6 +135,68 @@
   },
   "Home": {
     "title": "Ô tô điện, xe máy điện VinFast",
+    "intro": {
+      "label": "Giới thiệu VinFast",
+      "scroll": "Cuộn để khám phá",
+      "testDrive": "Đăng ký lái thử",
+      "slides": {
+        "vf9": {
+          "eyebrow": "VinFast VF 9",
+          "title": "SUV điện cỡ E đẳng cấp",
+          "body": "Không gian rộng rãi cho cả gia đình, vận hành êm ái và thông minh trên mọi hành trình.",
+          "cta": "Khám phá VF 9"
+        },
+        "vf3": {
+          "eyebrow": "VinFast VF 3",
+          "title": "Nhỏ gọn. Cá tính. Thuần điện.",
+          "body": "Linh hoạt giữa phố đông, dễ lái, dễ đỗ và tiết kiệm mỗi ngày.",
+          "cta": "Khám phá VF 3"
+        },
+        "road": {
+          "eyebrow": "Ô tô điện VinFast",
+          "title": "Tiết kiệm trên từng km",
+          "body": "Dải ô tô điện từ xe đô thị nhỏ gọn đến SUV gia đình, sẵn sàng cho mọi nhu cầu di chuyển.",
+          "cta": "Xem các mẫu ô tô"
+        },
+        "charging": {
+          "eyebrow": "Hệ sinh thái sạc",
+          "title": "Sạc dễ dàng, đi xa an tâm",
+          "body": "Mạng lưới trạm sạc và showroom trên khắp cả nước, luôn sẵn sàng khi bạn cần.",
+          "cta": "Tìm trạm sạc"
+        }
+      }
+    },
+    "showroom": {
+      "explore": "Khám phá {name}",
+      "allScooters": "Xem tất cả xe máy điện",
+      "dragHint": "Kéo để xoay xe",
+      "colorLabel": "Màu ngoại thất",
+      "taglines": {
+        "vf-3": "Xe điện mini cá tính",
+        "vf-5": "SUV điện đô thị cỡ A",
+        "vf-6": "SUV điện cỡ B trẻ trung",
+        "vf-7": "SUV điện cỡ C phong cách thể thao",
+        "vf-8": "SUV điện cỡ D cho gia đình",
+        "vf-9": "SUV điện cỡ E sang trọng",
+        "vf-mpv-7": "MPV điện 7 chỗ rộng rãi",
+        "vf-wild": "Bán tải điện mạnh mẽ"
+      }
+    },
+    "panels": {
+      "label": "Các phần của trang chủ",
+      "hero": "Khởi đầu",
+      "cars": "Ô tô điện",
+      "scooters": "Xe máy điện",
+      "green": "Tương lai xanh",
+      "journey": "Hành trình",
+      "ecosystem": "Hệ sinh thái",
+      "start": "Bắt đầu"
+    },
+    "start": {
+      "eyebrow": "Sẵn sàng lăn bánh",
+      "title": "Trải nghiệm VinFast ngay hôm nay",
+      "deposit": "Đặt cọc online"
+    },
     "hero": {
       "label": "Chương trình nổi bật",
       "prev": "Banner trước",
@@ -160,18 +217,15 @@
     },
     "cars": {
       "title": "Ô tô điện VinFast",
-      "groupLabel": "Nhóm xe",
       "modelLabel": "Chọn mẫu xe"
     },
     "scooters": {
       "title": "Xe máy điện VinFast",
-      "groupLabel": "Phân khúc",
       "modelLabel": "Chọn mẫu xe"
     },
     "showcase": {
       "prev": "Mẫu xe trước",
-      "next": "Mẫu xe tiếp theo",
-      "listedPrice": "Giá niêm yết {price}"
+      "next": "Mẫu xe tiếp theo"
     },
     "specs": {
       "carLine": "Dòng xe",
@@ -199,25 +253,35 @@
       "liter": "lít",
       "volt": "V"
     },
-    "afterSales": {
-      "title": "Đồng hành dài lâu - An tâm mọi cung đường",
-      "body": "Đặt khách hàng làm trung tâm, VinFast không ngừng hoàn thiện hệ sinh thái hậu mãi toàn diện với chính sách bảo hành hàng đầu, mạng lưới dịch vụ phủ rộng và đội ngũ hỗ trợ luôn sẵn sàng, mang đến sự an tâm trong suốt hành trình sở hữu xe.",
-      "links": {
-        "carWarranty": "Chính sách bảo hành ô tô",
-        "scooterWarranty": "Chính sách bảo hành xe máy"
-      },
-      "cards": {
-        "warranty": {
+    "journey": {
+      "eyebrow": "Hành trình cùng VinFast",
+      "title": "Từ lần lái thử đầu tiên đến mọi chuyến đi xa",
+      "body": "Mọi bước sở hữu xe điện đều đơn giản: chọn xe, đặt cọc online, sạc ở khắp nơi và luôn có người đồng hành chăm sóc xe.",
+      "more": "Tìm hiểu thêm",
+      "steps": {
+        "testDrive": {
+          "title": "Lái thử tận nơi",
+          "body": "Đặt lịch trong vài phút, chuyên viên mang xe tới để bạn tự cảm nhận."
+        },
+        "deposit": {
+          "title": "Đặt cọc online, nhận xe an tâm",
+          "body": "Chọn phiên bản, màu sơn, hình thức pin và thanh toán an toàn ngay trên website."
+        },
+        "charging": {
+          "title": "Sạc ở khắp mọi nơi",
+          "body": "Hơn 150.000 cổng sạc trên toàn quốc, tìm trạm và thanh toán trên ứng dụng."
+        },
+        "service": {
+          "title": "Bảo dưỡng tận tâm",
+          "body": "Hệ thống xưởng dịch vụ phủ rộng, đặt lịch bảo dưỡng chỉ với vài bước."
+        },
+        "care": {
           "title": "Bảo hành đến 10 năm",
-          "body": "Tuỳ từng dòng xe và pin.*"
+          "body": "Chính sách bảo hành hàng đầu cho xe và pin, cứu hộ 24/7."
         },
-        "repairTime": {
-          "title": "Cam kết thời gian sửa chữa",
-          "body": "Minh bạch, đúng thời gian cam kết.*"
-        },
-        "workshops": {
-          "title": "Xưởng dịch vụ toàn quốc",
-          "body": "Luôn sẵn sàng phục vụ khách hàng."
+        "roadTrip": {
+          "title": "Sẵn sàng cho mọi cung đường",
+          "body": "Quãng đường mỗi lần sạc dài, vận hành êm ái và chi phí thấp trên từng km."
         }
       }
     },
@@ -256,19 +320,6 @@
         "rollingCost": "Dự toán chi phí lăn bánh",
         "usageCost": "Tính chi phí sử dụng xe máy điện",
         "installment": "Dự toán chi phí trả góp"
-      }
-    },
-    "accessories": {
-      "title": "Nâng tầm phong cách",
-      "body": "Thể hiện phong cách riêng với phụ kiện chính hãng VinFast và mở rộng trải nghiệm với các tính năng thông minh, tiện ích đa dạng từ VF eStore.",
-      "more": "Xem thêm",
-      "explore": "Khám phá ngay",
-      "promoAlt": "Miễn phí trải nghiệm các gói Smart Connect 6 tháng cho chủ xe VinFast",
-      "items": {
-        "batteryCover": "Tấm che pin cao áp",
-        "lego": "Bộ Xếp Hình Robot VinFast VF 9",
-        "umbrella": "Ô cao cấp",
-        "wallCharger": "Sạc tại nhà 3KW"
       }
     }
   },
@@ -466,6 +517,7 @@
     "fallback": "Thiết bị không hỗ trợ 3D, đang hiển thị ảnh",
     "error": "Không tải được mô hình 3D, đang hiển thị ảnh",
     "credit": "Mô hình 3D: {author} · CC BY 4.0",
+    "selfBuilt": "Mô hình 3D minh hoạ do nhóm dựng, tỉ lệ theo kích thước thật",
     "hintHotspots": "Kéo để xoay, chạm vào điểm sáng để xem tính năng",
     "closeHotspot": "Đóng mô tả",
     "viewMode": "Góc nhìn",
@@ -526,6 +578,170 @@
         "taillight": {
           "title": "Đèn hậu LED",
           "description": "Cụm đèn hậu dạng cánh chim nối dài theo chiều ngang đuôi xe, đồng bộ với đèn trước."
+        }
+      },
+      "vf-8": {
+        "vLight": {
+          "title": "Đèn định vị chữ V",
+          "description": "Dải LED hình cánh chim chạy ngang đầu xe, nối liền logo VinFast: dấu hiệu nhận diện từ xa của mọi mẫu xe."
+        },
+        "headlight": {
+          "title": "Cụm đèn pha LED",
+          "description": "Đèn pha tách biệt với dải định vị, chiếu sáng rõ và không gây chói cho xe ngược chiều."
+        },
+        "wheel": {
+          "title": "Mâm hợp kim",
+          "description": "Mâm hợp kim thiết kế khí động học, cân đối với thân xe và giúp giảm lực cản khi chạy nhanh."
+        },
+        "taillight": {
+          "title": "Đèn hậu LED",
+          "description": "Dải đèn hậu nằm ngang theo ngôn ngữ thiết kế của đèn trước, dễ nhận biết vào ban đêm."
+        },
+        "sunroof": {
+          "title": "Mái kính toàn cảnh",
+          "description": "Mái kính lớn phía trên hai hàng ghế, cho khoang xe thoáng và nhiều ánh sáng."
+        }
+      },
+      "vf-7": {
+        "vLight": {
+          "title": "Đèn định vị chữ V",
+          "description": "Dải LED hình cánh chim chạy ngang đầu xe, nối liền logo VinFast: dấu hiệu nhận diện từ xa của mọi mẫu xe."
+        },
+        "headlight": {
+          "title": "Cụm đèn pha LED",
+          "description": "Đèn pha tách biệt với dải định vị, chiếu sáng rõ và không gây chói cho xe ngược chiều."
+        },
+        "wheel": {
+          "title": "Mâm hợp kim",
+          "description": "Mâm hợp kim thiết kế khí động học, cân đối với thân xe và giúp giảm lực cản khi chạy nhanh."
+        },
+        "taillight": {
+          "title": "Đèn hậu LED",
+          "description": "Dải đèn hậu nằm ngang theo ngôn ngữ thiết kế của đèn trước, dễ nhận biết vào ban đêm."
+        },
+        "sunroof": {
+          "title": "Mái kính toàn cảnh",
+          "description": "Mái kính trải dài phía trên hai hàng ghế, khoang xe sáng và rộng hơn."
+        }
+      },
+      "vf-6": {
+        "vLight": {
+          "title": "Đèn định vị chữ V",
+          "description": "Dải LED hình cánh chim chạy ngang đầu xe, nối liền logo VinFast: dấu hiệu nhận diện từ xa của mọi mẫu xe."
+        },
+        "headlight": {
+          "title": "Cụm đèn pha LED",
+          "description": "Đèn pha tách biệt với dải định vị, chiếu sáng rõ và không gây chói cho xe ngược chiều."
+        },
+        "wheel": {
+          "title": "Mâm hợp kim",
+          "description": "Mâm hợp kim thiết kế khí động học, cân đối với thân xe và giúp giảm lực cản khi chạy nhanh."
+        },
+        "taillight": {
+          "title": "Đèn hậu LED",
+          "description": "Dải đèn hậu nằm ngang theo ngôn ngữ thiết kế của đèn trước, dễ nhận biết vào ban đêm."
+        }
+      },
+      "vf-5": {
+        "vLight": {
+          "title": "Đèn định vị chữ V",
+          "description": "Dải LED hình cánh chim chạy ngang đầu xe, nối liền logo VinFast: dấu hiệu nhận diện từ xa của mọi mẫu xe."
+        },
+        "headlight": {
+          "title": "Cụm đèn pha LED",
+          "description": "Đèn pha tách biệt với dải định vị, chiếu sáng rõ và không gây chói cho xe ngược chiều."
+        },
+        "wheel": {
+          "title": "Mâm hợp kim",
+          "description": "Mâm hợp kim thiết kế khí động học, cân đối với thân xe và giúp giảm lực cản khi chạy nhanh."
+        },
+        "taillight": {
+          "title": "Đèn hậu LED",
+          "description": "Dải đèn hậu nằm ngang theo ngôn ngữ thiết kế của đèn trước, dễ nhận biết vào ban đêm."
+        }
+      },
+      "vf-mpv-7": {
+        "vLight": {
+          "title": "Đèn định vị chữ V",
+          "description": "Dải LED hình cánh chim chạy ngang đầu xe, nối liền logo VinFast: dấu hiệu nhận diện từ xa của mọi mẫu xe."
+        },
+        "headlight": {
+          "title": "Cụm đèn pha LED",
+          "description": "Đèn pha tách biệt với dải định vị, chiếu sáng rõ và không gây chói cho xe ngược chiều."
+        },
+        "wheel": {
+          "title": "Mâm hợp kim",
+          "description": "Mâm hợp kim thiết kế khí động học, cân đối với thân xe và giúp giảm lực cản khi chạy nhanh."
+        },
+        "taillight": {
+          "title": "Đèn hậu LED",
+          "description": "Dải đèn hậu nằm ngang theo ngôn ngữ thiết kế của đèn trước, dễ nhận biết vào ban đêm."
+        },
+        "sunroof": {
+          "title": "Khoang ba hàng ghế",
+          "description": "Mui cao và dài cho không gian rộng rãi ở cả ba hàng ghế, phù hợp gia đình đông người."
+        }
+      },
+      "vf-2": {
+        "vLight": {
+          "title": "Đèn định vị chữ V",
+          "description": "Dải LED hình cánh chim chạy ngang đầu xe, nối liền logo VinFast: dấu hiệu nhận diện từ xa của mọi mẫu xe."
+        },
+        "headlight": {
+          "title": "Cụm đèn pha LED",
+          "description": "Đèn pha tách biệt với dải định vị, chiếu sáng rõ và không gây chói cho xe ngược chiều."
+        },
+        "wheel": {
+          "title": "Mâm hợp kim",
+          "description": "Mâm hợp kim thiết kế khí động học, cân đối với thân xe và giúp giảm lực cản khi chạy nhanh."
+        },
+        "taillight": {
+          "title": "Đèn hậu LED",
+          "description": "Dải đèn hậu nằm ngang theo ngôn ngữ thiết kế của đèn trước, dễ nhận biết vào ban đêm."
+        }
+      },
+      "ec-van": {
+        "vLight": {
+          "title": "Đèn định vị chữ V",
+          "description": "Dải LED hình cánh chim chạy ngang đầu xe, nối liền logo VinFast: dấu hiệu nhận diện từ xa của mọi mẫu xe."
+        },
+        "headlight": {
+          "title": "Cụm đèn pha LED",
+          "description": "Đèn pha tách biệt với dải định vị, chiếu sáng rõ và không gây chói cho xe ngược chiều."
+        },
+        "wheel": {
+          "title": "Mâm hợp kim",
+          "description": "Mâm hợp kim thiết kế khí động học, cân đối với thân xe và giúp giảm lực cản khi chạy nhanh."
+        },
+        "taillight": {
+          "title": "Đèn hậu LED",
+          "description": "Dải đèn hậu nằm ngang theo ngôn ngữ thiết kế của đèn trước, dễ nhận biết vào ban đêm."
+        },
+        "sunroof": {
+          "title": "Khoang chở hàng",
+          "description": "Khoang hàng vuông vức tận dụng tối đa thể tích, phù hợp giao hàng nội đô."
+        }
+      },
+      "vf-wild": {
+        "vLight": {
+          "title": "Đèn định vị chữ V",
+          "description": "Dải LED hình cánh chim chạy ngang đầu xe, nối liền logo VinFast: dấu hiệu nhận diện từ xa của mọi mẫu xe."
+        },
+        "headlight": {
+          "title": "Cụm đèn pha LED",
+          "description": "Đèn pha tách biệt với dải định vị, chiếu sáng rõ và không gây chói cho xe ngược chiều."
+        },
+        "wheel": {
+          "title": "Mâm hợp kim",
+          "description": "Mâm hợp kim thiết kế khí động học, cân đối với thân xe và giúp giảm lực cản khi chạy nhanh."
+        },
+        "taillight": {
+          "title": "Đèn hậu LED",
+          "description": "Dải đèn hậu nằm ngang theo ngôn ngữ thiết kế của đèn trước, dễ nhận biết vào ban đêm."
+        },
+        "sunroof": {
+          "title": "Thùng hàng phía sau",
+          "description": "Thùng hàng mở rộng cho đồ thể thao, cắm trại hay chở hàng, là chất riêng của dòng bán tải."
         }
       }
     }

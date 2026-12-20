@@ -56,8 +56,8 @@ export interface Vehicle3D {
   paintMaterial: string;
   /** Độ cao (m) bắt đầu phần mui trên vật liệu sơn, dùng tô màu mui hai tông */
   roofFromY?: number;
-  /** Model 3D là CC BY: bắt buộc ghi tên tác giả (CREDITS.md) */
-  credit: { author: string; url: string };
+  /** Model 3D là CC BY: bắt buộc ghi tên tác giả (CREDITS.md). Không có: model nhóm tự dựng bằng code */
+  credit?: { author: string; url: string };
   colors: VehicleColor[];
   hotspots: Hotspot[];
   /** Rỗng: ẩn nút chuyển Ngoại thất / Nội thất */
@@ -67,7 +67,8 @@ export interface Vehicle3D {
 const WHITE = "#E8E8E6";
 const twoTone = (body: string) => `linear-gradient(180deg, ${WHITE} 0 38%, ${body} 38% 100%)`;
 
-export const vehicles3D: Record<string, Vehicle3D> = {
+/** Model CC BY tải từ Sketchfab (CREDITS.md) */
+const downloadedVehicles3D: Record<string, Vehicle3D> = {
   "vf-3": {
     slug: "vf-3",
     name: "VF 3",
@@ -80,7 +81,6 @@ export const vehicles3D: Record<string, Vehicle3D> = {
     },
     hotspots: [
       { id: "led", position: [0.42, 0.82, 1.5] },
-      { id: "mirror", position: [0.85, 1.14, 0.55] },
       { id: "wheel", position: [0.84, 0.33, 1.03] },
       { id: "taillight", position: [0.42, 0.9, -1.56] },
     ],
@@ -157,10 +157,8 @@ export const vehicles3D: Record<string, Vehicle3D> = {
     },
     hotspots: [
       { id: "vLight", position: [0, 1.06, 2.47] },
-      { id: "headlight", position: [0.82, 1.0, 2.28] },
       { id: "wheel", position: [1.14, 0.44, 1.68] },
       { id: "sunroof", position: [0, 1.79, -0.3], polar: 0.62, normal: [0, 1, 0] },
-      { id: "taillight", position: [0.75, 1.16, -2.52] },
     ],
     interior: [
       {
@@ -237,4 +235,259 @@ export const vehicles3D: Record<string, Vehicle3D> = {
       },
     ],
   },
+};
+
+/**
+ * Màu chung của danh mục (data/catalog/vehicles.json) cho các xe dùng model nhóm tự dựng.
+ * Ô màu và mã sơn dùng lại số đo từ ô màu gốc của VF 9 cùng tên; VinFast Blue đo từ ảnh xe.
+ */
+const CATALOG_PAINTS: Record<string, Omit<VehicleColor, "image">> = {
+  "infinity-blanc": {
+    id: "infinity-blanc",
+    name: "Infinity Blanc",
+    swatch: WHITE,
+    paint: { hex: WHITE, metalness: 0.05, roughness: 0.28 },
+  },
+  "jet-black": {
+    id: "jet-black",
+    name: "Jet Black",
+    swatch: "#212121",
+    paint: { hex: "#141414", metalness: 0.45, roughness: 0.22 },
+  },
+  "desat-silver": {
+    id: "desat-silver",
+    name: "Desat Silver",
+    swatch: "#B4B6B8",
+    paint: { hex: "#B0B3B6", metalness: 0.85, roughness: 0.28 },
+  },
+  "crimson-red": {
+    id: "crimson-red",
+    name: "Crimson Red",
+    swatch: "#C12525",
+    paint: { hex: "#A81419", metalness: 0.4, roughness: 0.28 },
+  },
+  "ivy-green": {
+    id: "ivy-green",
+    name: "Ivy Green",
+    swatch: "#42774D",
+    paint: { hex: "#2F5E3A", metalness: 0.5, roughness: 0.3 },
+  },
+  "vinfast-blue": {
+    id: "vinfast-blue",
+    name: "VinFast Blue",
+    swatch: "#2A4E9E",
+    paint: { hex: "#1E3F8A", metalness: 0.55, roughness: 0.26 },
+  },
+};
+
+interface SelfBuiltSpec {
+  slug: string;
+  name: string;
+  roofFromY?: number;
+  hotspots: Hotspot[];
+  /** Ảnh xe theo màu (ảnh render từng màu trên CDN vinfastauto.com); màu thiếu dùng ảnh danh mục */
+  images: Partial<Record<keyof typeof CATALOG_PAINTS, string>>;
+  fallbackImage: string;
+}
+
+/** Model nhóm tự dựng bằng code (scripts/build-car-models.mjs): vật liệu sơn tên Car_Paint, không có khoang lái */
+function selfBuilt(spec: SelfBuiltSpec): Vehicle3D {
+  return {
+    slug: spec.slug,
+    name: spec.name,
+    modelUrl: `/models/${spec.slug}.glb`,
+    paintMaterial: "Car_Paint",
+    roofFromY: spec.roofFromY,
+    hotspots: spec.hotspots,
+    interior: [],
+    colors: Object.values(CATALOG_PAINTS).map((c) => ({
+      ...c,
+      image: spec.images[c.id] ?? spec.fallbackImage,
+    })),
+  };
+}
+
+/** Trang xe dùng chung model với xe gốc (đời mới, bản Green dịch vụ). Ảnh dự phòng theo trang đó */
+function alias(base: Vehicle3D, fallbackImage: string, baseFallback: string): Vehicle3D {
+  return {
+    ...base,
+    colors: base.colors.map((c) => (c.image === baseFallback ? { ...c, image: fallbackImage } : c)),
+  };
+}
+
+const ROOF = { polar: 0.62, normal: [0, 1, 0] as [number, number, number] };
+
+const vf8 = selfBuilt({
+  slug: "vf-8",
+  name: "VF 8",
+  roofFromY: 1.5,
+  hotspots: [
+    { id: "vLight", position: [0, 0.9, 2.26] },
+    { id: "wheel", position: [0.94, 0.36, 1.51] },
+    { id: "sunroof", position: [0, 1.67, -0.45], ...ROOF },
+  ],
+  images: {
+    "infinity-blanc": "/images/vinfast/vf8-eco-infinity-blanc.png.webp",
+    "jet-black": "/images/vinfast/vf8-eco-jet-black.png.webp",
+    "crimson-red": "/images/vinfast/vf8-eco-crimson-red.png.webp",
+    "ivy-green": "/images/vinfast/vf8-eco-ivy-green.png.webp",
+  },
+  fallbackImage: "/images/vinfast/vinfast-vf8-mau-xanh-home.webp",
+});
+
+const vf7 = selfBuilt({
+  slug: "vf-7",
+  name: "VF 7",
+  roofFromY: 1.45,
+  hotspots: [
+    { id: "vLight", position: [0, 0.86, 2.22] },
+    { id: "wheel", position: [0.92, 0.37, 1.47] },
+    { id: "sunroof", position: [0, 1.64, -0.5], ...ROOF },
+  ],
+  images: {},
+  fallbackImage: "/images/vinfast/vinfast-vf7-mau-den-home.webp",
+});
+
+// VF 6: ảnh đỏ dùng bản Solar Ruby, bạc dùng Zenith Grey (màu gần nhất có ảnh), như VF 9
+const vf6 = selfBuilt({
+  slug: "vf-6",
+  name: "VF 6",
+  roofFromY: 1.44,
+  hotspots: [
+    { id: "vLight", position: [0, 0.87, 1.95] },
+    { id: "wheel", position: [0.88, 0.36, 1.33] },
+    { id: "taillight", position: [0.7, 1.1, -1.96] },
+  ],
+  images: {
+    "infinity-blanc": "/images/vinfast/vf6-eco-infinity-blanc.png.webp",
+    "jet-black": "/images/vinfast/vf6-eco-jet-black.png.webp",
+    "crimson-red": "/images/vinfast/vf6-eco-solar-ruby.png.webp",
+    "desat-silver": "/images/vinfast/vf6-eco-zenith-grey.png.webp",
+  },
+  fallbackImage: "/images/vinfast/vinfast-vf6-eco-mau-do-home.webp",
+});
+
+const vf5 = selfBuilt({
+  slug: "vf-5",
+  name: "VF 5",
+  roofFromY: 1.39,
+  hotspots: [
+    { id: "vLight", position: [0, 0.79, 1.89] },
+    { id: "wheel", position: [0.84, 0.33, 1.19] },
+    { id: "taillight", position: [0.72, 1.03, -1.79] },
+  ],
+  images: {},
+  fallbackImage: "/images/vinfast/vinfast-vf5-mau-bac-home.webp",
+});
+
+const vfMpv7 = selfBuilt({
+  slug: "vf-mpv-7",
+  name: "VF MPV 7",
+  roofFromY: 1.53,
+  hotspots: [
+    { id: "vLight", position: [0, 0.92, 2.32] },
+    { id: "wheel", position: [0.92, 0.37, 1.49] },
+    // Khoang ba hàng ghế: kính hông hàng ghế thứ ba
+    { id: "sunroof", position: [0.9, 1.32, -1.25], normal: [1, 0, 0] },
+  ],
+  images: {},
+  fallbackImage: "/images/vinfast/vinfast-vf-mpv7-mau-nau-home.webp",
+});
+
+const vf2 = selfBuilt({
+  slug: "vf-2",
+  name: "VF 2",
+  roofFromY: 1.48,
+  hotspots: [
+    { id: "vLight", position: [0, 0.8, 1.47] },
+    { id: "wheel", position: [0.72, 0.27, 1.1] },
+    { id: "taillight", position: [0.64, 1.0, -1.42] },
+  ],
+  images: {},
+  fallbackImage: "/images/vinfast/vinfast-vf2-mau-vang-home_0.webp",
+});
+
+const ecVan = selfBuilt({
+  slug: "ec-van",
+  name: "EC Van",
+  roofFromY: 1.68,
+  hotspots: [
+    { id: "vLight", position: [0, 0.95, 1.89] },
+    { id: "wheel", position: [0.83, 0.3, 1.38] },
+    // Khoang chở hàng: cửa sau
+    { id: "sunroof", position: [0, 1.4, -1.97], normal: [0, 0, -1] },
+  ],
+  images: {},
+  fallbackImage: "/images/vinfast/vinfast-ec-van-mau-trang-home.webp",
+});
+
+const vfWild = selfBuilt({
+  slug: "vf-wild",
+  name: "VF WILD",
+  roofFromY: 1.69,
+  hotspots: [
+    { id: "vLight", position: [0, 1.07, 2.6] },
+    { id: "wheel", position: [0.99, 0.4, 1.77] },
+    // Thùng hàng: giữa sàn thùng, nhìn chéo từ trên xuống
+    { id: "sunroof", position: [0, 1.0, -1.5], polar: 0.7, normal: [0, 1, 0] },
+  ],
+  images: {},
+  fallbackImage: "/images/vinfast/vinfast-vf-wild-mau-xam-home.webp",
+});
+
+/** Model nhóm tự dựng, khoá theo slug trang xe (gồm trang đời mới và bản Green dùng chung model) */
+const selfBuiltVehicles3D: Record<string, Vehicle3D> = {
+  "vf-8": vf8,
+  "vf-8-the-he-moi": alias(
+    vf8,
+    "/images/vinfast/vinfast-vf8-all-new-mau-do-home.webp",
+    "/images/vinfast/vinfast-vf8-mau-xanh-home.webp",
+  ),
+  "vf-7": vf7,
+  "vf-6": vf6,
+  "vf-6-moi": alias(
+    vf6,
+    "/images/vinfast/vinfast-vf6-moi-home.webp",
+    "/images/vinfast/vinfast-vf6-eco-mau-do-home.webp",
+  ),
+  "nerio-green": alias(
+    vf6,
+    "/images/vinfast/vinfast-nerio-green-mau-xam-ngang-home.webp",
+    "/images/vinfast/vinfast-vf6-eco-mau-do-home.webp",
+  ),
+  "vf-5": vf5,
+  "vf-5-moi": alias(
+    vf5,
+    "/images/vinfast/vinfast-vf5-premium-home-1311.webp",
+    "/images/vinfast/vinfast-vf5-mau-bac-home.webp",
+  ),
+  "vf-5-green": alias(
+    vf5,
+    "/images/vinfast/homepage_vf5_green_1920.webp",
+    "/images/vinfast/vinfast-vf5-mau-bac-home.webp",
+  ),
+  "herio-green": alias(
+    vf5,
+    "/images/vinfast/vinfast-herio-green-mau-xam-ngang-home.webp",
+    "/images/vinfast/vinfast-vf5-mau-bac-home.webp",
+  ),
+  "vf-mpv-7": vfMpv7,
+  "vf-limo-green": alias(
+    vfMpv7,
+    "/images/vinfast/vinfast-vf-limo-green-home-04122026.webp",
+    "/images/vinfast/vinfast-vf-mpv7-mau-nau-home.webp",
+  ),
+  "vf-2": vf2,
+  "minio-green": alias(
+    vf2,
+    "/images/vinfast/vinfast-minio-green-mau-hong-ngang-home.webp",
+    "/images/vinfast/vinfast-vf2-mau-vang-home_0.webp",
+  ),
+  "ec-van": ecVan,
+  "vf-wild": vfWild,
+};
+
+export const vehicles3D: Record<string, Vehicle3D> = {
+  ...downloadedVehicles3D,
+  ...selfBuiltVehicles3D,
 };

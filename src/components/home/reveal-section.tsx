@@ -29,8 +29,9 @@ export function RevealSection() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: "[data-reveal-stage]",
-            start: "top 85%",
-            end: "bottom 45%",
+            start: "top 90%",
+            // Xong khi panel vừa vào hẳn màn hình (trang chủ cuộn theo panel, dừng ngay dưới header)
+            end: "top 20%",
             scrub: 0.6,
           },
         });
@@ -49,7 +50,9 @@ export function RevealSection() {
     <section
       ref={root}
       aria-labelledby="reveal-title"
-      className="overflow-hidden bg-surface pt-14 md:pt-20"
+      data-motion-skip
+      data-panel="green"
+      className="flex min-h-panel flex-col justify-center overflow-hidden bg-surface pt-12"
     >
       <div className="mx-auto max-w-[1400px] px-4 text-center md:px-8">
         <h2 id="reveal-title" className="heading-section">
@@ -59,7 +62,10 @@ export function RevealSection() {
       </div>
 
       {/* Khung theo tỉ lệ cố định để vị trí xe so với quả cầu đúng ở mọi bề ngang */}
-      <div data-reveal-stage className="relative mx-auto mt-8 aspect-[1200/460] max-w-[1200px]">
+      <div
+        data-reveal-stage
+        className="relative mx-auto mt-8 aspect-[1200/460] w-full max-w-[min(1200px,calc((100svh-var(--spacing-header)-14rem)*2.6))]"
+      >
         <div
           data-reveal-globe
           className="absolute bottom-0 left-1/2 aspect-[607/229] w-[60%] -translate-x-1/2 will-change-transform md:w-1/2"

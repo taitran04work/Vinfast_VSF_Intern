@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { NavigationMenu } from "radix-ui";
 import { useTranslations } from "next-intl";
 import { ChevronDown, Menu } from "lucide-react";
@@ -28,7 +28,7 @@ const sectionPrefixes: Record<MegaKey | keyof typeof simpleLinks, string[]> = {
 };
 
 const navItem =
-  "relative inline-flex h-header items-center gap-1 px-3 text-base font-medium tracking-[-0.02em] text-ink transition-colors hover:text-brand data-[state=open]:text-brand aria-[current=page]:text-brand";
+  "relative inline-flex h-header items-center gap-1 px-2.5 text-[0.9375rem] font-medium whitespace-nowrap 2xl:px-3 2xl:text-base tracking-[-0.02em] text-ink transition-colors hover:text-brand data-[state=open]:text-brand aria-[current=page]:text-brand";
 
 /** Ngăn mở menu khi chỉ rê chuột: site gốc mở mega menu bằng click (ui-ux: hover-vs-tap). */
 const clickOnly = {
@@ -126,10 +126,26 @@ function ActiveDesktopNav(props: DesktopNavProps) {
 export function SiteHeader() {
   const t = useTranslations("Nav");
   const [openMenu, setOpenMenu] = useState("");
+  // Đổ bóng nhẹ khi đã cuộn khỏi đầu trang để header tách khỏi nội dung
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-white">
+      {/* viewTransitionName: header đứng yên khi chuyển trang (globals.css) */}
+      <header
+        style={{ viewTransitionName: "site-header" }}
+        className={cn(
+          "sticky top-0 z-40 border-b bg-white/95 backdrop-blur-md transition-[box-shadow,border-color] duration-300",
+          scrolled
+            ? "border-transparent shadow-[0_6px_24px_-12px_rgba(0,0,0,0.18)]"
+            : "border-line",
+        )}
+      >
         <div className="mx-auto flex h-header max-w-[1600px] items-center gap-4 px-4 md:px-6">
           <Link href="/" aria-label={t("home")} className="shrink-0 rounded-xs">
             <Logo />
