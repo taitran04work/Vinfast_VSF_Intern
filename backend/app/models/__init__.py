@@ -2,13 +2,23 @@
 
 from app.models.account import PasswordResetToken, User
 from app.models.base import Base, catalog_id
-from app.models.catalog import BatteryOption, Color, Location, Province, Variant, VehicleModel, Ward
+from app.models.catalog import (
+    BatteryOption,
+    CatalogSetting,
+    Color,
+    Location,
+    Province,
+    Variant,
+    VehicleModel,
+    Ward,
+)
 from app.models.commerce import Order, Voucher
 from app.models.service import Booking, Lead, Subscriber, SupportTicket
 
 __all__ = [
     "Base",
     "BatteryOption",
+    "CatalogSetting",
     "Booking",
     "Color",
     "Lead",

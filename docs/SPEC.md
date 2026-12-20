@@ -268,7 +268,11 @@ Kênh gửi mail / gọi điện; textarea "Quý khách cần hỗ trợ gì?"; 
 
 ### F-50 Admin (Could)
 
-Đăng nhập role `admin`; 4 bảng: Orders, Bookings, Support tickets, Leads; đổi trạng thái; xuất CSV.
+Đăng nhập role `admin`, trang `/admin` có các tab:
+
+- **Giao dịch:** 4 bảng Orders, Bookings, Support tickets, Leads (gồm cả liên hệ F-44); tìm kiếm, lọc trạng thái, phân trang; đổi trạng thái; xuất CSV (ô bắt đầu bằng `= + - @` được thêm dấu nháy để chặn công thức Excel).
+- **Danh mục** (DB là nguồn chuẩn, §6.1): xe kèm phiên bản, màu, pin (giá, phụ phí, thứ tự, ẩn/hiện); địa điểm; voucher; biểu phí lăn bánh và gói vay (sửa dạng JSON, API kiểm tra cấu trúc). Bản ghi đã có đơn hoặc lịch hẹn tham chiếu thì không xoá được (409 `inUse`); xe thì ẩn (`active=false`). Không đổi được slug / mã sau khi tạo.
+- Lưu xong, trang admin gọi `POST /api/revalidate` của Next.js để trang công khai lấy dữ liệu mới.
 
 ### F-60 Chatbot (Could)
 
@@ -280,13 +284,13 @@ Nút nổi góc phải "VinFast AI". Có thể dùng FAQ tĩnh hoặc gọi LLM 
 
 Dữ liệu chia làm hai nhóm, đọc ở hai nơi khác nhau (lý do ở §6.1). Tên bảng và cột dưới đây viết dạng logic; trong Python và DB dùng snake_case.
 
-- **Danh mục**: xe, phiên bản, màu, pin, tỉnh/phường, địa điểm, biểu phí, gói vay. Nguồn gốc là file JSON trong repo (`data/catalog/*.json`); Next.js đọc thẳng từ đó lúc build. Seed của API chép sang DB để các bảng giao dịch có khoá ngoại và để admin join được.
+- **Danh mục**: xe, phiên bản, màu, pin, tỉnh/phường, địa điểm, biểu phí, gói vay. Nguồn chuẩn là PostgreSQL, admin sửa qua `/admin` (F-50). `data/catalog/*.json` là dữ liệu ban đầu để seed DB mới, và là dữ liệu dự phòng khi Next.js build mà chưa có API. Tỉnh/thành, thông số so sánh (`car-specs.json`) và cây dịch vụ (`services.json`) không sửa qua admin, vẫn đọc từ JSON.
 - **Giao dịch**: người dùng, đơn đặt cọc, lịch hẹn, yêu cầu hỗ trợ, lead, đăng ký nhận tin. Chỉ nằm trong PostgreSQL.
 
 Khoá chính dùng UUID v4, trừ những chỗ ghi khác. Mọi bảng giao dịch có `createdAt`; bảng có sửa thì thêm `updatedAt`.
 
 ```
-# Danh mục (seed từ repo, upsert theo slug/code mỗi lần deploy)
+# Danh mục (seed từ repo lần đầu; sau đó admin sửa trong DB)
 VehicleModel(id, slug UNIQUE, type[car|scooter|bus], segment, group[personal|service|ice|premium|mid|basic],
              name, seats, tagline, basePrice, rangeKm, powerKw, warranty, depositAmount,
              modelUrl?, brochureUrl?, specs JSON, faq JSON, i18n JSON, order, active bool)
@@ -344,8 +348,13 @@ Trình duyệt ──HTTPS──▶ Caddy ($DOMAIN)
 
 - **Trình duyệt** gọi thẳng `/api/v1/*` (cùng origin) cho mọi thao tác ghi: đăng nhập, đặt cọc, đặt lịch, gửi form.
 - **Next.js trên server** gọi API qua `API_INTERNAL_URL` để lấy dữ liệu của người dùng khi render trang tài khoản, kết quả thanh toán…, có chuyển tiếp header `Cookie`. Next.js không kết nối DB.
-- **Danh mục** (xe, phiên bản, màu, pin, tỉnh, địa điểm, phí, vay) là file JSON trong `data/catalog/*.json` ở gốc repo. Next.js import lúc build để prerender trang công khai: lúc build không có DB hay API, nên trang công khai không được gọi API. FastAPI dùng chính các file đó để seed DB và tính giá. Hai bên luôn dùng chung một nguồn dữ liệu.
-- `src/data/{home,listing}.ts` hiện có sẽ chuyển dần sang `data/catalog`, rồi đọc qua `src/lib/catalog`.
+- **Danh mục** (xe, phiên bản, màu, pin, địa điểm, phí, vay) nằm trong DB, admin sửa được. Trang công khai vẫn prerender tĩnh:
+  - `src/lib/catalog` lấy `GET /api/v1/catalog` trong hàm `"use cache"` gắn tag `catalog` (`cacheLife("hours")`).
+  - Admin lưu xong thì trình duyệt gọi `POST /api/revalidate` (route của Next.js). Route này hỏi `GET /api/v1/me` bằng cookie của người gọi, chỉ role admin mới được, rồi `revalidateTag("catalog", { expire: 0 })`. Vài giây sau trang công khai có dữ liệu mới.
+  - Lúc `next build` không có API (CI, Docker): dùng `data/catalog/*.json` làm dữ liệu dự phòng với `revalidate` 60 giây, nên sau khi deploy trang tự lấy lại dữ liệu từ API.
+  - `proxy.ts` lấy danh sách slug ô tô từ API (nhớ 60 giây) để xe admin thêm mới không bị 404.
+  - Giá "từ" ở trang chủ, `/o-to`, `/xe-may-dien` lấy theo `basePrice` trong danh mục; xe bị ẩn thì không hiện; xe admin thêm mới được nối vào cuối lưới. Menu header vẫn dùng giá tĩnh trong `src/config/navigation.ts`.
+  - Nhiều container Next.js thì mỗi container có cache riêng: cần cache handler dùng chung (hiện chỉ chạy 1 container).
 
 Cấu trúc `backend/`:
 
@@ -454,30 +463,35 @@ Quy tắc giữa các lớp:
 
 Tiền tố chung `/api/v1`. Auth: `—` công khai, `user` cần đăng nhập, `admin` cần quyền admin.
 
-| Method | Path                                              | Auth  | Mô tả                                                                           | Spec             |
-| ------ | ------------------------------------------------- | ----- | ------------------------------------------------------------------------------- | ---------------- |
-| GET    | `/health`                                         | —     | `{ status, db }`; DB không trả lời trong 2 giây thì 503                         | Deploy           |
-| POST   | `/auth/register` · `/auth/login` · `/auth/logout` | —     | Đăng ký, đăng nhập (đặt cookie), đăng xuất                                      | F-03             |
-| POST   | `/auth/forgot-password` · `/auth/reset-password`  | —     | Quên, đặt lại mật khẩu                                                          | F-03             |
-| POST   | `/auth/change-password`                           | user  | Đổi mật khẩu                                                                    | F-03, F-42       |
-| GET    | `/me` · PATCH `/me`                               | user  | Thông tin cá nhân, cập nhật                                                     | F-42             |
-| PUT    | `/me/newsletter`                                  | user  | `{ subscribed, reason?, reasonText? }` (`reason`: 4 lý do hoặc `other`)         | F-42             |
-| GET    | `/me/vehicles`                                    | user  | Xe của tôi (đơn `paid`) + lịch bảo dưỡng tiếp theo                              | F-40             |
-| POST   | `/vouchers/validate`                              | user  | Lựa chọn xe + `code` → `{ code, discount, price }` (chỉ xem trước)              | F-20             |
-| POST   | `/orders/quote`                                   | —     | Tính giá theo lựa chọn (trả `priceBreakdown`), để kiểm tra số hiển thị ở bước 1 | F-20             |
-| POST   | `/orders`                                         | user  | Tạo đơn `pending`, trả `{ code }`                                               | F-20             |
-| GET    | `/orders` · `/orders/{code}`                      | user  | Lịch sử, chi tiết (của chính mình)                                              | F-41, F-20       |
-| POST   | `/orders/{code}/mock-payment`                     | user  | `{ outcome: "success" \| "failure" }` → đơn với trạng thái mới                  | F-20             |
-| POST   | `/orders/{code}/retry`                            | user  | Đơn `failed` quay về `pending`                                                  | F-20             |
-| POST   | `/bookings`                                       | —     | Lái thử / dịch vụ (`kind`); có cookie hợp lệ thì gắn `userId`                   | F-21, F-22       |
-| GET    | `/bookings`                                       | user  | Lịch của tôi                                                                    | F-41             |
-| POST   | `/support-tickets` (multipart) · GET              | user  | Tạo, xem danh sách ticket                                                       | F-43             |
-| GET    | `/support-tickets/{id}/attachment`                | user  | Tải file đính kèm (chủ ticket hoặc admin)                                       | F-43             |
-| POST   | `/leads` · `/contact` · `/newsletter`             | —     | Lead, liên hệ, đăng ký nhận tin                                                 | F-04, F-44, F-02 |
-| GET    | `/locations?type=&province=&ward=&q=&bbox=`       | —     | Showroom, trạm sạc, xưởng (`Cache-Control: public, max-age=3600`)               | F-23             |
-| GET    | `/admin/{orders\|bookings\|tickets\|leads}`       | admin | Danh sách có phân trang (`?page=&status=`)                                      | F-50             |
-| PATCH  | `/admin/{orders\|bookings\|tickets}/{id}`         | admin | Đổi trạng thái                                                                  | F-50             |
-| GET    | `/admin/export/{table}.csv`                       | admin | Xuất CSV                                                                        | F-50             |
+| Method  | Path                                                     | Auth  | Mô tả                                                                           | Spec             |
+| ------- | -------------------------------------------------------- | ----- | ------------------------------------------------------------------------------- | ---------------- |
+| GET     | `/health`                                                | —     | `{ status, db }`; DB không trả lời trong 2 giây thì 503                         | Deploy           |
+| POST    | `/auth/register` · `/auth/login` · `/auth/logout`        | —     | Đăng ký, đăng nhập (đặt cookie), đăng xuất                                      | F-03             |
+| POST    | `/auth/forgot-password` · `/auth/reset-password`         | —     | Quên, đặt lại mật khẩu                                                          | F-03             |
+| POST    | `/auth/change-password`                                  | user  | Đổi mật khẩu                                                                    | F-03, F-42       |
+| GET     | `/me` · PATCH `/me`                                      | user  | Thông tin cá nhân, cập nhật                                                     | F-42             |
+| PUT     | `/me/newsletter`                                         | user  | `{ subscribed, reason?, reasonText? }` (`reason`: 4 lý do hoặc `other`)         | F-42             |
+| GET     | `/me/vehicles`                                           | user  | Xe của tôi (đơn `paid`) + lịch bảo dưỡng tiếp theo                              | F-40             |
+| POST    | `/vouchers/validate`                                     | user  | Lựa chọn xe + `code` → `{ code, discount, price }` (chỉ xem trước)              | F-20             |
+| POST    | `/orders/quote`                                          | —     | Tính giá theo lựa chọn (trả `priceBreakdown`), để kiểm tra số hiển thị ở bước 1 | F-20             |
+| POST    | `/orders`                                                | user  | Tạo đơn `pending`, trả `{ code }`                                               | F-20             |
+| GET     | `/orders` · `/orders/{code}`                             | user  | Lịch sử, chi tiết (của chính mình)                                              | F-41, F-20       |
+| POST    | `/orders/{code}/mock-payment`                            | user  | `{ outcome: "success" \| "failure" }` → đơn với trạng thái mới                  | F-20             |
+| POST    | `/orders/{code}/retry`                                   | user  | Đơn `failed` quay về `pending`                                                  | F-20             |
+| POST    | `/bookings`                                              | —     | Lái thử / dịch vụ (`kind`); có cookie hợp lệ thì gắn `userId`                   | F-21, F-22       |
+| GET     | `/bookings`                                              | user  | Lịch của tôi                                                                    | F-41             |
+| POST    | `/support-tickets` (multipart) · GET                     | user  | Tạo, xem danh sách ticket                                                       | F-43             |
+| GET     | `/support-tickets/{id}/attachment`                       | user  | Tải file đính kèm (chủ ticket hoặc admin)                                       | F-43             |
+| POST    | `/leads` · `/contact` · `/newsletter`                    | —     | Lead, liên hệ, đăng ký nhận tin                                                 | F-04, F-44, F-02 |
+| GET     | `/locations?type=&province=&ward=&q=&bbox=`              | —     | Showroom, trạm sạc, xưởng (`Cache-Control: public, max-age=3600`)               | F-23             |
+| GET     | `/catalog`                                               | —     | Danh mục cho Next.js: xe đang bán, địa điểm, biểu phí, gói vay (`no-store`)     | §6.1             |
+| GET     | `/admin/stats`                                           | admin | Số đơn, lịch hẹn, ticket theo trạng thái; số lead                               | F-50             |
+| GET     | `/admin/{orders\|bookings\|tickets\|leads}`              | admin | Danh sách có phân trang (`?page=&status=&q=`, bookings/leads thêm `kind`)       | F-50             |
+| PATCH   | `/admin/{orders\|bookings\|tickets}/{id}`                | admin | Đổi trạng thái                                                                  | F-50             |
+| GET     | `/admin/export/{table}.csv`                              | admin | Xuất CSV                                                                        | F-50             |
+| CRUD    | `/admin/vehicles[/{slug}]`                               | admin | Xe kèm phiên bản, màu, pin (PUT thay cả xe); 409 `inUse` nếu đơn còn dùng       | F-50             |
+| CRUD    | `/admin/locations[/{slug}]` · `/admin/vouchers[/{code}]` | admin | Địa điểm (có phân trang, lọc), voucher                                          | F-50             |
+| GET/PUT | `/admin/settings/{fees\|loans}`                          | admin | Biểu phí lăn bánh, gói vay (tài liệu JSON, kiểm tra cấu trúc)                   | F-50             |
 
 `/api/health` của Next.js giữ nguyên để `deploy.sh` kiểm tra container app. API có health riêng ở `/api/v1/health`.
 
@@ -539,8 +553,8 @@ Tiền tố chung `/api/v1`. Auth: `—` công khai, `user` cần đăng nhập,
 ### 6.10 Migration, seed và triển khai
 
 - Migration bằng **Alembic** trong `backend/alembic/versions`, commit cùng code. Tạo bằng `uv run alembic revision --autogenerate -m "<tên>"`, đọc lại file sinh ra trước khi commit.
-- **Seed** (`uv run python -m app.seed`) chạy lại bao nhiêu lần cũng ra cùng kết quả (upsert):
-  - danh mục từ `data/catalog/*.json`;
+- **Seed** (`uv run python -m app.seed`) chạy lại bao nhiêu lần cũng ra cùng kết quả:
+  - danh mục từ `data/catalog/*.json`: chỉ đồng bộ toàn bộ khi bảng `catalog_settings` còn trống (DB mới, hoặc DB có từ trước khi có admin) hoặc khi chạy `--reset-catalog`. Các lần deploy sau seed không ghi đè bản admin đã sửa. Muốn đưa thay đổi trong JSON lên DB đã chạy thì sửa qua `/admin`, hoặc chạy `python -m app.seed --reset-catalog` (ghi đè mọi chỉnh sửa của admin);
   - voucher demo: `VFDEMO5` giảm 5%, tối đa 20.000.000đ; `INTERN10M` giảm 10.000.000đ;
   - 2 tài khoản: `demo@example.com` và `admin@example.com`. Mật khẩu lấy từ biến môi trường `SEED_DEMO_PASSWORD` và `SEED_ADMIN_PASSWORD`; thiếu biến thì không tạo tài khoản.
 - **Docker:** `backend/Dockerfile` dựa trên `python:3.12-slim` với uv, cài theo `uv.lock`, chép `app/`, `alembic/` và `data/catalog/` (build context là gốc repo). Chạy bằng user không phải root.

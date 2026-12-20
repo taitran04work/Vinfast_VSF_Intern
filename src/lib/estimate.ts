@@ -1,7 +1,7 @@
 /**
  * Công thức dự toán lăn bánh (F-25) và trả góp (F-26). Hàm thuần, không import gì để chạy được cả
- * trong trình duyệt lẫn test bằng Node (`npm test`). Biểu phí và gói vay đọc từ
- * data/catalog/fees.json, data/catalog/loans.json qua src/lib/catalog.
+ * trong trình duyệt lẫn test bằng Node (`npm test`). Biểu phí và gói vay lấy qua src/lib/catalog
+ * (DB, admin sửa được; JSON là dữ liệu dự phòng).
  */
 
 export type Area = "areaI" | "areaII" | "areaIII";

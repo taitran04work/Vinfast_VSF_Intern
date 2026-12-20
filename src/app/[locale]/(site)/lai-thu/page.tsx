@@ -1,4 +1,4 @@
-import { Suspense, use } from "react";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { TestDriveForm } from "@/components/booking/test-drive-form";
@@ -14,11 +14,15 @@ export async function generateMetadata({
 }
 
 /** Đăng ký lái thử (F-21). Form đọc `?model=` ở client nên nằm trong Suspense. */
-export default function Page({ params }: PageProps<"/[locale]/lai-thu">) {
-  const locale = use(params).locale as AppLocale;
+export default async function Page({ params }: PageProps<"/[locale]/lai-thu">) {
+  const locale = (await params).locale as AppLocale;
   setRequestLocale(locale);
-  const t = use(getTranslations({ locale, namespace: "Booking.testDrive" }));
-  const models = [...getModels({ type: "car" }), ...getModels({ type: "scooter" })].map((m) => ({
+  const t = await getTranslations({ locale, namespace: "Booking.testDrive" });
+  const vehicles = [
+    ...(await getModels({ type: "car" })),
+    ...(await getModels({ type: "scooter" })),
+  ];
+  const models = vehicles.map((m) => ({
     slug: m.slug,
     name: m.name,
   }));

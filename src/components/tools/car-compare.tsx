@@ -7,7 +7,7 @@ import { Check, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
-import type { CarSpecs, CatalogVehicle, SpecRowDef, SpecValue } from "@/lib/catalog";
+import type { CarSpecs, CatalogVehicle, SpecRowDef, SpecValue } from "@/lib/catalog/types";
 import { formatNumber, formatVnd } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type messages from "../../../messages/vi.json";

@@ -1,4 +1,3 @@
-import { use } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LocationFinder } from "@/components/locations/location-finder";
@@ -15,20 +14,20 @@ export async function generateMetadata({
 }
 
 /**
- * Tìm showroom & trạm sạc (F-23). Danh mục địa điểm đọc lúc build từ data/catalog (cùng nguồn API
- * `GET /locations` seed vào DB), nên trang prerender tĩnh và lọc ngay trên trình duyệt, không chờ mạng.
+ * Tìm showroom & trạm sạc (F-23). Địa điểm lấy qua src/lib/catalog (cache theo tag, admin sửa thì làm mới),
+ * nên trang vẫn prerender tĩnh và lọc ngay trên trình duyệt, không chờ mạng.
  */
-export default function Page({ params }: PageProps<"/[locale]/showroom-tram-sac">) {
-  const locale = use(params).locale as AppLocale;
+export default async function Page({ params }: PageProps<"/[locale]/showroom-tram-sac">) {
+  const locale = (await params).locale as AppLocale;
   setRequestLocale(locale);
-  const t = use(getTranslations({ locale, namespace: "Locations" }));
+  const t = await getTranslations({ locale, namespace: "Locations" });
   const provinces = getProvinces();
   // Sắp theo thứ tự tỉnh trong danh mục rồi theo thứ tự loại ở bộ lọc
   const provinceOrder = new Map(provinces.map((p, i) => [p.code, i]));
   const typeOrder = new Map(LOCATION_TYPES.map((type, i) => [type, i]));
   const rank = (l: CatalogLocation) =>
     (provinceOrder.get(l.provinceCode) ?? 99) * 100 + (typeOrder.get(l.type) ?? 0);
-  const sorted = [...getLocations()].sort(
+  const sorted = [...(await getLocations())].sort(
     (a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "vi", { numeric: true }),
   );
   const locations: MapLocation[] = sorted.map((l) => ({

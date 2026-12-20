@@ -2,7 +2,7 @@
  * Nội dung trang chi tiết ô tô (SPEC F-12, T-14) cho các xe có đủ dữ liệu.
  * Lấy từ trang xe vinfastauto.com ngày 2026-12-20 (/dat-coc-xe-dien-vf3, /dat-coc-xe-vf9): khẩu hiệu,
  * chỉ số theo phiên bản, thông số, khối Diện mạo / Ngoại thất / Nội thất, câu hỏi thường gặp, brochure.
- * Bản tiếng Anh do nhóm dịch. Giá, phiên bản, màu lấy từ data/catalog/vehicles.json (dùng chung với API).
+ * Bản tiếng Anh do nhóm dịch. Giá, phiên bản, màu lấy từ catalog (DB qua src/lib/catalog, JSON dự phòng).
  * Xe không có ở đây vẫn có trang, dựng từ catalog (xem components/car-detail/car-detail-page.tsx).
  */
 

@@ -4,7 +4,7 @@ import { useId } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Field } from "@/components/ui/field";
 import { NativeSelect } from "@/components/ui/input";
-import type { CatalogVehicle } from "@/lib/catalog";
+import type { CatalogVehicle } from "@/lib/catalog/types";
 import { formatVnd } from "@/lib/format";
 
 export type Battery = "included" | "rental";

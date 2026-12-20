@@ -23,7 +23,7 @@ def test_repo_catalog_is_valid():
 
 def test_catalog_rejects_broken_reference(tmp_path):
     src = get_settings().catalog_dir
-    for name in ("vehicles", "provinces", "locations"):
+    for name in ("vehicles", "provinces", "locations", "fees", "loans"):
         (tmp_path / f"{name}.json").write_text(
             (src / f"{name}.json").read_text(encoding="utf-8"), encoding="utf-8"
         )

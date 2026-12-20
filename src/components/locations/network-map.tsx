@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -24,9 +24,9 @@ const GROUPS: {
  * Mạng lưới toàn quốc ở trang giới thiệu: số liệu theo nhóm, bản đồ thu gọn và nút sang trang tìm
  * kiếm đầy đủ. Dùng trong MDX qua `<NetworkMap />` (đăng ký ở src/mdx-components.tsx).
  */
-export function NetworkMap() {
-  const t = useTranslations("Locations.network");
-  const all = getLocations();
+export async function NetworkMap() {
+  const t = await getTranslations("Locations.network");
+  const all = await getLocations();
   const locations: MapLocation[] = all.map((l) => ({
     slug: l.slug,
     type: l.type,

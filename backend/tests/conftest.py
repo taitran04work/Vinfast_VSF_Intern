@@ -70,7 +70,7 @@ def db_available() -> bool:
     from app.seed import seed_catalog, seed_vouchers
 
     with db.SessionLocal.begin() as session:
-        seed_catalog(session, load_catalog())
+        seed_catalog(session, load_catalog(), reset=True)
         seed_vouchers(session)
     return True
 

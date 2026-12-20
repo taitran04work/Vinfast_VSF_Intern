@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { MAIN_CONTENT_ID, SkipLink } from "@/components/layout/skip-link";
 import type { AppLocale } from "@/i18n/routing";
 
-/** Khung chung của site công khai: skip link + banner thực tập + header + footer. Admin sau này đứng ngoài nhóm này. */
+/** Khung chung: skip link + banner thực tập + header + footer (cả trang /admin dùng chung để có modal đăng nhập). */
 export default function SiteLayout({ children, params }: LayoutProps<"/[locale]">) {
   // Layout render độc lập với layout cha, nên phải báo locale lại thì mới render tĩnh được
   setRequestLocale(use(params).locale as AppLocale);

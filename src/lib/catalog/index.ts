@@ -1,9 +1,15 @@
 /**
- * Danh mục dùng chung với API (SPEC §6.1): data/catalog/*.json. Next.js đọc lúc build để prerender trang
- * công khai, không gọi API hay DB. API seed cùng các file này vào PostgreSQL và tính giá từ đó.
+ * Đọc danh mục cho Server Component (SPEC §6.1). Chỉ dùng ở server; client import kiểu từ `./types`.
  *
- * Sửa dữ liệu xe/tỉnh/địa điểm: sửa JSON, rồi chạy lại seed của API (`uv run python -m app.seed`).
+ * Nguồn chuẩn là DB của API, admin sửa qua /admin (F-50):
+ * - Xe, địa điểm, biểu phí, gói vay lấy từ `GET /api/v1/catalog` trong hàm "use cache" gắn tag `catalog`.
+ *   Admin lưu xong thì gọi /api/revalidate, Next.js làm mới tag; lần xem tiếp theo có dữ liệu mới.
+ * - Không gọi được API (lúc `next build` không có API, hoặc API đang lỗi): dùng data/catalog/*.json làm dữ liệu
+ *   dự phòng và chỉ giữ 1 phút, nên sau khi deploy trang tự lấy lại dữ liệu từ API.
+ * - Tỉnh/thành, thông số so sánh, cây dịch vụ admin không sửa: vẫn đọc thẳng từ JSON.
  */
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 import type { FeeConfig, LoanConfig } from "@/lib/estimate";
 import carSpecsFile from "../../../data/catalog/car-specs.json";
 import feesFile from "../../../data/catalog/fees.json";
@@ -12,149 +18,136 @@ import locationsFile from "../../../data/catalog/locations.json";
 import provincesFile from "../../../data/catalog/provinces.json";
 import servicesFile from "../../../data/catalog/services.json";
 import vehiclesFile from "../../../data/catalog/vehicles.json";
+import type {
+  CarSpecs,
+  CatalogLocation,
+  CatalogVehicle,
+  LocationType,
+  Province,
+  ServiceGroup,
+  VehicleGroup,
+  VehicleType,
+} from "./types";
 
-export type VehicleType = "car" | "scooter" | "bus";
-export type VehicleGroup = "personal" | "service" | "ice" | "premium" | "mid" | "basic";
+export * from "./types";
 
-export type CatalogVariant = { slug: string; name: string; price: number };
-export type CatalogColor = {
-  slug: string;
-  name: string;
-  hex: string;
-  tier: "basic" | "premium";
-  surcharge: number;
-  type: "exterior" | "interior";
-};
-export type CatalogBattery = { kind: "included" | "rental"; priceDelta: number };
+/** Tag cache của danh mục; /api/revalidate làm mới tag này */
+export const CATALOG_TAG = "catalog";
 
-export type CatalogVehicle = {
-  slug: string;
-  name: string;
-  type: VehicleType;
-  group: VehicleGroup;
-  segment: string | null;
-  seats: number;
-  seatsLabel: string | null;
-  rangeKm: number | null;
-  rangeStandard: string | null;
-  basePrice: number;
-  depositAmount: number;
-  image: string | null;
-  order: number;
-  active: boolean;
-  variants: CatalogVariant[];
-  colors: CatalogColor[];
-  batteryOptions: CatalogBattery[];
-  specs?: Record<string, number | string | null>;
+type CatalogData = {
+  vehicles: CatalogVehicle[];
+  locations: CatalogLocation[];
+  fees: FeeConfig;
+  loans: LoanConfig;
 };
 
-export type Province = { code: string; name: string; lat: number; lng: number };
+const apiUrl = () => `${process.env.API_INTERNAL_URL ?? "http://localhost:8000"}/api/v1/catalog`;
 
-export type LocationType =
-  | "showroom_car"
-  | "showroom_scooter"
-  | "service_car"
-  | "service_car_partner"
-  | "service_bus"
-  | "service_gsm"
-  | "service_scooter"
-  | "charging_car"
-  | "charging_scooter"
-  | "battery_swap";
-
-export type CatalogLocation = {
-  slug: string;
-  type: LocationType;
-  name: string;
-  address: string;
-  provinceCode: string;
-  wardCode?: string | null;
-  lat: number;
-  lng: number;
-  phone: string | null;
-  openHours: string | null;
+const FALLBACK: CatalogData = {
+  vehicles: vehiclesFile.items as CatalogVehicle[],
+  locations: locationsFile.items as CatalogLocation[],
+  fees: feesFile as unknown as FeeConfig,
+  loans: loansFile as unknown as LoanConfig,
 };
 
-const vehicles = (vehiclesFile.items as CatalogVehicle[])
-  .filter((v) => v.active)
-  .sort((a, b) => a.order - b.order);
-const provinces = provincesFile.items as Province[];
-const locations = locationsFile.items as CatalogLocation[];
+async function loadCatalog(): Promise<CatalogData> {
+  "use cache";
+  cacheTag(CATALOG_TAG);
+  try {
+    const res = await fetch(apiUrl(), { signal: AbortSignal.timeout(3000) });
+    if (!res.ok) throw new Error(`GET /catalog ${res.status}`);
+    const data = (await res.json()) as Partial<CatalogData>;
+    if (!Array.isArray(data.vehicles) || !Array.isArray(data.locations)) {
+      throw new Error("GET /catalog: dữ liệu không đúng dạng");
+    }
+    // Admin sửa thì tag được làm mới ngay; sửa thẳng trong DB thì chậm nhất 1 giờ
+    cacheLife("hours");
+    return {
+      vehicles: data.vehicles,
+      locations: data.locations,
+      fees: data.fees ?? FALLBACK.fees,
+      loans: data.loans ?? FALLBACK.loans,
+    };
+  } catch {
+    cacheLife({ stale: 300, revalidate: 60, expire: 86_400 });
+    return FALLBACK;
+  }
+}
 
-export function getModels(filter: { type?: VehicleType; group?: VehicleGroup } = {}) {
-  return vehicles.filter(
+async function activeVehicles(): Promise<CatalogVehicle[]> {
+  const { vehicles } = await loadCatalog();
+  return vehicles.filter((v) => v.active).sort((a, b) => a.order - b.order);
+}
+
+export async function getModels(
+  filter: { type?: VehicleType; group?: VehicleGroup } = {},
+): Promise<CatalogVehicle[]> {
+  return (await activeVehicles()).filter(
     (v) => (!filter.type || v.type === filter.type) && (!filter.group || v.group === filter.group),
   );
 }
 
-export function getModel(slug: string): CatalogVehicle | undefined {
-  return vehicles.find((v) => v.slug === slug);
+export async function getModel(slug: string): Promise<CatalogVehicle | undefined> {
+  return (await activeVehicles()).find((v) => v.slug === slug);
 }
 
-export function getProvinces(): Province[] {
-  return provinces;
-}
-
-export function getLocations(
+export async function getLocations(
   filter: { type?: LocationType | LocationType[]; province?: string } = {},
-): CatalogLocation[] {
+): Promise<CatalogLocation[]> {
   const types = filter.type ? new Set([filter.type].flat()) : null;
-  return locations.filter(
+  return (await loadCatalog()).locations.filter(
     (l) =>
       (!types || types.has(l.type)) && (!filter.province || l.provinceCode === filter.province),
   );
 }
 
-/**
- * Giá xem trước ở bước 1 đặt cọc (SPEC §6.8): cùng công thức với API (services/pricing.py).
- * Chỉ để hiển thị; số tiền trong đơn luôn do API tính lại.
- */
-export function previewPrice(
-  model: CatalogVehicle,
-  sel: { variant: string; exterior: string; battery?: "included" | "rental" },
-): number | null {
-  const variant = model.variants.find((v) => v.slug === sel.variant);
-  const color = model.colors.find((c) => c.type === "exterior" && c.slug === sel.exterior);
-  if (!variant || !color) return null;
-  const battery = model.batteryOptions.find((b) => b.kind === (sel.battery ?? "included"));
-  return variant.price + color.surcharge + (battery?.priceDelta ?? 0);
+/** Biểu phí lăn bánh (F-25) */
+export async function getFeeConfig(): Promise<FeeConfig> {
+  return (await loadCatalog()).fees;
 }
 
-export type LocalizedName = { vi: string; en: string };
-export type ServiceItem = { code: string; name: LocalizedName };
-export type ServiceGroup = {
-  code: string;
-  name: LocalizedName;
-  children: { code: string; name: LocalizedName; items: ServiceItem[] }[];
-};
+/** Gói vay (F-26) */
+export async function getLoanConfig(): Promise<LoanConfig> {
+  return (await loadCatalog()).loans;
+}
+
+// --- Không sửa qua admin: đọc thẳng từ JSON ---
+
+const provinces = provincesFile.items as Province[];
+
+export function getProvinces(): Province[] {
+  return provinces;
+}
 
 /** Khung giờ đặt lịch và cây dịch vụ (F-21, F-22). API kiểm tra lại mã gửi lên từ cùng file. */
 export function getBookingConfig(): { timeslots: string[]; groups: ServiceGroup[] } {
   return { timeslots: servicesFile.timeslots, groups: servicesFile.groups };
 }
 
-/** Biểu phí lăn bánh (F-25) và gói vay (F-26): file danh mục cho công cụ dự toán chạy ở client */
-export function getFeeConfig(): FeeConfig {
-  return feesFile as FeeConfig;
-}
-
-export function getLoanConfig(): LoanConfig {
-  return loansFile as LoanConfig;
-}
-
-export type SpecValue = string | number | boolean;
-export type SpecRowDef = {
-  key: string;
-  kind: "price" | "range" | "number" | "text" | "enum" | "bool";
-  unit?: string;
-};
-export type CarSpecs = {
-  groups: { key: string; rows: SpecRowDef[] }[];
-  /** slug xe -> { all, <phiên bản> } -> dòng -> giá trị */
-  models: Record<string, Record<string, Record<string, SpecValue>>>;
-};
-
 /** Thông số so sánh ô tô (F-24) */
 export function getCarSpecs(): CarSpecs {
   return carSpecsFile as CarSpecs;
+}
+
+/**
+ * Áp giá và trạng thái đang bán từ danh mục lên danh sách xe tĩnh (trang chủ, /o-to, /xe-may-dien): giá lấy
+ * `basePrice`, xe bị ẩn thì bỏ. Xe admin thêm mới (chưa có trong danh sách tĩnh) được nối vào cuối.
+ */
+export async function withCatalog<T extends { price: number }>(
+  items: T[],
+  slugOf: (item: T) => string,
+  extra?: { type: VehicleType; make: (v: CatalogVehicle) => T },
+): Promise<T[]> {
+  const vehicles = await activeVehicles();
+  const bySlug = new Map(vehicles.map((v) => [v.slug, v]));
+  const merged = items.flatMap((item) => {
+    const v = bySlug.get(slugOf(item));
+    return v ? [{ ...item, price: v.basePrice }] : [];
+  });
+  if (!extra) return merged;
+  const known = new Set(items.map(slugOf));
+  return [
+    ...merged,
+    ...vehicles.filter((v) => v.type === extra.type && !known.has(v.slug)).map(extra.make),
+  ];
 }

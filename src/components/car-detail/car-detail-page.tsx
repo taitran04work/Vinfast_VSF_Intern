@@ -14,7 +14,7 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { rangeNote, type CarDetail, type Localized } from "@/data/car-details";
 import { carCatalog, listingImages } from "@/data/listing";
-import type { CatalogVehicle } from "@/lib/catalog";
+import type { CatalogVehicle } from "@/lib/catalog/types";
 import { formatVnd, shortPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { ColorConfigurator } from "./color-configurator";

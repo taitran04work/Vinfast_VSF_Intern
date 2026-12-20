@@ -1,4 +1,4 @@
-import { Suspense, use } from "react";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LoanEstimator, LoanEstimatorFromParams } from "@/components/tools/loan-estimator";
@@ -14,17 +14,17 @@ export async function generateMetadata({
 }
 
 /**
- * Dự toán trả góp (F-26). Gói vay đọc lúc build từ data/catalog/loans.json. `?model=&variant=` chỉ
+ * Dự toán trả góp (F-26). Gói vay lấy từ danh mục (admin sửa được, cache theo tag). `?model=&variant=` chỉ
  * đọc được ở trình duyệt, nên phần đọc tham số nằm trong Suspense; fallback là công cụ với lựa chọn
  * mặc định để HTML tĩnh vẫn dùng được ngay.
  */
-export default function Page({ params }: PageProps<"/[locale]/du-toan/tra-gop">) {
-  const locale = use(params).locale as AppLocale;
+export default async function Page({ params }: PageProps<"/[locale]/du-toan/tra-gop">) {
+  const locale = (await params).locale as AppLocale;
   setRequestLocale(locale);
-  const t = use(getTranslations({ locale, namespace: "Tools.loan" }));
+  const t = await getTranslations({ locale, namespace: "Tools.loan" });
   const props = {
-    models: [...getModels({ type: "car" }), ...getModels({ type: "scooter" })],
-    loans: getLoanConfig(),
+    models: [...(await getModels({ type: "car" })), ...(await getModels({ type: "scooter" }))],
+    loans: await getLoanConfig(),
   };
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:py-10">

@@ -1,40 +1,31 @@
 """Seed dữ liệu (SPEC §6.10): `uv run python -m app.seed`.
 
-Chạy lại bao nhiêu lần cũng được (upsert):
-- danh mục từ data/catalog/*.json (id sinh ổn định từ slug, nên khoá ngoại của đơn cũ vẫn đúng);
-- voucher demo;
+Chạy lại bao nhiêu lần cũng được:
+- danh mục từ data/catalog/*.json: chỉ đồng bộ toàn bộ ở lần đầu (catalog_settings còn trống) hoặc khi chạy
+  `python -m app.seed --reset-catalog`. Sau đó DB là nguồn chuẩn, admin sửa qua /admin/* (F-50); seed không
+  ghi đè. Id sinh ổn định từ slug nên khoá ngoại của đơn cũ vẫn đúng;
+- voucher demo (upsert cấu hình, giữ used_count);
 - tài khoản demo/admin nếu có SEED_DEMO_PASSWORD / SEED_ADMIN_PASSWORD.
 
-Bản ghi danh mục bị xoá khỏi JSON: xe bị đặt active=false (đơn cũ còn tham chiếu); địa điểm bị xoá khỏi DB
-trừ khi đơn, lịch hẹn hoặc yêu cầu hỗ trợ còn tham chiếu (vd. thay trạm sạc minh hoạ bằng dữ liệu OSM).
+Khi đồng bộ toàn bộ: xe không còn trong JSON bị đặt active=false (đơn cũ còn tham chiếu); địa điểm không còn
+trong JSON bị xoá trừ khi đơn, lịch hẹn hoặc yêu cầu hỗ trợ còn tham chiếu.
 """
 
 import logging
+import sys
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import delete, exists, update
+from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.catalog import Catalog, load_catalog
 from app.config import get_settings
 from app.db import SessionLocal
-from app.models import (
-    BatteryOption,
-    Booking,
-    Color,
-    Location,
-    Order,
-    Province,
-    SupportTicket,
-    User,
-    Variant,
-    VehicleModel,
-    Voucher,
-    catalog_id,
-)
+from app.models import CatalogSetting, Location, Province, User, VehicleModel, Voucher
 from app.security import hash_password
+from app.services.catalog import delete_unused_locations, location_row, upsert, write_vehicles
 
 log = logging.getLogger("app.seed")
 
@@ -64,106 +55,50 @@ DEMO_VOUCHERS: list[dict[str, Any]] = [
 ]
 
 
-def _upsert(session: Session, model: type, rows: list[dict[str, Any]], key: list[str]) -> None:
-    if not rows:
-        return
-    stmt = insert(model).values(rows)
-    updates = {c: stmt.excluded[c] for c in rows[0] if c not in key}
-    session.execute(stmt.on_conflict_do_update(index_elements=key, set_=updates))
+def seed_catalog(session: Session, cat: Catalog, *, reset: bool = False) -> bool:
+    """Ghi danh mục từ JSON. Trả True nếu đã đồng bộ toàn bộ.
 
-
-def seed_catalog(session: Session, cat: Catalog) -> None:
-    _upsert(
+    DB là nguồn chuẩn sau lần đồng bộ đầu (admin sửa qua /admin/*). Chỉ đồng bộ toàn bộ khi `reset` hoặc khi
+    bảng catalog_settings còn trống (DB mới, hoặc DB cũ từ trước khi có admin). Các lần sau chỉ thêm biểu phí /
+    gói vay nếu còn thiếu, không đụng bản admin đã sửa.
+    """
+    full = reset or session.scalar(select(func.count()).select_from(CatalogSetting)) == 0
+    upsert(
         session,
         Province,
         [p.model_dump(include={"code", "name", "lat", "lng"}) for p in cat.provinces],
         ["code"],
     )
 
-    models, variants, colors, batteries = [], [], [], []
-    for v in cat.vehicles:
-        mid = catalog_id("model", v.slug)
-        specs = dict(v.specs)
-        specs.update(
-            {k: val for k, val in (("seatsLabel", v.seats_label), ("rangeStandard", v.range_standard)) if val}
+    settings = [
+        {"key": "fees", "data": cat.fees.model_dump()},
+        {"key": "loans", "data": cat.loans.model_dump()},
+    ]
+    if full:
+        upsert(session, CatalogSetting, settings, ["key"])
+    else:
+        session.execute(
+            insert(CatalogSetting).values(settings).on_conflict_do_nothing(index_elements=["key"])
         )
-        models.append(
-            {
-                "id": mid,
-                "slug": v.slug,
-                "name": v.name,
-                "type": v.type,
-                "group": v.group,
-                "segment": v.segment,
-                "seats": v.seats,
-                "range_km": v.range_km,
-                "base_price": v.base_price,
-                "deposit_amount": v.deposit_amount,
-                "image": v.image,
-                "specs": specs,
-                "order": v.order,
-                "active": v.active,
-            }
-        )
-        variants += [
-            {
-                "id": catalog_id("variant", v.slug, x.slug),
-                "model_id": mid,
-                "slug": x.slug,
-                "name": x.name,
-                "price": x.price,
-            }
-            for x in v.variants
-        ]
-        colors += [
-            {
-                "id": catalog_id("color", v.slug, c.type, c.slug),
-                "model_id": mid,
-                "slug": c.slug,
-                "name": c.name,
-                "hex": c.hex,
-                "tier": c.tier,
-                "surcharge": c.surcharge,
-                "type": c.type,
-            }
-            for c in v.colors
-        ]
-        batteries += [
-            {
-                "id": catalog_id("battery", v.slug, b.kind),
-                "model_id": mid,
-                "kind": b.kind,
-                "price_delta": b.price_delta,
-            }
-            for b in v.battery_options
-        ]
+        return False
 
-    # Xe không còn trong JSON: ẩn đi, không xoá
+    # Xe không còn trong JSON: ẩn đi, không xoá (đơn cũ còn tham chiếu)
     session.execute(
         update(VehicleModel)
         .where(VehicleModel.slug.not_in([v.slug for v in cat.vehicles]))
         .values(active=False)
     )
-    _upsert(session, VehicleModel, models, ["id"])
-    _upsert(session, Variant, variants, ["id"])
-    _upsert(session, Color, colors, ["id"])
-    _upsert(session, BatteryOption, batteries, ["id"])
+    write_vehicles(session, cat.vehicles)
 
-    locations = [{"id": catalog_id("location", loc.slug), **loc.model_dump()} for loc in cat.locations]
-    session.execute(
-        delete(Location).where(
-            Location.id.not_in([loc["id"] for loc in locations]),
-            ~exists().where(Order.showroom_id == Location.id),
-            ~exists().where(Booking.location_id == Location.id),
-            ~exists().where(SupportTicket.location_id == Location.id),
-        )
-    )
-    _upsert(session, Location, locations, ["id"])
+    locations = [location_row(loc) for loc in cat.locations]
+    delete_unused_locations(session, [loc["id"] for loc in locations])
+    upsert(session, Location, locations, ["id"])
+    return True
 
 
 def seed_vouchers(session: Session) -> None:
     # Không ghi đè used_count: chỉ cập nhật cấu hình voucher
-    _upsert(session, Voucher, DEMO_VOUCHERS, ["code"])
+    upsert(session, Voucher, DEMO_VOUCHERS, ["code"])
 
 
 def seed_users(session: Session) -> list[str]:
@@ -183,17 +118,17 @@ def seed_users(session: Session) -> list[str]:
     return created
 
 
-def run() -> None:
+def run(*, reset: bool = False) -> None:
     cat = load_catalog()
     with SessionLocal.begin() as session:
-        seed_catalog(session, cat)
+        synced = seed_catalog(session, cat, reset=reset)
         seed_vouchers(session)
         users = seed_users(session)
     log.info(
-        "seed xong: %d xe, %d tỉnh, %d địa điểm, %d voucher, tài khoản: %s",
-        len(cat.vehicles),
-        len(cat.provinces),
-        len(cat.locations),
+        "seed xong: danh mục %s, %d voucher demo, tài khoản: %s",
+        f"đồng bộ từ JSON ({len(cat.vehicles)} xe, {len(cat.locations)} địa điểm)"
+        if synced
+        else "giữ nguyên bản trong DB (thêm --reset-catalog để ghi đè từ JSON)",
         len(DEMO_VOUCHERS),
         ", ".join(users) or "không tạo (thiếu SEED_*_PASSWORD)",
     )
@@ -201,4 +136,4 @@ def run() -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
-    run()
+    run(reset="--reset-catalog" in sys.argv[1:])

@@ -13,7 +13,7 @@ import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
 import { api } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
-import type { CatalogLocation, Province } from "@/lib/catalog";
+import type { CatalogLocation, Province } from "@/lib/catalog/types";
 import { LoginPrompt } from "./login-prompt";
 import { useApiData } from "./use-api-data";
 

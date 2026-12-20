@@ -34,7 +34,7 @@ def test_seed_removes_dropped_locations_unless_referenced(session):
     session.add(booking)
     session.flush()
     try:
-        seed_catalog(session, cat.model_copy(update={"locations": cat.locations[:-2]}))
+        seed_catalog(session, cat.model_copy(update={"locations": cat.locations[:-2]}), reset=True)
         assert session.get(Location, catalog_id("location", dropped.slug)) is None
         assert session.get(Location, catalog_id("location", referenced.slug)) is not None
     finally:

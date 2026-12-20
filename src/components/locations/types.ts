@@ -1,4 +1,4 @@
-import type { CatalogLocation, LocationType, Province } from "@/lib/catalog";
+import type { CatalogLocation, LocationType, Province } from "@/lib/catalog/types";
 
 /** Thứ tự các ô "Tìm theo nhu cầu" theo site gốc (SPEC F-23). */
 export const LOCATION_TYPES: LocationType[] = [

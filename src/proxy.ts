@@ -9,16 +9,40 @@ import { isContentSlug } from "./lib/content-registry";
 const intl = createMiddleware(routing);
 
 const CONTENT_ROUTE = /^\/(vi|en)\/(hau-mai|pin-tram-sac)\/([^/]+)\/?$/;
-// Trang chi tiết ô tô (F-12): slug phải là ô tô đang bán trong catalog
+// Trang chi tiết ô tô (F-12): slug phải là ô tô đang bán trong danh mục
 const CAR_ROUTE = /^\/(vi|en)\/o-to\/([^/]+)\/?$/;
-const CAR_SLUGS = new Set(
+const JSON_CAR_SLUGS = new Set(
   vehiclesFile.items.filter((v) => v.type === "car" && v.active).map((v) => v.slug),
 );
+// Danh mục do admin sửa trong DB: hỏi API, nhớ 60 giây; API không trả lời thì dùng bản JSON
+const SLUG_TTL = 60_000;
+let carSlugs: { value: Set<string>; at: number } | null = null;
+
+async function getCarSlugs(): Promise<Set<string>> {
+  if (carSlugs && Date.now() - carSlugs.at < SLUG_TTL) return carSlugs.value;
+  try {
+    const api = process.env.API_INTERNAL_URL ?? "http://localhost:8000";
+    const res = await fetch(`${api}/api/v1/catalog`, { signal: AbortSignal.timeout(1500) });
+    if (!res.ok) throw new Error(String(res.status));
+    const data = (await res.json()) as {
+      vehicles: { slug: string; type: string; active: boolean }[];
+    };
+    const value = new Set(
+      data.vehicles.filter((v) => v.type === "car" && v.active).map((v) => v.slug),
+    );
+    carSlugs = { value, at: Date.now() };
+    return value;
+  } catch {
+    // Thử lại sau 10 giây, không chặn mọi request khi API tạm lỗi
+    carSlugs = { value: carSlugs?.value ?? JSON_CAR_SLUGS, at: Date.now() - SLUG_TTL + 10_000 };
+    return carSlugs.value;
+  }
+}
 // Trang cần đăng nhập (SPEC §6.5). Ở đây chỉ lọc sơ bộ theo cookie; API mới là nơi kiểm tra quyền thật.
 const PROTECTED_ROUTE = /^\/(vi|en)\/(tai-khoan|admin)(\/|$)/;
 const SESSION_COOKIE = "vf_session";
 
-export default function proxy(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const protectedMatch = pathname.match(PROTECTED_ROUTE);
   if (protectedMatch && !request.cookies.has(SESSION_COOKIE)) {
@@ -37,7 +61,7 @@ export default function proxy(request: NextRequest) {
   const unknown = match
     ? !isContentSlug(match[2], match[3])
     : car
-      ? !CAR_SLUGS.has(decodeURIComponent(car[2]!))
+      ? !(await getCarSlugs()).has(decodeURIComponent(car[2]!))
       : false;
   if (unknown) {
     const url = request.nextUrl.clone();

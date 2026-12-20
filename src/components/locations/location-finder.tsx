@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Clock, LocateFixed, MapPin, Navigation, Phone, Search } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import type { LocationType, Province } from "@/lib/catalog";
+import type { LocationType, Province } from "@/lib/catalog/types";
 import { cn } from "@/lib/utils";
 import { LocationMap, useMapLabels } from "./lazy-map";
 import {

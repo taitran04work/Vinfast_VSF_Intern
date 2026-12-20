@@ -8,7 +8,7 @@ import { RadioGroup, RadioItem } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { Input, NativeSelect } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
-import type { CatalogVehicle } from "@/lib/catalog";
+import type { CatalogVehicle } from "@/lib/catalog/types";
 import { loanSchedule, type LoanConfig } from "@/lib/estimate";
 import { formatNumber, formatVnd } from "@/lib/format";
 import type messages from "../../../messages/vi.json";

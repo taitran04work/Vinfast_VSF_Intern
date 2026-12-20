@@ -17,7 +17,7 @@ export default async function Page({ params }: PageProps<"/[locale]/tai-khoan/ho
   const { locale } = await params;
   setRequestLocale(locale as AppLocale);
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "Account.support" });
-  const locations = getLocations({
+  const locations = await getLocations({
     type: [
       "service_car",
       "service_car_partner",

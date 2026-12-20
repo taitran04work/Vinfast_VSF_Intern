@@ -4,7 +4,7 @@
  *
  * Đọc cookies() là dữ liệu theo request: chỉ gọi bên trong <Suspense>, không đặt trong "use cache"
  * (xem node_modules/next/dist/docs/app/guides/authentication-with-cache-components.md).
- * Trang công khai không gọi hàm này; chúng đọc danh mục từ data/catalog lúc build.
+ * Trang công khai không gọi hàm này (nó đọc cookie); danh mục lấy qua src/lib/catalog có cache.
  */
 import "server-only";
 import { cookies } from "next/headers";

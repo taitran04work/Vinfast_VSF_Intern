@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
-import type { CatalogLocation, Province, ServiceGroup } from "@/lib/catalog";
+import type { CatalogLocation, Province, ServiceGroup } from "@/lib/catalog/types";
 import {
   AccountHint,
   BookingSuccess,

@@ -9,7 +9,7 @@ import { CheckboxField } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
-import type { Province } from "@/lib/catalog";
+import type { Province } from "@/lib/catalog/types";
 import {
   AccountHint,
   BookingSuccess,

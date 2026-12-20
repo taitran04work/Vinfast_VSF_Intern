@@ -1,9 +1,11 @@
-"""Bảng danh mục (SPEC §5). Nguồn là data/catalog/*.json; seed upsert vào đây để bảng giao dịch có khoá ngoại.
+"""Bảng danh mục (SPEC §5). DB là nguồn chuẩn: admin sửa qua /admin/* (F-50).
 
-Không sửa trực tiếp trong DB: sửa JSON rồi chạy lại seed.
+data/catalog/*.json chỉ là dữ liệu ban đầu: seed thêm bản ghi còn thiếu, không ghi đè bản admin đã sửa
+(trừ khi chạy `python -m app.seed --reset-catalog`).
 """
 
 import uuid
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import (
@@ -11,6 +13,7 @@ from sqlalchemy import (
     BigInteger,
     Boolean,
     CheckConstraint,
+    DateTime,
     Float,
     ForeignKey,
     Index,
@@ -18,6 +21,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     Uuid,
+    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -64,9 +68,13 @@ class VehicleModel(Base):
     order: Mapped[int] = mapped_column(Integer, default=0)
     active: Mapped[bool] = mapped_column(Boolean, default=True)
 
-    variants: Mapped[list["Variant"]] = relationship(back_populates="model", order_by="Variant.price")
-    colors: Mapped[list["Color"]] = relationship(back_populates="model")
-    battery_options: Mapped[list["BatteryOption"]] = relationship(back_populates="model")
+    variants: Mapped[list["Variant"]] = relationship(
+        back_populates="model", order_by="(Variant.position, Variant.price)"
+    )
+    colors: Mapped[list["Color"]] = relationship(back_populates="model", order_by="Color.position")
+    battery_options: Mapped[list["BatteryOption"]] = relationship(
+        back_populates="model", order_by="BatteryOption.kind"
+    )
 
 
 class Variant(Base):
@@ -78,6 +86,8 @@ class Variant(Base):
     slug: Mapped[str] = mapped_column(String(40))
     name: Mapped[str] = mapped_column(String(60))
     price: Mapped[int] = mapped_column(BigInteger)
+    # Thứ tự hiển thị (giữ đúng thứ tự trong JSON / thứ tự admin sắp)
+    position: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
     model: Mapped[VehicleModel] = relationship(back_populates="variants")
 
@@ -98,6 +108,7 @@ class Color(Base):
     tier: Mapped[str] = mapped_column(String(10))
     surcharge: Mapped[int] = mapped_column(BigInteger, default=0)
     type: Mapped[str] = mapped_column(String(10))
+    position: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
     model: Mapped[VehicleModel] = relationship(back_populates="colors")
 
@@ -153,3 +164,15 @@ class Location(Base):
     lng: Mapped[float] = mapped_column(Float)
     phone: Mapped[str | None] = mapped_column(String(30))
     open_hours: Mapped[str | None] = mapped_column(String(60))
+
+
+class CatalogSetting(Base):
+    """Cấu hình dạng tài liệu JSON: biểu phí lăn bánh (`fees`, F-25), gói vay (`loans`, F-26)."""
+
+    __tablename__ = "catalog_settings"
+
+    key: Mapped[str] = mapped_column(String(20), primary_key=True)
+    data: Mapped[dict[str, Any]] = mapped_column(JSON)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )

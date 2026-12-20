@@ -20,7 +20,7 @@ import {
   type CatalogLocation,
   type CatalogVehicle,
   type Province,
-} from "@/lib/catalog";
+} from "@/lib/catalog/types";
 import { formatVnd } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { DepositKind, OrderOut, VoucherValidateOut } from "./types";

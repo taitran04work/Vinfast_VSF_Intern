@@ -429,6 +429,308 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/catalog": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Catalog */
+    get: operations["get_catalog_api_v1_catalog_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/stats": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Stats */
+    get: operations["stats_api_v1_admin_stats_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/orders": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Orders */
+    get: operations["list_orders_api_v1_admin_orders_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/orders/{code}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Update Order */
+    patch: operations["update_order_api_v1_admin_orders__code__patch"];
+    trace?: never;
+  };
+  "/api/v1/admin/bookings": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Bookings */
+    get: operations["list_bookings_api_v1_admin_bookings_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/bookings/{booking_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Update Booking */
+    patch: operations["update_booking_api_v1_admin_bookings__booking_id__patch"];
+    trace?: never;
+  };
+  "/api/v1/admin/tickets": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Tickets */
+    get: operations["list_tickets_api_v1_admin_tickets_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/tickets/{ticket_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Update Ticket */
+    patch: operations["update_ticket_api_v1_admin_tickets__ticket_id__patch"];
+    trace?: never;
+  };
+  "/api/v1/admin/leads": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Leads */
+    get: operations["list_leads_api_v1_admin_leads_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/export/{table}.csv": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Export Csv */
+    get: operations["export_csv_api_v1_admin_export__table__csv_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/vehicles": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Vehicles */
+    get: operations["list_vehicles_api_v1_admin_vehicles_get"];
+    put?: never;
+    /** Create Vehicle */
+    post: operations["create_vehicle_api_v1_admin_vehicles_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/vehicles/{slug}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Update Vehicle
+     * @description Thay toàn bộ xe kèm phiên bản, màu, pin. Đổi slug không được (đơn cũ và đường dẫn trang dùng slug).
+     */
+    put: operations["update_vehicle_api_v1_admin_vehicles__slug__put"];
+    post?: never;
+    /** Delete Vehicle */
+    delete: operations["delete_vehicle_api_v1_admin_vehicles__slug__delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/locations": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Locations */
+    get: operations["list_locations_api_v1_admin_locations_get"];
+    put?: never;
+    /** Create Location */
+    post: operations["create_location_api_v1_admin_locations_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/locations/{slug}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Update Location */
+    put: operations["update_location_api_v1_admin_locations__slug__put"];
+    post?: never;
+    /** Delete Location */
+    delete: operations["delete_location_api_v1_admin_locations__slug__delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/vouchers": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Vouchers */
+    get: operations["list_vouchers_api_v1_admin_vouchers_get"];
+    put?: never;
+    /** Create Voucher */
+    post: operations["create_voucher_api_v1_admin_vouchers_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/vouchers/{code}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Update Voucher */
+    put: operations["update_voucher_api_v1_admin_vouchers__code__put"];
+    post?: never;
+    /** Delete Voucher */
+    delete: operations["delete_voucher_api_v1_admin_vouchers__code__delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/settings/{key}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Read Setting */
+    get: operations["read_setting_api_v1_admin_settings__key__get"];
+    /**
+     * Write Setting
+     * @description Thay cả tài liệu. Kiểm tra theo cấu trúc mà công cụ dự toán ở Next.js dùng (FeeConfig / LoanConfig).
+     */
+    put: operations["write_setting_api_v1_admin_settings__key__put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -494,6 +796,65 @@ export interface components {
        * Format: date-time
        */
       createdAt: string;
+    };
+    /** BookingPage */
+    BookingPage: {
+      /** Total */
+      total: number;
+      /** Page */
+      page: number;
+      /** Pagesize */
+      pageSize: number;
+      /** Items */
+      items: components["schemas"]["BookingOut"][];
+    };
+    /** BookingStatusIn */
+    BookingStatusIn: {
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "new" | "confirmed" | "done" | "cancelled";
+    };
+    /** CatalogBattery */
+    CatalogBattery: {
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "included" | "rental";
+      /** Pricedelta */
+      priceDelta: number;
+    };
+    /** CatalogColor */
+    CatalogColor: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+      /** Hex */
+      hex: string;
+      /**
+       * Tier
+       * @enum {string}
+       */
+      tier: "basic" | "premium";
+      /** Surcharge */
+      surcharge: number;
+      /**
+       * Type
+       * @enum {string}
+       */
+      type: "exterior" | "interior";
+    };
+    /** CatalogVariant */
+    CatalogVariant: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+      /** Price */
+      price: number;
     };
     /** ChangePasswordIn */
     ChangePasswordIn: {
@@ -628,6 +989,85 @@ export interface components {
       /** Consent */
       consent: boolean;
     };
+    /**
+     * LeadOut
+     * @description Dùng cho trang admin.
+     */
+    LeadOut: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Source */
+      source: string;
+      /** Locale */
+      locale: string;
+      /** Fullname */
+      fullName: string;
+      /** Phone */
+      phone: string;
+      /** Email */
+      email: string | null;
+      /** Modelslug */
+      modelSlug: string | null;
+      /** Payload */
+      payload: {
+        [key: string]: unknown;
+      };
+      /**
+       * Createdat
+       * Format: date-time
+       */
+      createdAt: string;
+    };
+    /** LeadPage */
+    LeadPage: {
+      /** Total */
+      total: number;
+      /** Page */
+      page: number;
+      /** Pagesize */
+      pageSize: number;
+      /** Items */
+      items: components["schemas"]["LeadOut"][];
+    };
+    /** LocationIn */
+    LocationIn: {
+      /** Slug */
+      slug: string;
+      /**
+       * Type
+       * @enum {string}
+       */
+      type:
+        | "showroom_car"
+        | "showroom_scooter"
+        | "service_car"
+        | "service_car_partner"
+        | "service_bus"
+        | "service_gsm"
+        | "service_scooter"
+        | "charging_car"
+        | "charging_scooter"
+        | "battery_swap";
+      /** Name */
+      name: string;
+      /** Address */
+      address: string;
+      /** Provincecode */
+      provinceCode: string;
+      /** Wardcode */
+      wardCode?: string | null;
+      /** Lat */
+      lat: number;
+      /** Lng */
+      lng: number;
+      /** Phone */
+      phone?: string | null;
+      /** Openhours */
+      openHours?: string | null;
+    };
     /** LocationOut */
     LocationOut: {
       /** Slug */
@@ -650,6 +1090,19 @@ export interface components {
       phone: string | null;
       /** Openhours */
       openHours: string | null;
+    };
+    /** LocationPage */
+    LocationPage: {
+      /** Total */
+      total: number;
+      /** Page */
+      page: number;
+      /** Pagesize */
+      pageSize: number;
+      /** Items */
+      items: {
+        [key: string]: unknown;
+      }[];
     };
     /** LoginIn */
     LoginIn: {
@@ -824,6 +1277,25 @@ export interface components {
        */
       createdAt: string;
     };
+    /** OrderPage */
+    OrderPage: {
+      /** Total */
+      total: number;
+      /** Page */
+      page: number;
+      /** Pagesize */
+      pageSize: number;
+      /** Items */
+      items: components["schemas"]["OrderOut"][];
+    };
+    /** OrderStatusIn */
+    OrderStatusIn: {
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "pending" | "paid" | "failed" | "cancelled";
+    };
     /** PriceOut */
     PriceOut: {
       /** Variantprice */
@@ -961,6 +1433,23 @@ export interface components {
       /** Address */
       address: string;
     };
+    /** StatsOut */
+    StatsOut: {
+      /** Orders */
+      orders: {
+        [key: string]: number;
+      };
+      /** Bookings */
+      bookings: {
+        [key: string]: number;
+      };
+      /** Tickets */
+      tickets: {
+        [key: string]: number;
+      };
+      /** Leads */
+      leads: number;
+    };
     /**
      * TestDriveIn
      * @description F-21: không cần đăng nhập.
@@ -1062,6 +1551,25 @@ export interface components {
        */
       updatedAt: string;
     };
+    /** TicketPage */
+    TicketPage: {
+      /** Total */
+      total: number;
+      /** Page */
+      page: number;
+      /** Pagesize */
+      pageSize: number;
+      /** Items */
+      items: components["schemas"]["TicketOut"][];
+    };
+    /** TicketStatusIn */
+    TicketStatusIn: {
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "new" | "in_progress" | "closed";
+    };
     /** UserOut */
     UserOut: {
       /**
@@ -1096,6 +1604,142 @@ export interface components {
       input?: unknown;
       /** Context */
       ctx?: Record<string, never>;
+    };
+    /**
+     * VehicleAdminOut
+     * @description vehicle_json() + cờ cho biết xe đã có đơn hoặc lịch hẹn (không xoá được, chỉ ẩn).
+     */
+    VehicleAdminOut: {
+      /** Vehicle */
+      vehicle: {
+        [key: string]: unknown;
+      };
+      /** Inuse */
+      inUse: boolean;
+    };
+    /**
+     * VehicleIn
+     * @description Một mẫu xe kèm phiên bản, màu, pin (cùng dạng một mục trong vehicles.json).
+     */
+    VehicleIn: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+      /**
+       * Type
+       * @enum {string}
+       */
+      type: "car" | "scooter" | "bus";
+      /**
+       * Group
+       * @enum {string}
+       */
+      group: "personal" | "service" | "ice" | "premium" | "mid" | "basic";
+      /** Segment */
+      segment?: string | null;
+      /** Seats */
+      seats: number;
+      /** Seatslabel */
+      seatsLabel?: string | null;
+      /** Rangekm */
+      rangeKm?: number | null;
+      /** Rangestandard */
+      rangeStandard?: string | null;
+      /** Baseprice */
+      basePrice: number;
+      /** Depositamount */
+      depositAmount: number;
+      /** Image */
+      image?: string | null;
+      /**
+       * Order
+       * @default 0
+       */
+      order: number;
+      /**
+       * Active
+       * @default true
+       */
+      active: boolean;
+      /** Variants */
+      variants: components["schemas"]["CatalogVariant"][];
+      /** Colors */
+      colors: components["schemas"]["CatalogColor"][];
+      /**
+       * Batteryoptions
+       * @default []
+       */
+      batteryOptions: components["schemas"]["CatalogBattery"][];
+      /**
+       * Specs
+       * @default {}
+       */
+      specs: {
+        [key: string]: unknown;
+      };
+    };
+    /** VoucherIn */
+    VoucherIn: {
+      /** Code */
+      code: string;
+      /** Discount */
+      discount: number;
+      /**
+       * Type
+       * @enum {string}
+       */
+      type: "amount" | "percent";
+      /** Maxdiscount */
+      maxDiscount?: number | null;
+      /**
+       * Validfrom
+       * Format: date-time
+       */
+      validFrom: string;
+      /**
+       * Validto
+       * Format: date-time
+       */
+      validTo: string;
+      /** Modelslugs */
+      modelSlugs?: string[];
+      /** Usagelimit */
+      usageLimit?: number | null;
+      /**
+       * Active
+       * @default true
+       */
+      active: boolean;
+    };
+    /** VoucherOut */
+    VoucherOut: {
+      /** Code */
+      code: string;
+      /** Discount */
+      discount: number;
+      /** Type */
+      type: string;
+      /** Maxdiscount */
+      maxDiscount: number | null;
+      /**
+       * Validfrom
+       * Format: date-time
+       */
+      validFrom: string;
+      /**
+       * Validto
+       * Format: date-time
+       */
+      validTo: string;
+      /** Modelslugs */
+      modelSlugs: string[];
+      /** Usagelimit */
+      usageLimit: number | null;
+      /** Usedcount */
+      usedCount: number;
+      /** Active */
+      active: boolean;
     };
     /** VoucherValidateIn */
     VoucherValidateIn: {
@@ -1935,6 +2579,756 @@ export interface operations {
         };
         content: {
           "application/json": unknown;
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_catalog_api_v1_catalog_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            [key: string]: unknown;
+          };
+        };
+      };
+    };
+  };
+  stats_api_v1_admin_stats_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StatsOut"];
+        };
+      };
+    };
+  };
+  list_orders_api_v1_admin_orders_get: {
+    parameters: {
+      query?: {
+        page?: number;
+        status?: string | null;
+        q?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["OrderPage"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  update_order_api_v1_admin_orders__code__patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        code: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["OrderStatusIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["OrderOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_bookings_api_v1_admin_bookings_get: {
+    parameters: {
+      query?: {
+        page?: number;
+        status?: string | null;
+        q?: string | null;
+        kind?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingPage"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  update_booking_api_v1_admin_bookings__booking_id__patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        booking_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["BookingStatusIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_tickets_api_v1_admin_tickets_get: {
+    parameters: {
+      query?: {
+        page?: number;
+        status?: string | null;
+        q?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TicketPage"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  update_ticket_api_v1_admin_tickets__ticket_id__patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        ticket_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TicketStatusIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TicketOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_leads_api_v1_admin_leads_get: {
+    parameters: {
+      query?: {
+        page?: number;
+        q?: string | null;
+        kind?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LeadPage"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  export_csv_api_v1_admin_export__table__csv_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        table: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_vehicles_api_v1_admin_vehicles_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["VehicleAdminOut"][];
+        };
+      };
+    };
+  };
+  create_vehicle_api_v1_admin_vehicles_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["VehicleIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["VehicleAdminOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  update_vehicle_api_v1_admin_vehicles__slug__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["VehicleIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["VehicleAdminOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  delete_vehicle_api_v1_admin_vehicles__slug__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_locations_api_v1_admin_locations_get: {
+    parameters: {
+      query?: {
+        page?: number;
+        q?: string | null;
+        type?: string | null;
+        province?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LocationPage"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  create_location_api_v1_admin_locations_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["LocationIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            [key: string]: unknown;
+          };
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  update_location_api_v1_admin_locations__slug__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["LocationIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            [key: string]: unknown;
+          };
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  delete_location_api_v1_admin_locations__slug__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_vouchers_api_v1_admin_vouchers_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["VoucherOut"][];
+        };
+      };
+    };
+  };
+  create_voucher_api_v1_admin_vouchers_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["VoucherIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["VoucherOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  update_voucher_api_v1_admin_vouchers__code__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        code: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["VoucherIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["VoucherOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  delete_voucher_api_v1_admin_vouchers__code__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        code: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  read_setting_api_v1_admin_settings__key__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        key: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            [key: string]: unknown;
+          };
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  write_setting_api_v1_admin_settings__key__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        key: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          [key: string]: unknown;
+        };
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            [key: string]: unknown;
+          };
         };
       };
       /** @description Validation Error */

@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import type { LocationType } from "@/lib/catalog";
+import type { LocationType } from "@/lib/catalog/types";
 import type { LocationMapLabels } from "./location-map";
 import { LOCATION_TYPES } from "./types";
 

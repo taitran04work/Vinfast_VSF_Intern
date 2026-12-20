@@ -8,7 +8,7 @@ import { Field } from "@/components/ui/field";
 import { NativeSelect } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "@/i18n/navigation";
-import type { CatalogVehicle, Province } from "@/lib/catalog";
+import type { CatalogVehicle, Province } from "@/lib/catalog/types";
 import { onRoadCost, standardCarTaxRate, type FeeConfig } from "@/lib/estimate";
 import { formatNumber, formatVnd } from "@/lib/format";
 import type messages from "../../../messages/vi.json";

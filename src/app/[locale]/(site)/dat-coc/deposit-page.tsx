@@ -5,16 +5,18 @@ import type { DepositKind } from "@/components/deposit/types";
 import { getLocations, getModels, getProvinces } from "@/lib/catalog";
 
 /**
- * Khung chung của /dat-coc/o-to và /dat-coc/xe-may-dien (F-20). Danh mục đọc từ catalog JSON lúc build;
+ * Khung chung của /dat-coc/o-to và /dat-coc/xe-may-dien (F-20). Danh mục lấy qua src/lib/catalog (cache);
  * phần chọn xe đọc lựa chọn trên URL nên nằm trong Suspense, phần còn lại của trang vẫn prerender tĩnh.
  */
 export async function DepositPage({ kind }: { kind: DepositKind }) {
   const t = await getTranslations("Deposit");
   const models =
     kind === "cars"
-      ? [...getModels({ type: "car" }), ...getModels({ type: "bus" })]
-      : getModels({ type: "scooter" });
-  const showrooms = getLocations({ type: kind === "cars" ? "showroom_car" : "showroom_scooter" });
+      ? [...(await getModels({ type: "car" })), ...(await getModels({ type: "bus" }))]
+      : await getModels({ type: "scooter" });
+  const showrooms = await getLocations({
+    type: kind === "cars" ? "showroom_car" : "showroom_scooter",
+  });
   // Chỉ mẫu có đủ dữ liệu để đặt cọc
   const orderable = models.filter(
     (m) => m.variants.length > 0 && m.colors.some((c) => c.type === "exterior"),

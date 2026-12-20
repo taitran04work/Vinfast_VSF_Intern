@@ -1,4 +1,4 @@
-import { Suspense, use } from "react";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ServiceForm } from "@/components/booking/service-form";
@@ -14,12 +14,12 @@ export async function generateMetadata({
 }
 
 /** Đặt lịch dịch vụ bảo dưỡng (F-22). Cây dịch vụ và khung giờ đọc từ data/catalog/services.json. */
-export default function Page({ params }: PageProps<"/[locale]/dat-lich-dich-vu">) {
-  const locale = use(params).locale as AppLocale;
+export default async function Page({ params }: PageProps<"/[locale]/dat-lich-dich-vu">) {
+  const locale = (await params).locale as AppLocale;
   setRequestLocale(locale);
-  const t = use(getTranslations({ locale, namespace: "Booking.service" }));
-  const models = getModels().map((m) => ({ slug: m.slug, name: m.name }));
-  const workshops = getLocations({
+  const t = await getTranslations({ locale, namespace: "Booking.service" });
+  const models = (await getModels()).map((m) => ({ slug: m.slug, name: m.name }));
+  const workshops = await getLocations({
     type: ["service_car", "service_car_partner", "service_bus", "service_scooter"],
   });
   const { timeslots, groups } = getBookingConfig();

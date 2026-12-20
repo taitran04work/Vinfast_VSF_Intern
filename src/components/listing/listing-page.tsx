@@ -1,13 +1,15 @@
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { HeroCarousel } from "@/components/home/hero-carousel";
 import { homeTools } from "@/data/home";
 import {
+  type CatalogItem,
   carCatalog,
   carListingSlides,
   listingImages,
   scooterCatalog,
   scooterListingSlides,
 } from "@/data/listing";
+import { withCatalog } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import { sectionScroll } from "./constants";
 import { LeadForm } from "./lead-form";
@@ -62,10 +64,21 @@ const config = {
  * Bỏ khối "Tin tức & Ưu đãi" (tin tức làm sau, SPEC §2 #19) và "Khách hàng nói về VinFast O2O"
  * (tên, ảnh khách hàng thật, không đưa lên bản sao).
  */
-export function ListingPage({ kind }: { kind: "cars" | "scooters" }) {
-  const t = useTranslations(`Listing.${kind}`);
+export async function ListingPage({ kind }: { kind: "cars" | "scooters" }) {
+  const t = await getTranslations(`Listing.${kind}`);
   const c = config[kind];
-  const models = c.items.map((i) => ({ value: i.slug, label: i.name }));
+  // Giá và xe đang bán theo danh mục (admin sửa được); xe admin thêm mới nối vào cuối lưới
+  const items = await withCatalog(c.items, (i) => i.slug, {
+    type: kind === "cars" ? "car" : "scooter",
+    make: (v): CatalogItem => ({
+      slug: v.slug,
+      name: v.name,
+      group: v.group,
+      price: v.basePrice,
+      image: v.image ?? listingImages.o2oCar,
+    }),
+  });
+  const models = items.map((i) => ({ value: i.slug, label: i.name }));
 
   return (
     <main>
@@ -85,7 +98,7 @@ export function ListingPage({ kind }: { kind: "cars" | "scooters" }) {
             {t("catalogTitle")}
           </h2>
           <p className="mt-3 mb-8 max-w-[720px] text-lg text-muted">{t("catalogBody")}</p>
-          <VehicleCatalog items={c.items} groups={c.groups} kind={kind} showAll={c.showAll} />
+          <VehicleCatalog items={items} groups={c.groups} kind={kind} showAll={c.showAll} />
         </div>
       </section>
 
