@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
-import { ContentRoute, contentMetadata } from "@/components/content/content-route";
+import { ContentSlugRoute, contentMetadata } from "@/components/content/content-route";
 import type { AppLocale } from "@/i18n/routing";
 import { contentParams } from "@/lib/content";
 
@@ -15,8 +14,6 @@ export async function generateMetadata({
   return contentMetadata({ locale: locale as AppLocale, collection: "pin-tram-sac", slug });
 }
 
-export default async function Page({ params }: PageProps<"/[locale]/pin-tram-sac/[slug]">) {
-  const { locale, slug } = await params;
-  setRequestLocale(locale as AppLocale);
-  return <ContentRoute locale={locale as AppLocale} collection="pin-tram-sac" slug={slug} />;
+export default function Page({ params }: PageProps<"/[locale]/pin-tram-sac/[slug]">) {
+  return <ContentSlugRoute params={params} collection="pin-tram-sac" />;
 }
