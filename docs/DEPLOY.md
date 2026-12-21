@@ -10,7 +10,7 @@ Thông số hiện tại:
 | Tên miền   | `vfast.japaneast.cloudapp.azure.com`                     |
 | SSH        | user `azureuser`, alias `vinfast-vps`                    |
 | Thư mục    | `/opt/vinfast`                                           |
-| Image GHCR | `ghcr.io/taitran04work/vinfast-web:<commit-sha>`         |
+| Image GHCR | `ghcr.io/taitran04work/vinfast-{web,api}:<commit-sha>`   |
 
 ## 1. Bức tranh tổng thể
 
@@ -130,33 +130,42 @@ Nếu script vừa thêm bạn vào nhóm `docker`, **đăng xuất rồi SSH l�
 
 Trước khi tự động hoá, deploy tay một lần để hiểu từng mảnh.
 
-### 7.1. Build image và đưa lên VPS
+### 7.1. Build 2 image và đưa lên VPS
 
-Build trên máy bạn rồi gửi qua SSH (chưa cần GHCR). Không build trên VPS vì build Next.js tốn 2–3 GB RAM.
+Build trên máy bạn rồi gửi qua SSH (chưa cần GHCR). Không build trên VPS vì build Next.js tốn 2–3 GB RAM. Cần cả 2 image: `deploy.sh` dừng ngay nếu thiếu `APP_IMAGE` hoặc `API_IMAGE`.
 
 ```bash
+SHA=$(git rev-parse --short HEAD)
+
+# Web (Next.js), build context là gốc repo, dùng Dockerfile ở gốc
 docker build -t vinfast-web:manual \
   --build-arg NEXT_PUBLIC_SITE_URL=https://vfast.japaneast.cloudapp.azure.com \
-  --build-arg GIT_SHA=$(git rev-parse --short HEAD) .
-docker save vinfast-web:manual | gzip | ssh vinfast-vps 'gunzip | docker load'
+  --build-arg GIT_SHA=$SHA .
+
+# API (FastAPI): context vẫn là gốc repo (để chép data/catalog), Dockerfile nằm trong backend/
+docker build -f backend/Dockerfile -t vinfast-api:manual --build-arg GIT_SHA=$SHA .
+
+docker save vinfast-web:manual vinfast-api:manual | gzip | ssh vinfast-vps 'gunzip | docker load'
 ```
 
-- `NEXT_PUBLIC_*` được "nướng" vào bundle lúc build, nên đổi tên miền thì phải build lại.
-- `docker save` xuất image ra file tar; `| ssh ... docker load` nạp thẳng ở VPS, không cần file trung gian.
+- `NEXT_PUBLIC_*` được "nướng" vào bundle lúc build, nên đổi tên miền thì phải build lại image web. Image API đọc `SITE_URL` lúc chạy (từ `DOMAIN` trong `.env`), không cần build lại.
+- `docker save` xuất image ra file tar; `| ssh ... docker load` nạp thẳng ở VPS, không cần file trung gian. Một lệnh `save` nhận được nhiều image.
+- Tên image không có dạng `registry/...` (như `vinfast-web:manual`) thì `deploy.sh` không `pull` mà chỉ kiểm tra image đã có trên máy.
 
 ### 7.2. Chép file cấu hình và chạy
 
 ```bash
 scp deploy/compose.yml deploy/Caddyfile deploy/deploy.sh vinfast-vps:/opt/vinfast/
-ssh vinfast-vps 'cd /opt/vinfast && chmod +x deploy.sh && APP_IMAGE=vinfast-web:manual ./deploy.sh'
+ssh vinfast-vps 'cd /opt/vinfast && chmod +x deploy.sh && APP_IMAGE=vinfast-web:manual API_IMAGE=vinfast-api:manual ./deploy.sh'
 ```
 
-`deploy.sh` làm theo thứ tự:
+`deploy.sh` làm theo thứ tự (chi tiết ở mục 11):
 
 1. Image từ registry (`ghcr.io/...`) thì `pull`; image build tay thì kiểm tra đã có trên máy.
-2. Bật `db`, đợi healthy. (T-20: chạy Prisma migrate ở đây.)
-3. `up -d` các container với image mới; có `USE_CADDY=true` nên bật cả Caddy.
-4. Gọi `/api/health` tối đa 60 giây. Thành công: ghi `APP_IMAGE` vào `.env` (để `docker compose ps`, `logs`... gõ tay biết image đang chạy) và thêm một dòng vào `.deploy-history`, dọn image cũ. Thất bại: in log và **quay về image trước** (giá trị `APP_IMAGE` cũ trong `.env`).
+2. Bật `db`, đợi healthy.
+3. Chạy `alembic upgrade head` rồi `python -m app.seed` bằng image API **mới**, trong container dùng một lần. Lỗi thì dừng, container cũ vẫn chạy.
+4. `up -d` các container với image mới; có `USE_CADDY=true` nên bật cả Caddy.
+5. Gọi `/api/health` (app) và `/api/v1/health` (api) tối đa 60 giây. Thành công: ghi `APP_IMAGE`, `API_IMAGE` vào `.env` (để `docker compose ps`, `logs`... gõ tay biết image đang chạy), thêm một dòng vào `.deploy-history`, dọn image cũ. Thất bại: in log và **quay về image trước** (giá trị cũ trong `.env`).
 
 **Kiểm tra:**
 
@@ -172,10 +181,10 @@ Log Caddy có `certificate obtained successfully` là đã có HTTPS. Mở trìn
 
 Luồng trong `.github/workflows/deploy.yml` khi push nhánh `nguyenquoctoan0310`:
 
-1. **ci**: gọi lại `ci.yml` (format, i18n, lint, typecheck, build). Hỏng thì dừng, không deploy.
-2. **image**: build image, đẩy lên GHCR với tag là commit SHA (biết chính xác bản nào đang chạy) và `latest`.
-3. **deploy**: SSH vào VPS, chép `compose.yml`/`Caddyfile`/`deploy.sh`, đăng nhập GHCR bằng token tạm của job, chạy `deploy.sh`, đăng xuất.
-4. Gọi `SITE_URL/api/health` qua HTTPS để chắc chắn người dùng thật vào được.
+1. **ci**: gọi lại `ci.yml`: job `check` (format, i18n, lint, typecheck, test, build Next.js) và job `backend` (ruff, pytest với Postgres thật). Hỏng thì dừng, không deploy.
+2. **image** và **image-api** (chạy song song): build 2 image `vinfast-web`, `vinfast-api`, đẩy lên GHCR với tag là commit SHA (biết chính xác bản nào đang chạy) và `latest`.
+3. **deploy**: SSH vào VPS, chép `compose.yml`/`Caddyfile`/`deploy.sh`, đăng nhập GHCR bằng token tạm của job, chạy `deploy.sh` với `APP_IMAGE` và `API_IMAGE` là tag SHA vừa build, đăng xuất.
+4. Gọi `SITE_URL/api/health` và `SITE_URL/api/v1/health` qua HTTPS để chắc chắn người dùng thật vào được.
 
 ### 8.1. Tạo SSH key riêng cho deploy
 
@@ -215,7 +224,7 @@ gh secret list -R $R; gh variable list -R $R
 
 Secret bị che trong log và không đọc lại được; variable thì xem được, dùng cho giá trị không bí mật. Bật/tắt Caddy nằm trong `/opt/vinfast/.env`, không phải trên GitHub.
 
-**Kiểm tra:** push một commit, mở tab **Actions** xem 3 job xanh, rồi `curl https://vfast.japaneast.cloudapp.azure.com/api/health` thấy `version` đúng SHA vừa push.
+**Kiểm tra:** push một commit, mở tab **Actions** xem các job (ci, image, image-api, deploy) đều xanh, rồi `curl https://vfast.japaneast.cloudapp.azure.com/api/health` thấy `version` đúng SHA vừa push.
 
 ## 9. Vận hành hằng ngày
 
