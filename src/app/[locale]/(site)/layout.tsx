@@ -9,7 +9,7 @@ import { MAIN_CONTENT_ID, SkipLink } from "@/components/layout/skip-link";
 import type { AppLocale } from "@/i18n/routing";
 
 /**
- * Khung chung: skip link + header + footer (cả trang /admin dùng chung để có modal đăng nhập),
+ * Khung chung của site công khai: skip link + header + footer (trang /admin có khung riêng ở (admin)),
  * cuộn mượt và hiệu ứng hiện dần khi cuộn (components/motion).
  */
 export default function SiteLayout({ children, params }: LayoutProps<"/[locale]">) {

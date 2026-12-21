@@ -13,17 +13,12 @@ export async function generateMetadata({
 }
 
 /**
- * Quản trị (F-50): đơn, lịch hẹn, hỗ trợ, lead; danh mục xe, địa điểm, voucher, phí và gói vay.
- * proxy.ts chuyển về modal đăng nhập khi thiếu cookie; API kiểm tra role admin ở mọi endpoint.
+ * Quản trị (F-50): thống kê, đơn, lịch hẹn, hỗ trợ, lead; danh mục xe, địa điểm, voucher, phí và gói vay.
+ * Không dùng khung site công khai (xem (admin)/layout.tsx). Chưa đăng nhập thì hiện màn hình đăng nhập
+ * ngay tại đây; API kiểm tra role admin ở mọi endpoint.
  */
 export default async function Page({ params }: PageProps<"/[locale]/admin">) {
   const { locale } = await params;
   setRequestLocale(locale as AppLocale);
-  const t = await getTranslations({ locale: locale as AppLocale, namespace: "Admin" });
-  return (
-    <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-8 sm:px-6 lg:py-10">
-      <h1 className="mb-6 text-2xl font-semibold text-ink">{t("title")}</h1>
-      <AdminApp provinces={getProvinces()} />
-    </main>
-  );
+  return <AdminApp provinces={getProvinces()} />;
 }

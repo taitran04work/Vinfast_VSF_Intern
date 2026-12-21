@@ -1486,6 +1486,17 @@
     "metaTitle": "Quản trị",
     "title": "Quản trị",
     "forbidden": "Tài khoản này không có quyền quản trị.",
+    "badge": "Admin",
+    "groups": {
+      "transactions": "Giao dịch",
+      "catalog": "Danh mục"
+    },
+    "viewSite": "Xem trang web",
+    "logout": "Đăng xuất",
+    "login": "Đăng nhập",
+    "loginHint": "Đăng nhập bằng tài khoản quản trị để tiếp tục.",
+    "switchAccount": "Đăng nhập tài khoản khác",
+    "backToSite": "Về trang web",
     "tabs": {
       "overview": "Tổng quan",
       "orders": "Đơn đặt cọc",
@@ -1645,14 +1656,88 @@
     "settings": {
       "fees": {
         "title": "Biểu phí lăn bánh",
-        "hint": "Lệ phí trước bạ, biển số, bảo trì đường bộ, bảo hiểm, ưu đãi. Dùng cho /du-toan/lan-banh."
+        "hint": "Lệ phí trước bạ, biển số, bảo trì đường bộ, bảo hiểm, ưu đãi. Dùng cho trang dự toán chi phí lăn bánh (/du-toan/lan-banh)."
       },
       "loans": {
         "title": "Gói vay trả góp",
-        "hint": "Ngân hàng, lãi suất, kỳ hạn, gói VinFast hỗ trợ lãi. Dùng cho /du-toan/tra-gop."
+        "hint": "Ngân hàng, lãi suất, kỳ hạn, gói VinFast hỗ trợ lãi. Dùng cho trang dự toán trả góp (/du-toan/tra-gop)."
       },
-      "invalidJson": "JSON không hợp lệ, vui lòng kiểm tra dấu ngoặc và dấu phẩy.",
-      "reset": "Bỏ thay đổi"
+      "reset": "Bỏ thay đổi",
+      "unsaved": "Có thay đổi chưa lưu",
+      "monthsUnit": "tháng",
+      "appliesTo": "Áp dụng cho",
+      "types": {
+        "car": "Ô tô",
+        "scooter": "Xe máy điện"
+      },
+      "remove": "Xoá {name}",
+      "addProvince": "Thêm tỉnh",
+      "asOf": "Ngày áp dụng",
+      "feeForm": {
+        "general": "Thông tin chung",
+        "carTax": "Lệ phí trước bạ ô tô",
+        "carTaxHint": "Ô tô điện chạy pin áp dụng mức riêng đến ngày hết ưu đãi, sau đó tính theo mức của tỉnh.",
+        "evRate": "Mức cho ô tô điện",
+        "evUntil": "Ưu đãi ô tô điện đến ngày",
+        "standardRate": "Mức thông thường",
+        "standardRateHint": "Áp dụng cho tỉnh không có mức riêng bên dưới.",
+        "byProvince": "Mức riêng theo tỉnh",
+        "carFees": "Phí khác của ô tô",
+        "plateFee": "Biển số {area}",
+        "roadPassenger": "Bảo trì đường bộ / năm (xe chở người)",
+        "roadCargo": "Bảo trì đường bộ / năm (xe chở hàng)",
+        "insurance": {
+          "under6Seats": "Bảo hiểm TNDS / năm (dưới 6 chỗ)",
+          "from6To11Seats": "Bảo hiểm TNDS / năm (6–11 chỗ)",
+          "cargo": "Bảo hiểm TNDS / năm (xe chở hàng)",
+          "scooter": "Bảo hiểm TNDS / năm"
+        },
+        "inspectionFee": "Phí đăng kiểm",
+        "otherFees": "Phí khác",
+        "cargoSegments": "Phân khúc tính như xe chở hàng",
+        "cargoSegmentsHint": "Phân cách bằng dấu phẩy, đúng tên phân khúc trong danh mục xe (vd. Pickup, VAN).",
+        "scooter": "Xe máy điện",
+        "scooterTaxAreaI": "Lệ phí trước bạ (khu vực I)",
+        "scooterTaxOther": "Lệ phí trước bạ (khu vực khác)",
+        "roadScooter": "Bảo trì đường bộ / năm",
+        "scooterPlate": "Lệ phí biển số xe máy",
+        "scooterPlateHint": "Mức phí theo giá xe: các mốc giá chia thành các khoảng, mỗi khu vực một mức cho mỗi khoảng.",
+        "bracket": "Mốc giá {n}",
+        "addBracket": "Thêm mốc giá",
+        "removeBracket": "Bỏ mốc cuối",
+        "bracketUnder": "Dưới {price}",
+        "bracketOver": "Trên {price}",
+        "millionShort": "tr",
+        "areas": {
+          "areaI": "Khu vực I",
+          "areaII": "Khu vực II",
+          "areaIII": "Khu vực III"
+        },
+        "areasTitle": "Khu vực tính phí",
+        "areasHint": "Tỉnh không thuộc khu vực I hay II được tính là khu vực III.",
+        "promotions": "Ưu đãi",
+        "discountPercent": "Giảm theo % giá xe",
+        "discountAmount": "Giảm số tiền"
+      },
+      "loanForm": {
+        "general": "Trả trước và kỳ hạn",
+        "minDown": "Trả trước tối thiểu",
+        "maxDown": "Trả trước tối đa",
+        "downStep": "Bước chỉnh trả trước",
+        "terms": "Kỳ hạn cho chọn",
+        "termMonths": "{n} tháng",
+        "banks": "Ngân hàng",
+        "banksHint": "Lãi cố định trong số tháng đầu, sau đó thả nổi. Số liệu tham khảo.",
+        "bankName": "Tên ngân hàng",
+        "rate": "Lãi cố định (%/năm)",
+        "fixedMonths": "Thời gian cố định",
+        "floatingRate": "Lãi thả nổi (%/năm)",
+        "addBank": "Thêm ngân hàng",
+        "packages": "Gói vay",
+        "maxTerm": "Kỳ hạn tối đa",
+        "customerRate": "Lãi khách trả (%/năm)",
+        "supportMonths": "Thời gian hỗ trợ lãi"
+      }
     }
   }
 }

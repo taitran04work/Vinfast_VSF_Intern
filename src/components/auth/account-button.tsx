@@ -22,7 +22,11 @@ export function AccountButton() {
   if (user) {
     const firstName = user.name.trim().split(/\s+/).pop() ?? user.name;
     return (
-      <Link href={ACCOUNT_HOME} className={className} aria-label={t("openAccount")}>
+      <Link
+        href={user.role === "admin" ? "/admin" : ACCOUNT_HOME}
+        className={className}
+        aria-label={t("openAccount")}
+      >
         <User aria-hidden />
         <span className="sr-only truncate sm:not-sr-only">{firstName}</span>
       </Link>

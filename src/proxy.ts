@@ -44,7 +44,8 @@ async function isKnownVehicle(type: SlugType, slug: string): Promise<boolean> {
   return (await getSlugs(type)).has(slug);
 }
 // Trang cần đăng nhập (SPEC §6.5). Ở đây chỉ lọc sơ bộ theo cookie; API mới là nơi kiểm tra quyền thật.
-const PROTECTED_ROUTE = /^\/(vi|en)\/(tai-khoan|admin)(\/|$)/;
+// /admin không nằm đây: trang tự hiện màn hình đăng nhập riêng, không quay về trang chủ của site.
+const PROTECTED_ROUTE = /^\/(vi|en)\/(tai-khoan)(\/|$)/;
 const SESSION_COOKIE = "vf_session";
 
 export default async function proxy(request: NextRequest) {

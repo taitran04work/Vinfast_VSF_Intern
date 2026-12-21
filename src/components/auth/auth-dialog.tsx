@@ -55,12 +55,17 @@ export function AuthDialog({
 }: Props) {
   const t = useTranslations("Auth");
   const router = useRouter();
+  const locale = useLocale();
 
   const done = (user: CurrentUser, message: string) => {
     onAuthenticated(user);
     onOpenChange(false);
     toast.success(message);
-    const target = safeNext(next);
+    // Tài khoản quản trị không cần trang chủ hay trang tài khoản của khách: vào thẳng /admin
+    const target =
+      user.role === "admin" && !safeNext(next)?.includes("/admin")
+        ? `/${locale}/admin`
+        : safeNext(next);
     if (target) router.push(target);
     else router.refresh();
   };

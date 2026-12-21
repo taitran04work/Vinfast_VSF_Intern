@@ -1486,6 +1486,17 @@
     "metaTitle": "Admin",
     "title": "Admin",
     "forbidden": "This account does not have admin access.",
+    "badge": "Admin",
+    "groups": {
+      "transactions": "Transactions",
+      "catalog": "Catalog"
+    },
+    "viewSite": "View website",
+    "logout": "Log out",
+    "login": "Log in",
+    "loginHint": "Log in with an admin account to continue.",
+    "switchAccount": "Use another account",
+    "backToSite": "Back to website",
     "tabs": {
       "overview": "Overview",
       "orders": "Deposits",
@@ -1645,14 +1656,88 @@
     "settings": {
       "fees": {
         "title": "On-road fees",
-        "hint": "Registration tax, plates, road fee, insurance, promotions. Used by /du-toan/lan-banh."
+        "hint": "Registration tax, plate fee, road fee, insurance and promotions. Used by the on-road cost estimator (/du-toan/lan-banh)."
       },
       "loans": {
         "title": "Loan packages",
-        "hint": "Banks, rates, terms, VinFast interest support. Used by /du-toan/tra-gop."
+        "hint": "Banks, interest rates, terms and the VinFast interest support package. Used by the installment estimator (/du-toan/tra-gop)."
       },
-      "invalidJson": "Invalid JSON; check brackets and commas.",
-      "reset": "Discard changes"
+      "reset": "Discard changes",
+      "unsaved": "Unsaved changes",
+      "monthsUnit": "months",
+      "appliesTo": "Applies to",
+      "types": {
+        "car": "Cars",
+        "scooter": "E-scooters"
+      },
+      "remove": "Remove {name}",
+      "addProvince": "Add province",
+      "asOf": "Effective date",
+      "feeForm": {
+        "general": "General",
+        "carTax": "Car registration tax",
+        "carTaxHint": "Battery electric cars use their own rate until the incentive ends, then the province rate applies.",
+        "evRate": "Electric car rate",
+        "evUntil": "Electric car incentive until",
+        "standardRate": "Standard rate",
+        "standardRateHint": "Used for provinces without their own rate below.",
+        "byProvince": "Province-specific rates",
+        "carFees": "Other car fees",
+        "plateFee": "Plate fee, {area}",
+        "roadPassenger": "Road fee / year (passenger)",
+        "roadCargo": "Road fee / year (cargo)",
+        "insurance": {
+          "under6Seats": "Liability insurance / year (under 6 seats)",
+          "from6To11Seats": "Liability insurance / year (6–11 seats)",
+          "cargo": "Liability insurance / year (cargo)",
+          "scooter": "Liability insurance / year"
+        },
+        "inspectionFee": "Inspection fee",
+        "otherFees": "Other fees",
+        "cargoSegments": "Segments charged as cargo vehicles",
+        "cargoSegmentsHint": "Comma separated, matching segment names in the vehicle catalog (e.g. Pickup, VAN).",
+        "scooter": "E-scooters",
+        "scooterTaxAreaI": "Registration tax (area I)",
+        "scooterTaxOther": "Registration tax (other areas)",
+        "roadScooter": "Road fee / year",
+        "scooterPlate": "Scooter plate fee",
+        "scooterPlateHint": "Fee depends on the scooter price: price thresholds split it into ranges, each area has one fee per range.",
+        "bracket": "Threshold {n}",
+        "addBracket": "Add threshold",
+        "removeBracket": "Remove last threshold",
+        "bracketUnder": "Under {price}",
+        "bracketOver": "Over {price}",
+        "millionShort": "M",
+        "areas": {
+          "areaI": "Area I",
+          "areaII": "Area II",
+          "areaIII": "Area III"
+        },
+        "areasTitle": "Fee areas",
+        "areasHint": "Provinces not in area I or II count as area III.",
+        "promotions": "Promotions",
+        "discountPercent": "Discount (% of price)",
+        "discountAmount": "Discount amount"
+      },
+      "loanForm": {
+        "general": "Down payment and terms",
+        "minDown": "Minimum down payment",
+        "maxDown": "Maximum down payment",
+        "downStep": "Down payment step",
+        "terms": "Available terms",
+        "termMonths": "{n} months",
+        "banks": "Banks",
+        "banksHint": "Fixed rate for the first months, floating afterwards. Reference figures.",
+        "bankName": "Bank name",
+        "rate": "Fixed rate (%/yr)",
+        "fixedMonths": "Fixed period",
+        "floatingRate": "Floating rate (%/yr)",
+        "addBank": "Add bank",
+        "packages": "Loan packages",
+        "maxTerm": "Maximum term",
+        "customerRate": "Customer rate (%/yr)",
+        "supportMonths": "Interest support period"
+      }
     }
   }
 }
