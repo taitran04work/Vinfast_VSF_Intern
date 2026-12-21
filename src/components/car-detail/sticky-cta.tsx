@@ -16,6 +16,7 @@ export function StickyCta({
   price,
   heroId,
   endId,
+  depositPath = "/dat-coc/o-to",
 }: {
   slug: string;
   name: string;
@@ -23,6 +24,8 @@ export function StickyCta({
   price: string;
   heroId: string;
   endId: string;
+  /** Trang đặt cọc: ô tô (mặc định) hoặc xe máy điện */
+  depositPath?: "/dat-coc/o-to" | "/dat-coc/xe-may-dien";
 }) {
   const tc = useTranslations("Common");
   const [pastHero, setPastHero] = useState(false);
@@ -67,7 +70,7 @@ export function StickyCta({
           {tc("testDrive")}
         </Link>
         <Link
-          href={{ pathname: "/dat-coc/o-to", query: { model: slug } }}
+          href={{ pathname: depositPath, query: { model: slug } }}
           className={buttonVariants({ size: "sm" })}
         >
           {tc("deposit")}

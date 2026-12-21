@@ -221,6 +221,8 @@ function staggerChildren(list: HTMLElement, hide: boolean, children?: HTMLElemen
 
 function parallax(img: HTMLElement) {
   mark(img);
+  // Ảnh được phóng to 1.14 để trôi: khung phải cắt phần thừa, nếu không ảnh đè lên nội dung phía trên/dưới
+  if (img.parentElement) gsap.set(img.parentElement, { overflow: "hidden" });
   gsap.fromTo(
     img,
     { yPercent: -6, scale: 1.14 },

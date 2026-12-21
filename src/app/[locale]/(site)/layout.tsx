@@ -21,7 +21,11 @@ export default function SiteLayout({ children, params }: LayoutProps<"/[locale]"
       <SmoothScroll>
         <SkipLink />
         <SiteHeader />
-        <div id={MAIN_CONTENT_ID} tabIndex={-1} className="flex flex-1 flex-col outline-none">
+        <div
+          id={MAIN_CONTENT_ID}
+          tabIndex={-1}
+          className="flex flex-1 flex-col overflow-x-clip outline-none"
+        >
           {children}
         </div>
         <SiteFooter />

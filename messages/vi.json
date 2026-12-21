@@ -88,8 +88,15 @@
       "newsCars": "Tin ô tô điện",
       "newsScooters": "Tin xe máy điện",
       "findShowroom": "Tìm Showroom & Trạm sạc",
-      "faq": "Câu hỏi thường gặp"
-    }
+      "faq": "Câu hỏi thường gặp",
+      "loanAppraisal": "Thẩm định vay",
+      "eStore": "VF eStore",
+      "newsCompanyShort": "Công ty",
+      "newsCarsShort": "Ô tô",
+      "newsScootersShort": "Xe máy điện",
+      "hotline": "Hotline 1900 23 23 89"
+    },
+    "mainMenu": "Danh mục chính"
   },
   "Footer": {
     "title": "Chân trang",
@@ -1363,6 +1370,18 @@
       "kWh": "kWh",
       "min": "phút",
       "inch": "inch"
+    },
+    "visual": {
+      "visualTitle": "So sánh trực quan",
+      "visualHint": "Kéo để xoay từng xe, chọn màu ngay bên dưới.",
+      "view3d": "Mô hình 3D",
+      "viewPhoto": "Ảnh",
+      "no3d": "Chưa có mô hình 3D",
+      "sizeTitle": "Kích thước thực tế",
+      "length": "Dài",
+      "width": "Rộng",
+      "height": "Cao",
+      "details": "Xem chi tiết"
     }
   },
   "Tools": {

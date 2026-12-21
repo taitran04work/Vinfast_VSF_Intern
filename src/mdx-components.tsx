@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { Children, isValidElement } from "react";
 import { Link } from "@/i18n/navigation";
+import { Card, Cards, Cta, Split, Stat, Stats } from "@/components/content/blocks";
 import { Collapse, Note } from "@/components/content/collapse";
 import { SectionHeading } from "@/components/content/section-heading";
 import { NetworkMap } from "@/components/locations/network-map";
@@ -23,7 +24,11 @@ function textOf(node: React.ReactNode): string {
 const components: MDXComponents = {
   h2: ({ children }) => <SectionHeading id={slugify(textOf(children))}>{children}</SectionHeading>,
   h3: ({ children }) => <h3 className="mt-8 mb-3 text-lg font-semibold text-ink">{children}</h3>,
-  p: ({ children }) => <p className="mt-4 leading-relaxed text-body first:mt-0">{children}</p>,
+  p: ({ children }) => (
+    <p className="mt-4 max-w-[760px] text-[1.0625rem] leading-relaxed text-body first:mt-0">
+      {children}
+    </p>
+  ),
   ul: ({ children }) => (
     <ul className="mt-4 flex list-disc flex-col gap-2 pl-5 leading-relaxed text-body marker:text-muted">
       {children}
@@ -51,18 +56,28 @@ const components: MDXComponents = {
       </a>
     ),
   table: ({ children }) => (
-    <div className="mt-5 overflow-x-auto rounded-sm border border-line">
+    <div className="mt-6 overflow-x-auto rounded-lg border border-line">
       <table className="w-full min-w-[480px] border-collapse text-left text-sm">{children}</table>
     </div>
   ),
   th: ({ children }) => (
-    <th className="border-b border-line bg-surface px-4 py-3 font-semibold text-ink">{children}</th>
+    <th className="border-b border-line bg-surface-2 px-5 py-4 text-xs font-semibold tracking-wider text-ink uppercase">
+      {children}
+    </th>
   ),
   td: ({ children }) => (
-    <td className="border-b border-line px-4 py-3 align-top text-body">{children}</td>
+    <td className="border-b border-line px-5 py-4 align-top text-body [tr:last-child>&]:border-b-0">
+      {children}
+    </td>
   ),
   Collapse,
   Note,
+  Cards,
+  Card,
+  Stats,
+  Stat,
+  Split,
+  Cta,
   NetworkMap,
 };
 

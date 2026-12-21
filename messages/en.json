@@ -88,8 +88,15 @@
       "newsCars": "EV news",
       "newsScooters": "E-scooter news",
       "findShowroom": "Find showrooms & chargers",
-      "faq": "FAQ"
-    }
+      "faq": "FAQ",
+      "loanAppraisal": "Loan appraisal",
+      "eStore": "VF eStore",
+      "newsCompanyShort": "Company",
+      "newsCarsShort": "Cars",
+      "newsScootersShort": "E-scooters",
+      "hotline": "Hotline 1900 23 23 89"
+    },
+    "mainMenu": "Main menu"
   },
   "Footer": {
     "title": "Footer",
@@ -1363,6 +1370,18 @@
       "kWh": "kWh",
       "min": "min",
       "inch": "inch"
+    },
+    "visual": {
+      "visualTitle": "Visual comparison",
+      "visualHint": "Drag to rotate each car and pick a colour below it.",
+      "view3d": "3D model",
+      "viewPhoto": "Photo",
+      "no3d": "No 3D model yet",
+      "sizeTitle": "Actual dimensions",
+      "length": "Length",
+      "width": "Width",
+      "height": "Height",
+      "details": "View details"
     }
   },
   "Tools": {

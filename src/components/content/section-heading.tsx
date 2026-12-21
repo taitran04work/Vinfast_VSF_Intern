@@ -1,13 +1,20 @@
-import { ShieldCheck } from "lucide-react";
+import { sectionScroll } from "@/components/listing/constants";
+import { cn } from "@/lib/utils";
 
-/** Tiêu đề section trang nội dung: icon khiên + chữ mảnh như site gốc. `id` là đích của mục lục. */
+/**
+ * Tiêu đề section trang nội dung: vạch xanh ngắn + chữ mảnh cỡ lớn. `id` là đích của thanh mục dính
+ * (scroll-margin để không bị header + thanh mục che).
+ */
 export function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <h2
       id={id}
-      className="mt-16 mb-5 flex items-center gap-4 text-[1.75rem] leading-tight font-light text-ink first:mt-0 md:text-[2rem]"
+      className={cn(
+        "mt-20 mb-6 text-[1.75rem] leading-tight font-light tracking-[-0.02em] text-ink first:mt-0 md:text-[2.25rem]",
+        "before:mb-4 before:block before:h-0.5 before:w-10 before:bg-brand",
+        sectionScroll,
+      )}
     >
-      <ShieldCheck aria-hidden className="size-9 shrink-0 stroke-[1.25] text-ink" />
       {children}
     </h2>
   );

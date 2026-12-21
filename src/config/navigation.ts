@@ -257,20 +257,24 @@ export const hamburgerGroups: NavTab<NavLink>[] = [
       { key: "compare", href: "/so-sanh" },
       { key: "rollingCost", href: "/du-toan/lan-banh" },
       { key: "installment", href: "/du-toan/tra-gop" },
+      { key: "loanAppraisal", href: "/tham-dinh-vay" },
       { key: "bookService", href: "/dat-lich-dich-vu" },
       { key: "usageCost", href: "/du-toan/xe-may-dien" },
     ],
   },
   {
     key: "shopping",
-    items: [{ key: "accessories", href: "/phu-kien" }],
+    items: [
+      { key: "accessories", href: "/phu-kien" },
+      { key: "eStore", href: "https://shop.vinfastauto.com/vn_vi/" },
+    ],
   },
   {
     key: "news",
     items: [
-      { key: "newsCompany", href: "/tin-tuc/cong-ty" },
-      { key: "newsCars", href: "/tin-tuc/o-to-dien" },
-      { key: "newsScooters", href: "/tin-tuc/xe-may-dien" },
+      { key: "newsCompanyShort", href: "/tin-tuc/cong-ty" },
+      { key: "newsCarsShort", href: "/tin-tuc/o-to-dien" },
+      { key: "newsScootersShort", href: "/tin-tuc/xe-may-dien" },
     ],
   },
   {
@@ -278,6 +282,8 @@ export const hamburgerGroups: NavTab<NavLink>[] = [
     items: [
       { key: "findShowroom", href: "/showroom-tram-sac" },
       { key: "faq", href: "/hau-mai/cau-hoi-thuong-gap" },
+      { key: "manuals", href: "/hau-mai/tai-lieu-o-to" },
+      { key: "hotline", href: "tel:1900232389" },
     ],
   },
 ];

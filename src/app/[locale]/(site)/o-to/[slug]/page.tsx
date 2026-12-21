@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CarDetailPage } from "@/components/car-detail/car-detail-page";
+import { LegacyModelPage } from "@/components/legacy-model/legacy-model-page";
 import { carDetails } from "@/data/car-details";
+import { legacyModels, legacySlugs } from "@/data/legacy-models";
 import type { AppLocale } from "@/i18n/routing";
 import { getModel, getModels } from "@/lib/catalog";
 
@@ -12,7 +14,12 @@ import { getModel, getModels } from "@/lib/catalog";
  * không có dynamicParams), notFound() bên dưới là lớp dự phòng.
  */
 export async function generateStaticParams() {
-  return (await getModels({ type: "car" })).map((m) => ({ slug: m.slug }));
+  const cars = (await getModels({ type: "car" })).map((m) => ({ slug: m.slug }));
+  // Mẫu đã ngừng bán (Fadil, Lux, President, EBus): trang giới thiệu tĩnh từ data/legacy-models.ts
+  return [
+    ...cars,
+    ...legacySlugs.filter((s) => !cars.some((c) => c.slug === s)).map((slug) => ({ slug })),
+  ];
 }
 
 async function findCar(slug: string) {
@@ -25,6 +32,14 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/o-to/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
   const model = await findCar(slug);
+  const legacy = legacyModels[slug];
+  if (!model && legacy) {
+    return {
+      title: `${legacy.name} | VinFast`,
+      description: legacy.description[locale as AppLocale],
+      openGraph: { images: [legacy.image] },
+    };
+  }
   if (!model) return {};
   const t = await getTranslations({ locale: locale as AppLocale, namespace: "CarDetail" });
   const detail = carDetails[slug];
@@ -53,6 +68,8 @@ async function CarRoute({ params }: { params: PageProps<"/[locale]/o-to/[slug]">
   const { locale, slug } = await params;
   setRequestLocale(locale as AppLocale);
   const model = await findCar(slug);
+  const legacy = legacyModels[slug];
+  if (!model && legacy) return <LegacyModelPage model={legacy} />;
   if (!model) notFound();
   return <CarDetailPage model={model} detail={carDetails[slug]} />;
 }
