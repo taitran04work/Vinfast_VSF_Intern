@@ -215,11 +215,28 @@ export const afterSalesGroups: NavTab<NavLink>[] = [
   },
 ];
 
+/** Thẻ ảnh lớn bên phải mega menu (ảnh nền lấy theo site gốc) */
+export interface NavCard extends NavLink {
+  image: string;
+}
+
 /** 3 thẻ lớn bên phải mega menu hậu mãi */
-export const afterSalesCards: NavLink[] = [
-  { key: "bookService", href: "/dat-lich-dich-vu" },
-  { key: "findWorkshop", href: "/showroom-tram-sac" },
-  { key: "manuals", href: "/hau-mai/tai-lieu-o-to" },
+export const afterSalesCards: NavCard[] = [
+  {
+    key: "bookService",
+    href: "/dat-lich-dich-vu",
+    image: "/images/vinfast/statics/images/aftersale-shared/menu-cta-booking-2.jpg.webp",
+  },
+  {
+    key: "findWorkshop",
+    href: "/showroom-tram-sac",
+    image: "/images/vinfast/statics/images/aftersale-shared/menu-cta-workshop-1.jpg.webp",
+  },
+  {
+    key: "manuals",
+    href: "/hau-mai/tai-lieu-o-to",
+    image: "/images/vinfast/statics/images/aftersale-shared/menu-cta-document.jpg.webp",
+  },
 ];
 
 export const chargingGroups: NavTab<NavLink>[] = [
@@ -239,7 +256,11 @@ export const chargingGroups: NavTab<NavLink>[] = [
     ],
   },
 ];
-export const chargingCard: NavLink = { key: "findCharging", href: "/showroom-tram-sac" };
+export const chargingCard: NavCard = {
+  key: "findCharging",
+  href: "/showroom-tram-sac",
+  image: "/images/vinfast/01_anh-mega-menu_5.webp",
+};
 
 /** Link đơn trên thanh menu chính (không có mega menu) */
 export const simpleLinks = {

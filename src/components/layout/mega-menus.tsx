@@ -2,7 +2,8 @@
 
 import { NavigationMenu, Tabs as TabsPrimitive } from "radix-ui";
 import { useFormatter, useTranslations } from "next-intl";
-import { BookOpen, Bus, CalendarCheck, Car, ChevronRight, MapPin, Bike } from "lucide-react";
+import Image from "next/image";
+import { Bus, Car, ChevronRight, Bike } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -16,6 +17,7 @@ import {
   scooterBuyOnline,
   scooterTabs,
   scooterTools,
+  type NavCard,
   type NavLink,
 } from "@/config/navigation";
 import { cn } from "@/lib/utils";
@@ -178,22 +180,28 @@ export function ScooterMegaMenu() {
 }
 
 const groupIcon = { car: Car, scooter: Bike, bus: Bus } as const;
-const cardIcon = { bookService: CalendarCheck, findWorkshop: MapPin, manuals: BookOpen } as const;
 
-/** Thẻ lớn bên phải (site gốc dùng ảnh nền; tạm dùng nền màu thương hiệu tới T-11) */
-function FeatureCard({ link, icon: Icon }: { link: NavLink; icon: typeof MapPin }) {
+/** Thẻ ảnh lớn bên phải mega menu Hậu mãi / Pin & trạm sạc (ảnh nền + nhãn, như site gốc) */
+function FeatureCard({ card }: { card: NavCard }) {
   const t = useTranslations("Nav");
   return (
     <MenuLink
-      href={link.href}
+      href={card.href}
       className="group relative flex aspect-[4/3] w-48 flex-col justify-end overflow-hidden rounded-sm bg-navy p-4 text-white"
     >
-      <Icon
-        className="absolute top-4 left-4 size-7 text-white/70 transition-transform duration-300 group-hover:scale-110"
+      <Image
+        src={card.image}
+        alt=""
+        fill
+        sizes="192px"
+        className="object-cover transition-transform duration-300 group-hover:scale-105"
+      />
+      <span
+        className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
         aria-hidden
       />
-      <span className="text-sm font-bold tracking-wide uppercase">
-        {t(`links.${link.key}` as "links.bookService")}
+      <span className="relative text-sm font-bold tracking-wide uppercase">
+        {t(`links.${card.key}` as "links.bookService")}
       </span>
     </MenuLink>
   );
@@ -245,7 +253,7 @@ export function AfterSalesMegaMenu() {
       ))}
       <div className="ml-auto flex gap-4">
         {afterSalesCards.map((c) => (
-          <FeatureCard key={c.key} link={c} icon={cardIcon[c.key as keyof typeof cardIcon]} />
+          <FeatureCard key={c.key} card={c} />
         ))}
       </div>
     </TabsPrimitive.Root>
@@ -275,7 +283,7 @@ export function ChargingMegaMenu() {
         </div>
       ))}
       <div className="ml-auto">
-        <FeatureCard link={chargingCard} icon={MapPin} />
+        <FeatureCard card={chargingCard} />
       </div>
     </div>
   );
