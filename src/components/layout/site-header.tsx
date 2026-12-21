@@ -30,12 +30,6 @@ const sectionPrefixes: Record<MegaKey | keyof typeof simpleLinks, string[]> = {
 const navItem =
   "relative inline-flex h-header items-center gap-1 px-2.5 text-[0.9375rem] font-medium whitespace-nowrap 2xl:px-3 2xl:text-base tracking-[-0.02em] text-ink transition-colors hover:text-brand data-[state=open]:text-brand aria-[current=page]:text-brand";
 
-/** Ngăn mở menu khi chỉ rê chuột: site gốc mở mega menu bằng click (ui-ux: hover-vs-tap). */
-const clickOnly = {
-  onPointerMove: (e: React.PointerEvent) => e.preventDefault(),
-  onPointerLeave: (e: React.PointerEvent) => e.preventDefault(),
-};
-
 const megaMenus: { key: MegaKey; Panel: () => React.JSX.Element }[] = [
   { key: "cars", Panel: CarMegaMenu },
   { key: "scooters", Panel: ScooterMegaMenu },
@@ -69,24 +63,24 @@ function DesktopNav({ pathname, value, onValueChange }: DesktopNavProps & { path
 
   const mega = ({ key, Panel }: (typeof megaMenus)[number]) => (
     <NavigationMenu.Item key={key} value={key}>
-      <NavigationMenu.Trigger className={cn(navItem, isActive(key) && "text-brand")} {...clickOnly}>
+      <NavigationMenu.Trigger className={cn(navItem, isActive(key) && "text-brand")}>
         {t(key)}
         <ChevronDown
           className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-180 [[data-state=open]>&]:rotate-180"
           aria-hidden
         />
       </NavigationMenu.Trigger>
-      <NavigationMenu.Content
-        {...clickOnly}
-        className="data-[motion^=from-]:animate-[fade-in_200ms_var(--ease-out-soft)]"
-      >
+      <NavigationMenu.Content className="data-[motion^=from-]:animate-[fade-in_200ms_var(--ease-out-soft)]">
         <Panel />
       </NavigationMenu.Content>
     </NavigationMenu.Item>
   );
 
   return (
+    // Rê chuột vào mục có mũi tên là mở mega menu (Radix mặc định); chạm/bấm vẫn mở được trên màn cảm ứng
     <NavigationMenu.Root
+      delayDuration={80}
+      skipDelayDuration={300}
       value={value}
       onValueChange={onValueChange}
       aria-label={t("mainNav")}
@@ -119,7 +113,7 @@ function ActiveDesktopNav(props: DesktopNavProps) {
 }
 
 /**
- * Header dính (SPEC F-01). Desktop >= 1280px: menu ngang + 4 mega menu.
+ * Header dính (SPEC F-01). Desktop >= 1280px: menu ngang + 4 mega menu mở khi rê chuột.
  * Nhỏ hơn: logo + tài khoản + hamburger mở drawer.
  * Bàn phím: Tab tới mục menu, Enter/Space mở, mũi tên di chuyển, Esc đóng (Radix NavigationMenu).
  */

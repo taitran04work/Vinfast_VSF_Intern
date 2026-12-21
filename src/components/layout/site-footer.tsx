@@ -48,7 +48,10 @@ export async function SiteFooter() {
           className="-z-10 object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-black/40" aria-hidden />
-        <h2 id="newsletter-title" className="text-[2rem] leading-tight font-light md:text-[2.5rem]">
+        <h2
+          id="newsletter-title"
+          className="text-[2rem] leading-tight font-light text-white md:text-[2.5rem]"
+        >
           {t("newsletter.title")}
         </h2>
         <p className="mt-3 mb-6 text-lg">{t("newsletter.body")}</p>

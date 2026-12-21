@@ -19,7 +19,9 @@ export default async function Page({ params }: PageProps<"/[locale]/so-sanh">) {
   const t = await getTranslations({ locale, namespace: "Compare" });
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:py-10">
-      <h1 className="text-3xl font-semibold text-ink">{t("title")}</h1>
+      <h1 className="text-[2rem] leading-tight font-light tracking-[-0.02em] text-ink md:text-[2.75rem]">
+        {t("title")}
+      </h1>
       <p className="mt-2 mb-6 text-body">{t("description")}</p>
       <CarCompare
         cars={await getModels({ type: "car" })}

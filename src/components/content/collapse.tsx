@@ -23,7 +23,9 @@ export function Collapse({
       id={id}
       className={cn(
         "group",
-        legal ? "border border-line bg-white open:shadow-sm" : "border-b border-line",
+        legal
+          ? "border border-line bg-white open:shadow-sm"
+          : "mt-3 rounded-lg border border-line bg-white px-5 transition-shadow open:shadow-[0_12px_32px_-20px_rgba(0,0,0,0.3)] md:px-6",
       )}
     >
       <summary
@@ -40,7 +42,12 @@ export function Collapse({
           className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none"
         />
       </summary>
-      <div className={cn("pb-5 text-body", legal && "border-t border-line px-4 pt-4 md:px-5")}>
+      <div
+        className={cn(
+          "pb-5 text-body",
+          legal ? "border-t border-line px-4 pt-4 md:px-5" : "-mt-1 text-[0.9375rem]",
+        )}
+      >
         {children}
       </div>
     </details>

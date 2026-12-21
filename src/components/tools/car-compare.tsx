@@ -1,7 +1,6 @@
 "use client";
 
 import { Fragment, useId, useState } from "react";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Check, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +9,7 @@ import { Link } from "@/i18n/navigation";
 import type { CarSpecs, CatalogVehicle, SpecRowDef, SpecValue } from "@/lib/catalog/types";
 import { formatNumber, formatVnd } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { CompareVisual } from "./compare-visual";
 import type messages from "../../../messages/vi.json";
 
 type Msg = (typeof messages)["Compare"];
@@ -185,27 +185,26 @@ export function CarCompare({
                     <option value="">—</option>
                   )}
                 </NativeSelect>
-                {car?.image && (
-                  <Image
-                    src={car.image}
-                    alt={car.name}
-                    width={320}
-                    height={180}
-                    className="hidden aspect-video w-full object-contain sm:block"
-                  />
-                )}
               </div>
             );
           })}
         </div>
       </div>
 
+      <CompareVisual
+        specs={specs}
+        picked={cols.map((c) => {
+          const car = cars.find((x) => x.slug === c.model);
+          return car ? { car, variant: c.variant } : null;
+        })}
+      />
+
       {filled.length < 2 && filter !== "all" ? (
         <p className="py-10 text-center text-body">{t("needTwo")}</p>
       ) : groups.length === 0 ? (
         <p className="py-10 text-center text-body">{t("emptyFilter")}</p>
       ) : (
-        <table className="mt-2 w-full text-sm">
+        <table className="mt-10 w-full text-sm">
           <caption className="sr-only">{t("caption")}</caption>
           {groups.map((g) => (
             <tbody key={g.key}>

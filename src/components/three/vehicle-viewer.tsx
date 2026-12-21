@@ -376,19 +376,21 @@ export function VehicleViewer({
         </>
       )}
 
+      {/* Ẩn khi đang tải (thanh tiến độ nằm cùng chỗ); chừa chỗ cho cụm nút điều khiển bên phải */}
       {!interior &&
+        mode !== "loading" &&
         (vehicle.credit ? (
           <a
             href={vehicle.credit.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute top-3 left-3 text-[0.6875rem] text-subtle hover:text-ink hover:underline sm:top-auto sm:bottom-3"
+            className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] text-[0.6875rem] leading-snug text-subtle hover:text-ink hover:underline sm:top-auto sm:bottom-3 sm:max-w-[calc(100%-13rem)]"
           >
             {t("credit", { author: vehicle.credit.author })}
           </a>
         ) : (
           // Model tự dựng bằng code (scripts/build-car-models.mjs): ghi rõ là mô hình minh hoạ
-          <span className="absolute top-3 left-3 text-[0.6875rem] text-subtle sm:top-auto sm:bottom-3">
+          <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] text-[0.6875rem] leading-snug text-subtle sm:top-auto sm:bottom-3 sm:max-w-[calc(100%-13rem)]">
             {t("selfBuilt")}
           </span>
         ))}
