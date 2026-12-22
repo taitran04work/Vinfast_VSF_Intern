@@ -10,8 +10,9 @@
  */
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import type { FeeConfig, LoanConfig } from "@/lib/estimate";
+import type { EnergyConfig, FeeConfig, LoanConfig } from "@/lib/estimate";
 import carSpecsFile from "../../../data/catalog/car-specs.json";
+import energyFile from "../../../data/catalog/energy.json";
 import feesFile from "../../../data/catalog/fees.json";
 import loansFile from "../../../data/catalog/loans.json";
 import locationsFile from "../../../data/catalog/locations.json";
@@ -127,6 +128,11 @@ export function getBookingConfig(): { timeslots: string[]; groups: ServiceGroup[
 /** Thông số so sánh ô tô (F-24) */
 export function getCarSpecs(): CarSpecs {
   return carSpecsFile as CarSpecs;
+}
+
+/** Giá xăng, dầu, điện sạc cho khối so sánh nhiên liệu (F-13) */
+export function getEnergyConfig(): EnergyConfig {
+  return energyFile;
 }
 
 /**

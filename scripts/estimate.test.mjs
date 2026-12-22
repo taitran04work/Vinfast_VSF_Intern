@@ -2,9 +2,16 @@
 // Chạy: npm test (Node 22, --experimental-strip-types để import thẳng file .ts).
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import energy from "../data/catalog/energy.json" with { type: "json" };
 import fees from "../data/catalog/fees.json" with { type: "json" };
 import loans from "../data/catalog/loans.json" with { type: "json" };
-import { loanSchedule, onRoadCost } from "../src/lib/estimate.ts";
+import {
+  fuelComparison,
+  loanByYear,
+  loanSchedule,
+  monthsBetween,
+  onRoadCost,
+} from "../src/lib/estimate.ts";
 
 const car = { type: "car", segment: "D-SUV", seats: 5, vinclub: "none", programs: [] };
 
@@ -105,4 +112,67 @@ test("gói VinFast hỗ trợ lãi: khách trả 6% trong thời gian hỗ trợ
   assert.equal(r.rows[35].support > 0, true);
   assert.equal(r.rows[36].support, 0); // hết 36 tháng hỗ trợ
   assert.equal(r.totalPayable, r.loanAmount + r.totalInterest - r.totalSupport);
+});
+
+test("gói thường từ API có customerRate = null: không tính là gói hỗ trợ", () => {
+  const input = {
+    price: 860_000_000,
+    downPaymentPercent: 20,
+    termMonths: 60,
+    bank: loans.banks[0],
+  };
+  const pkg = {
+    code: "standard",
+    maxTermMonths: 96,
+    types: ["car"],
+    customerRate: null,
+    supportMonths: null,
+  };
+  assert.deepEqual(loanSchedule({ ...input, pkg }), loanSchedule(input));
+});
+
+test("gộp theo năm: tổng các năm bằng tổng khoản vay, năm cuối hết nợ", () => {
+  const pkg = loans.packages.find((p) => p.code === "vinfastSupport");
+  const r = loanSchedule({
+    price: 700_000_000,
+    downPaymentPercent: 20,
+    termMonths: 60,
+    bank: loans.banks[0],
+    pkg,
+  });
+  const years = loanByYear(r.rows);
+  const sum = (k) => years.reduce((s, y) => s + y[k], 0);
+  assert.equal(years.length, 5);
+  assert.equal(sum("principal"), r.loanAmount);
+  assert.equal(sum("interest"), r.totalInterest);
+  assert.equal(sum("payment"), r.totalPayable);
+  assert.equal(years.at(-1).closing, 0);
+});
+
+const drive = { kmPerMonth: 1500, fuel: "petrol", litresPer100: 8, kwhPer100: 14 };
+
+test("so sánh nhiên liệu: miễn phí sạc 25 tháng đầu, sau đó tính tiền điện", () => {
+  const r = fuelComparison({ ...drive, freeCharging: true }, energy);
+  assert.equal(r.freeMonths, 25); // 17/12/2026 -> 10/02/2029
+  assert.deepEqual(r.month, { fuel: 120 * 18_044, electric: 0 });
+  assert.deepEqual(
+    r.byYear.map((y) => y.electric),
+    [0, 0, 11, 12, 12].map((m) => m * 210 * 3858),
+  );
+  assert.equal(r.total.fuel, 120 * 18_044 * 60);
+  assert.equal(r.total.electric, 35 * 210 * 3858);
+});
+
+test("so sánh nhiên liệu: không miễn phí sạc, dầu diesel, 0 km", () => {
+  const r = fuelComparison({ ...drive, fuel: "diesel", freeCharging: false }, energy);
+  assert.deepEqual(r.month, { fuel: 120 * 22_188, electric: 210 * 3858 });
+  assert.equal(r.total.electric, r.year.electric * 5);
+  const zero = fuelComparison({ ...drive, kmPerMonth: 0, freeCharging: false }, energy);
+  assert.deepEqual(zero.total, { fuel: 0, electric: 0 });
+});
+
+test("số tháng giữa hai ngày: chỉ tính tháng trọn vẹn, không âm", () => {
+  assert.equal(monthsBetween("2026-12-17", "2027-01-16"), 0);
+  assert.equal(monthsBetween("2026-12-17", "2027-01-17"), 1);
+  assert.equal(monthsBetween("2029-03-01", "2029-02-10"), 0);
 });

@@ -7,7 +7,7 @@ import { LegacyModelPage } from "@/components/legacy-model/legacy-model-page";
 import { carDetails } from "@/data/car-details";
 import { legacyModels, legacySlugs } from "@/data/legacy-models";
 import type { AppLocale } from "@/i18n/routing";
-import { getModel, getModels } from "@/lib/catalog";
+import { getCarSpecs, getEnergyConfig, getModel, getModels } from "@/lib/catalog";
 
 /**
  * Mọi ô tô trong danh mục lúc build được prerender; xe admin thêm sau đó render lúc có request đầu tiên. Slug lạ: proxy.ts chuyển sang 404 trước khi stream (cacheComponents
@@ -71,7 +71,14 @@ async function CarRoute({ params }: { params: PageProps<"/[locale]/o-to/[slug]">
   const legacy = legacyModels[slug];
   if (!model && legacy) return <LegacyModelPage model={legacy} />;
   if (!model) notFound();
-  return <CarDetailPage model={model} detail={carDetails[slug]} />;
+  return (
+    <CarDetailPage
+      model={model}
+      detail={carDetails[slug]}
+      specs={getCarSpecs().models[slug]}
+      energy={getEnergyConfig()}
+    />
+  );
 }
 
 function CarDetailSkeleton() {

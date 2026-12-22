@@ -12,7 +12,8 @@ import type { CatalogVehicle, Province } from "@/lib/catalog/types";
 import { onRoadCost, standardCarTaxRate, type FeeConfig } from "@/lib/estimate";
 import { formatNumber, formatVnd } from "@/lib/format";
 import type messages from "../../../messages/vi.json";
-import { defaultSel, selPrice, VehicleFields, type VehicleSel } from "./vehicle-fields";
+import { ColorField, defaultSel, selPrice, VehicleFields, type VehicleSel } from "./vehicle-fields";
+import { VehicleStage } from "./vehicle-stage";
 
 type Msg = (typeof messages)["Tools"]["onRoad"];
 type Tier = keyof Msg["vinclubTier"];
@@ -102,9 +103,11 @@ function Estimator({
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_26rem]">
       <div className="space-y-6">
+        <VehicleStage key={model.slug} model={model} colorId={sel.exterior} />
+        <ColorField model={model} value={sel} onChange={setSel} />
         <section className="space-y-4">
           <h2 className="text-lg font-semibold text-ink">{t("onRoad.vehicle")}</h2>
-          <VehicleFields models={models} value={sel} onChange={setSel} />
+          <VehicleFields models={models} value={sel} onChange={setSel} showColor={false} />
         </section>
         <section className="space-y-4">
           <h2 className="text-lg font-semibold text-ink">{t("onRoad.promotions")}</h2>

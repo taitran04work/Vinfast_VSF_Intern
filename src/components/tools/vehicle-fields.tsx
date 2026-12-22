@@ -4,8 +4,11 @@ import { useId } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Field } from "@/components/ui/field";
 import { NativeSelect } from "@/components/ui/input";
+import { SwatchGroup } from "@/components/ui/swatch";
+import { vehicles3D } from "@/data/vehicles-3d";
 import type { CatalogVehicle } from "@/lib/catalog/types";
 import { formatVnd } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 export type Battery = "included" | "rental";
 export type VehicleSel = { model: string; variant: string; exterior: string; battery: Battery };
@@ -53,7 +56,6 @@ export function VehicleFields({
   const locale = useLocale() as "vi" | "en";
   const id = useId();
   const model = models.find((m) => m.slug === value.model) ?? models[0];
-  const exterior = model.colors.filter((c) => c.type === "exterior");
   const cars = models.filter((m) => m.type === "car");
   const scooters = models.filter((m) => m.type !== "car");
   const option = (m: CatalogVehicle) => (
@@ -114,22 +116,56 @@ export function VehicleFields({
           </NativeSelect>
         </Field>
       )}
-      {showColor && exterior.length > 0 && (
-        <Field label={t("color")} htmlFor={`${id}-color`}>
-          <NativeSelect
-            id={`${id}-color`}
-            value={value.exterior}
-            onChange={(e) => onChange({ ...value, exterior: e.target.value })}
-          >
-            {exterior.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}
-                {c.surcharge ? ` (+${formatVnd(c.surcharge, locale)})` : ""}
-              </option>
-            ))}
-          </NativeSelect>
-        </Field>
+      {showColor && (
+        <ColorField model={model} value={value} onChange={onChange} className="sm:col-span-2" />
       )}
+    </div>
+  );
+}
+
+/** Chọn màu ngoại thất bằng ô màu; tên và phụ phí của màu đang chọn ghi cạnh nhãn */
+export function ColorField({
+  model,
+  value,
+  onChange,
+  className,
+}: {
+  model: CatalogVehicle;
+  value: VehicleSel;
+  onChange: (sel: VehicleSel) => void;
+  className?: string;
+}) {
+  const t = useTranslations("Tools");
+  const locale = useLocale() as "vi" | "en";
+  const exterior = model.colors.filter((c) => c.type === "exterior");
+  if (!exterior.length) return null;
+  const current = exterior.find((c) => c.slug === value.exterior);
+  // Ưu tiên ô màu của model 3D: có gradient cho màu hai tông
+  const paints = vehicles3D[model.slug]?.colors;
+
+  return (
+    <div className={cn("flex flex-col gap-3", className)}>
+      <p aria-live="polite" className="text-sm font-medium text-ink">
+        {t("color")}
+        {current && (
+          <span className="font-normal text-body">
+            {": "}
+            {current.name}
+            {current.surcharge ? ` (+${formatVnd(current.surcharge, locale)})` : ""}
+          </span>
+        )}
+      </p>
+      <SwatchGroup
+        shape="round"
+        label={t("color")}
+        value={value.exterior}
+        onValueChange={(exterior) => onChange({ ...value, exterior })}
+        options={exterior.map((c) => ({
+          value: c.slug,
+          name: c.surcharge ? `${c.name} (+${formatVnd(c.surcharge, locale)})` : c.name,
+          color: paints?.find((p) => p.id === c.slug)?.swatch ?? c.hex,
+        }))}
+      />
     </div>
   );
 }

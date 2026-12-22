@@ -33,6 +33,8 @@ File gốc tải từ Sketchfab (cần đăng nhập) đặt tại `assets-src/m
 
 Các trang đời mới và bản Green dùng chung model với xe gốc: VF 8 Thế hệ mới → VF 8; VF 6 Mới, Nerio Green → VF 6; VF 5 Mới, VF 5 Green, Herio Green → VF 5; VF Limo Green → VF MPV 7; Minio Green → VF 2.
 
+`public/models/scooter-{rasad,vero-x}.glb` dựng cùng cách bằng `node scripts/build-scooter-models.mjs` (khoảng 30 giây), dáng xe lấy từ đường viền ảnh sản phẩm RASAD và VERO X.
+
 ## Thư viện chép vào `public`
 
 | Thư mục        | Nguồn                                                                                                                | Giấy phép  |

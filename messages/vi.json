@@ -494,7 +494,17 @@
         "emailInvalid": "Email chưa đúng định dạng, ví dụ: ten@gmail.com.",
         "consentRequired": "Vui lòng đồng ý với chính sách để VinFast liên hệ tư vấn."
       },
-      "rateLimited": "Bạn gửi quá nhiều lần. Vui lòng thử lại sau ít phút."
+      "rateLimited": "Bạn gửi quá nhiều lần. Vui lòng thử lại sau ít phút.",
+      "province": "Tỉnh thành",
+      "provincePlaceholder": "Chọn tỉnh thành",
+      "plan": "Kế hoạch sở hữu xe",
+      "planPlaceholder": "Chọn thời gian",
+      "plans": {
+        "now": "Trong tháng này",
+        "1-3-months": "1 đến 3 tháng tới",
+        "later": "Sau 3 tháng",
+        "undecided": "Chưa quyết định"
+      }
     }
   },
   "Content": {
@@ -750,6 +760,42 @@
           "title": "Thùng hàng phía sau",
           "description": "Thùng hàng mở rộng cho đồ thể thao, cắm trại hay chở hàng, là chất riêng của dòng bán tải."
         }
+      },
+      "rasad": {
+        "headlight": {
+          "title": "Đèn LED phía trước",
+          "description": "Cụm đèn LED đặt giữa đầu xe, chiếu sáng rõ khi đi tối."
+        },
+        "seat": {
+          "title": "Yên xe",
+          "description": "Yên đủ chỗ cho hai người, bên dưới là khoang chứa đồ."
+        },
+        "wheel": {
+          "title": "Bánh trước",
+          "description": "Vành đúc đi cùng phanh đĩa ở bánh trước."
+        },
+        "taillight": {
+          "title": "Đuôi xe",
+          "description": "Đèn hậu đặt cao ở đuôi xe, giúp xe phía sau dễ quan sát."
+        }
+      },
+      "vero-x": {
+        "headlight": {
+          "title": "Đèn LED phía trước",
+          "description": "Cụm đèn LED đặt giữa đầu xe, chiếu sáng rõ khi đi tối."
+        },
+        "seat": {
+          "title": "Yên xe",
+          "description": "Yên đủ chỗ cho hai người, bên dưới là khoang chứa đồ."
+        },
+        "wheel": {
+          "title": "Bánh trước",
+          "description": "Vành đúc đi cùng phanh đĩa ở bánh trước."
+        },
+        "taillight": {
+          "title": "Đuôi xe",
+          "description": "Đèn hậu đặt cao ở đuôi xe, giúp xe phía sau dễ quan sát."
+        }
       }
     }
   },
@@ -984,7 +1030,14 @@
       "newsletter": "Tôi muốn nhận thông tin ưu đãi từ VinFast",
       "consent": "Tôi đồng ý với <link>chính sách bảo vệ dữ liệu cá nhân</link> của VinFast",
       "success": "Đăng ký lái thử thành công",
-      "successText": "Lịch lái thử {model} ngày {date}, {timeslot} đã được ghi nhận. VinFast sẽ liên hệ xác nhận."
+      "successText": "Lịch lái thử {model} ngày {date}, {timeslot} đã được ghi nhận. VinFast sẽ liên hệ xác nhận.",
+      "addressHint": "Điền nếu bạn muốn lái thử tại nhà.",
+      "license": "Bạn cần có giấy phép lái xe để lái thử.",
+      "hotline": "Cần hỗ trợ? Gọi hotline",
+      "chooseModel": "Chọn mẫu xe",
+      "searchPlaceholder": "Tìm xe, ví dụ: VF 8, Evo",
+      "noModel": "Không có xe nào khớp. Thử tên ngắn hơn, ví dụ “VF 8” hoặc “Evo”.",
+      "viewColor": "Màu xe đang xem"
     },
     "service": {
       "metaTitle": "Đặt lịch dịch vụ bảo dưỡng",
@@ -1268,6 +1321,34 @@
         "q": "Đặt cọc {name} online như thế nào?",
         "a": "Bấm “Đặt cọc ngay”, chọn phiên bản, màu xe và điểm nhận xe, rồi thanh toán tiền cọc. Tư vấn viên VinFast sẽ liên hệ để hướng dẫn thủ tục và hẹn lịch nhận xe."
       }
+    },
+    "fuel": {
+      "title": "So sánh chi phí nhiên liệu",
+      "subtitle": "Nhập thói quen đi lại của bạn để xem {name} tiết kiệm bao nhiêu so với xe xăng hoặc dầu.",
+      "km": "Quãng đường mỗi tháng (km)",
+      "fuel": "Xe đang so sánh chạy",
+      "petrol": "Xăng",
+      "diesel": "Dầu",
+      "car": {
+        "petrol": "Xe xăng",
+        "diesel": "Xe dầu"
+      },
+      "litres": "Mức tiêu thụ (lít/100 km)",
+      "fuelPrice": "Giá nhiên liệu: {price}/lít",
+      "free": "Tính miễn phí sạc đến {until} (tối đa {count} lần/tháng tại trạm V-GREEN)",
+      "saving": "Tiết kiệm trong 5 năm",
+      "extra": "Tốn thêm trong 5 năm",
+      "chartTitle": "Chi phí mỗi năm (triệu đồng)",
+      "year": "Năm {year}",
+      "tableLabel": "Chi phí nhiên liệu và tiền điện",
+      "perMonth": "Mỗi tháng",
+      "firstYear": "Năm đầu",
+      "fiveYears": "5 năm",
+      "diff": "Tiết kiệm",
+      "afterFree": "Hết thời gian miễn phí, tiền điện khoảng {price}/tháng.",
+      "kwhNote": "Điện năng ước tính {kwh} kWh/100 km, tính từ dung lượng pin và quãng đường công bố; thực tế thường cao hơn.",
+      "kwhAssumed": "Xe chưa công bố dung lượng pin nên tạm tính {kwh} kWh/100 km.",
+      "priceNote": "Đơn giá sạc {electricity}/kWh. Giá nhiên liệu ngày {date}, giữ nguyên trong 5 năm. Kết quả chỉ để tham khảo."
     }
   },
   "Compare": {
@@ -1457,8 +1538,6 @@
       "term": "Thời gian vay",
       "months": "{count} tháng",
       "downPayment": "Trả trước",
-      "rateNote": "Lãi suất {rate}/năm cố định {fixed} tháng đầu, sau đó thả nổi khoảng {floating}/năm.",
-      "supportNote": "Gói hỗ trợ: khách trả {rate}/năm trong {months} tháng đầu, VinFast trả phần lãi chênh lệch.",
       "result": "Kết quả dự toán",
       "loanPrice": "Giá tính vay",
       "downPaymentAmount": "Trả trước ({percent}%)",
@@ -1479,7 +1558,37 @@
         "payment": "Khách trả",
         "closing": "Dư nợ cuối kỳ",
         "total": "Tổng"
-      }
+      },
+      "decreaseDown": "Giảm trả trước",
+      "increaseDown": "Tăng trả trước",
+      "fixedFor": "Cố định {months} tháng, sau đó khoảng {rate}",
+      "packageHint": {
+        "standard": "Theo lãi suất ngân hàng bạn chọn",
+        "vinfastSupport": "Khách trả {rate}/năm trong {months} tháng đầu"
+      },
+      "highest": "Cao nhất (tháng {month})",
+      "last": "Tháng cuối",
+      "yearTotal": "Tổng trả theo năm",
+      "chartNote": "Đơn vị: triệu đồng. Bấm vào một năm để xem 12 tháng của năm đó.",
+      "year": "Năm {year}",
+      "youInterest": "Lãi khách trả",
+      "byYear": "Theo năm",
+      "byMonth": "Theo tháng",
+      "viewResult": "Xem chi tiết",
+      "appraisal": "Đăng ký thẩm định vay",
+      "yearCol": "Năm",
+      "years": "{count} năm",
+      "rate": "Lãi suất (%/năm)",
+      "rateHint": "Áp dụng {months} tháng đầu, bạn có thể tự chỉnh.",
+      "rateReset": "Về mức của {bank} ({rate})",
+      "decreaseRate": "Giảm lãi suất",
+      "increaseRate": "Tăng lãi suất",
+      "chartNoteMonth": "Đơn vị: triệu đồng. Rê chuột hoặc chạm vào cột để xem chi tiết.",
+      "monthTotal": "Trả từng tháng trong năm {year}",
+      "month": "Tháng {month}",
+      "yearOf": "Năm {year}/{count}",
+      "prevYear": "Năm trước",
+      "nextYear": "Năm sau"
     }
   },
   "Admin": {

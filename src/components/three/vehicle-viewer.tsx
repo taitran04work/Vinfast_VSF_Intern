@@ -341,7 +341,7 @@ export function VehicleViewer({
         <>
           <p
             className={cn(
-              "pointer-events-none absolute bottom-17 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs text-body shadow-sm transition-opacity duration-500 sm:top-3 sm:bottom-auto",
+              "pointer-events-none absolute bottom-15 left-1/2 inline-flex w-max max-w-[calc(100%-1rem)] -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] text-body shadow-sm transition-opacity duration-500 sm:top-3 sm:bottom-auto sm:text-xs",
               interacted ? "opacity-0" : "opacity-100",
             )}
           >

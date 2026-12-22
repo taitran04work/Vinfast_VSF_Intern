@@ -487,7 +487,66 @@ const selfBuiltVehicles3D: Record<string, Vehicle3D> = {
   "vf-wild": vfWild,
 };
 
+/** Màu xe máy theo danh mục (data/catalog/vehicles.json); mỗi xe mới có một ảnh nên mọi màu dùng chung ảnh */
+const SCOOTER_PAINTS: Omit<VehicleColor, "image">[] = [
+  {
+    id: "trang",
+    name: "Trắng",
+    swatch: "#F4F4F2",
+    paint: { hex: WHITE, metalness: 0.05, roughness: 0.28 },
+  },
+  {
+    id: "den",
+    name: "Đen",
+    swatch: "#17181B",
+    paint: { hex: "#141414", metalness: 0.45, roughness: 0.22 },
+  },
+  {
+    id: "do",
+    name: "Đỏ",
+    swatch: "#B3202A",
+    paint: { hex: "#A81419", metalness: 0.4, roughness: 0.28 },
+  },
+  {
+    id: "xanh",
+    name: "Xanh",
+    swatch: "#2C5D8F",
+    paint: { hex: "#2C5D8F", metalness: 0.5, roughness: 0.28 },
+  },
+];
+
+/** Xe máy nhóm tự dựng (scripts/build-scooter-models.mjs); vị trí hotspot do script in ra */
+function scooter(slug: string, name: string, image: string, hotspots: Hotspot[]): Vehicle3D {
+  return {
+    slug,
+    name,
+    modelUrl: `/models/scooter-${slug}.glb`,
+    paintMaterial: "Car_Paint",
+    hotspots,
+    interior: [],
+    colors: SCOOTER_PAINTS.map((c) => ({ ...c, image })),
+  };
+}
+
+const SEAT = { polar: 0.8, normal: [0, 1, 0] as [number, number, number] };
+
+const scooterVehicles3D: Record<string, Vehicle3D> = {
+  rasad: scooter("rasad", "RASAD", "/images/vinfast/hinh-anh-vinfast-rasad-mau-nau-tia-home.webp", [
+    { id: "headlight", position: [0.09, 0.74, 0.6] },
+    { id: "seat", position: [0, 0.73, -0.25], ...SEAT },
+    { id: "wheel", position: [0.07, 0.26, 0.71] },
+    { id: "taillight", position: [0.06, 0.74, -0.81] },
+  ]),
+  "vero-x": scooter("vero-x", "VERO X", "/images/vinfast/vinfast-verox-home.webp", [
+    { id: "headlight", position: [0.04, 1.03, 0.5] },
+    { id: "seat", position: [0, 0.77, -0.3], ...SEAT },
+    { id: "wheel", position: [0.06, 0.24, 0.69] },
+    { id: "taillight", position: [0.05, 0.67, -0.73] },
+  ]),
+};
+
 export const vehicles3D: Record<string, Vehicle3D> = {
   ...downloadedVehicles3D,
   ...selfBuiltVehicles3D,
+  ...scooterVehicles3D,
 };

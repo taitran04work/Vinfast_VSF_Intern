@@ -5,6 +5,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { EcosystemSection } from "@/components/home/static-sections";
 import { sectionScroll } from "@/components/listing/constants";
 import { LEAD_FORM_ID, LeadForm } from "@/components/listing/lead-form";
+import { HeroVehicle } from "@/components/three/hero-vehicle";
 import {
   Accordion,
   AccordionContent,
@@ -14,10 +15,12 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { rangeNote, type CarDetail, type Localized } from "@/data/car-details";
 import { carCatalog, listingImages } from "@/data/listing";
-import type { CatalogVehicle } from "@/lib/catalog/types";
+import type { CarSpecs, CatalogVehicle } from "@/lib/catalog/types";
+import type { EnergyConfig } from "@/lib/estimate";
 import { formatVnd, shortPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { ColorConfigurator } from "./color-configurator";
+import { FuelComparison, type FuelVariant } from "./fuel-comparison";
 import { SectionNav } from "./section-nav";
 import { SpecTabs, type SpecTable } from "./spec-tabs";
 import { HorizontalTrack } from "@/components/motion/horizontal-track";
@@ -39,9 +42,20 @@ const SECTION = {
  * thường gặp, form đăng ký tư vấn, thanh CTA dính.
  * Xe có trong data/car-details.ts có đủ các khối; xe khác dựng trang rút gọn từ catalog (hero, màu &
  * phiên bản, thông số cơ bản, câu hỏi chung) để link từ menu và trang chủ không bị 404.
- * Khối so sánh chi phí nhiên liệu (F-13) thuộc T-15, chèn sau "Màu sắc".
+ * Khối so sánh chi phí nhiên liệu (F-13) nằm sau "Màu sắc", có ở mọi xe.
  */
-export function CarDetailPage({ model, detail }: { model: CatalogVehicle; detail?: CarDetail }) {
+export function CarDetailPage({
+  model,
+  detail,
+  specs,
+  energy,
+}: {
+  model: CatalogVehicle;
+  detail?: CarDetail;
+  /** Thông số theo phiên bản (car-specs.json), dùng dung lượng pin để tính tiền điện */
+  specs?: CarSpecs["models"][string];
+  energy: EnergyConfig;
+}) {
   const t = useTranslations("CarDetail");
   const tc = useTranslations("Common");
   const tp = useTranslations("Price");
@@ -97,6 +111,18 @@ export function CarDetailPage({ model, detail }: { model: CatalogVehicle; detail
           warranty={detail ? l(detail.warranty) : undefined}
           brochure={detail?.brochure}
         />
+      </Section>
+
+      <Section id="chi-phi-nhien-lieu" className={detail ? undefined : "border-b border-line"}>
+        <SectionTitle title={t("fuel.title")} subtitle={t("fuel.subtitle", { name: model.name })} />
+        <div className="mx-auto mt-8 max-w-[1200px]">
+          <FuelComparison
+            name={model.name}
+            variants={fuelVariants(model, detail, specs)}
+            defaultLitres={model.seats >= 7 ? 10 : model.seats <= 4 ? 5.5 : 8}
+            energy={energy}
+          />
+        </div>
       </Section>
 
       {detail && (
@@ -299,18 +325,13 @@ function Hero({
         className="bg-gradient-to-b from-white to-surface px-4 pt-10 pb-6 text-center md:pt-14"
       >
         {text}
-        <div className="relative mx-auto mt-6 aspect-[100/53] w-full max-w-[960px]">
-          {model.image && (
-            <Image
-              src={model.image}
-              alt={model.name}
-              fill
-              priority
-              sizes="(min-width: 1024px) 960px, 100vw"
-              className="object-contain"
-            />
-          )}
-        </div>
+        <HeroVehicle
+          slug={model.slug}
+          image={model.image}
+          alt={model.name}
+          sizes="(min-width: 1024px) 960px, 100vw"
+          className="mx-auto mt-6 aspect-[4/3] w-full max-w-[960px] sm:aspect-[100/53]"
+        />
       </section>
     );
   }
@@ -458,6 +479,23 @@ function Photo({
       />
     </div>
   );
+}
+
+/** Mức tiêu thụ điện theo phiên bản: dung lượng pin / quãng đường công bố. Thiếu một trong hai thì null. */
+function fuelVariants(
+  model: CatalogVehicle,
+  detail: CarDetail | undefined,
+  specs: CarSpecs["models"][string] | undefined,
+): FuelVariant[] {
+  return model.variants.map((v) => {
+    const battery = specs?.[v.slug]?.battery ?? specs?.all?.battery;
+    const range = detail?.highlights[v.slug]?.rangeKm ?? model.rangeKm;
+    return {
+      slug: v.slug,
+      name: v.name,
+      kwhPer100: typeof battery === "number" && range ? (battery / range) * 100 : null,
+    };
+  });
 }
 
 type T = ReturnType<typeof useTranslations<"CarDetail">>;

@@ -31,7 +31,8 @@ export function useBookingSubmit() {
   const [formError, setFormError] = useState<string>();
   const [done, setDone] = useState<BookingOut>();
 
-  async function submit(body: Record<string, unknown>) {
+  /** Trả tên các trường API báo lỗi; rỗng khi thành công hoặc lỗi chung (formError) */
+  async function submit(body: Record<string, unknown>): Promise<string[]> {
     setPending(true);
     setFormError(undefined);
     const res = await api<BookingOut>("/bookings", { method: "POST", json: { ...body, locale } });
@@ -40,11 +41,18 @@ export function useBookingSubmit() {
       setErrors({});
       setDone(res.data);
       window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
+      return [];
     }
     const fields = fieldErrors(res.error);
     setErrors(fields);
     setFormError(Object.keys(fields).length ? undefined : message(res.error.code));
+    return Object.keys(fields);
+  }
+
+  /** Lỗi kiểm tra ngay ở trình duyệt: tên trường -> mã lỗi, cùng mã với API */
+  function fail(codes: Record<string, string>) {
+    setFormError(undefined);
+    setErrors(Object.fromEntries(Object.entries(codes).map(([k, v]) => [k, message(v)])));
   }
 
   const clear = (...keys: string[]) =>
@@ -54,7 +62,16 @@ export function useBookingSubmit() {
       return rest;
     });
 
-  return { submit, pending, errors, clear, formError, done, reset: () => setDone(undefined) };
+  return {
+    submit,
+    fail,
+    pending,
+    errors,
+    clear,
+    formError,
+    done,
+    reset: () => setDone(undefined),
+  };
 }
 
 export function BookingSuccess({

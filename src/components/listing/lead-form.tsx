@@ -9,7 +9,8 @@ import { CheckboxField } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { Input, NativeSelect } from "@/components/ui/input";
 import { Honeypot } from "@/components/ui/honeypot";
-import { submitLead, type LeadState } from "@/lib/forms";
+import type { Province } from "@/lib/catalog/types";
+import { EMPTY_LEAD, PURCHASE_PLANS, submitLead, type LeadState } from "@/lib/forms";
 
 export const LEAD_FORM_ID = "bao-gia";
 /** Sự kiện để nút "Nhận báo giá" trên thẻ xe chọn sẵn mẫu xe trong form */
@@ -18,7 +19,7 @@ export const LEAD_MODEL_EVENT = "lead:select-model";
 const initialState: LeadState = {
   status: "idle",
   errors: {},
-  values: { name: "", phone: "", email: "", model: "" },
+  values: EMPTY_LEAD,
 };
 
 /**
@@ -32,11 +33,14 @@ export function LeadForm({
   models,
   background,
   defaultModel = "",
+  provinces,
 }: {
   models: { value: string; label: string }[];
   background: string;
   /** Mẫu xe chọn sẵn (trang chi tiết xe) */
   defaultModel?: string;
+  /** Có thì form hỏi thêm tỉnh thành và kế hoạch sở hữu (trang xe máy, SPEC F-14) */
+  provinces?: Province[];
 }) {
   const t = useTranslations("Listing.lead");
   const [model, setModel] = useState(defaultModel);
@@ -155,6 +159,34 @@ export function LeadForm({
                 ))}
               </NativeSelect>
             </Field>
+            {provinces && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label={t("province")} htmlFor="lead-province">
+                  <NativeSelect
+                    id="lead-province"
+                    name="province"
+                    defaultValue={state.values.province}
+                  >
+                    <option value="">{t("provincePlaceholder")}</option>
+                    {provinces.map((p) => (
+                      <option key={p.code} value={p.code}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </NativeSelect>
+                </Field>
+                <Field label={t("plan")} htmlFor="lead-plan">
+                  <NativeSelect id="lead-plan" name="plan" defaultValue={state.values.plan}>
+                    <option value="">{t("planPlaceholder")}</option>
+                    {PURCHASE_PLANS.map((p) => (
+                      <option key={p} value={p}>
+                        {t(`plans.${p}`)}
+                      </option>
+                    ))}
+                  </NativeSelect>
+                </Field>
+              </div>
+            )}
             <div>
               <CheckboxField
                 id="lead-consent"

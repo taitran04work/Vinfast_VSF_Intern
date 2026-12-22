@@ -1,0 +1,7 @@
+{
+  "$comment": "Giá năng lượng cho khối so sánh chi phí nhiên liệu trên trang ô tô (SPEC F-13), chạy ở client, không có bảng DB. Giá bán lẻ tối đa E10 RON95-III và diesel 0,05S theo kỳ điều hành 15 giờ ngày 17/12/2026. Điện: đơn giá trạm sạc V-GREEN đã gồm VAT. Miễn phí sạc: khách cá nhân, tối đa 10 lần mỗi tháng, đến hết 10/02/2029. Giá đổi thì sửa file này rồi build lại.",
+  "asOf": "2026-12-17",
+  "fuels": { "petrol": 18044, "diesel": 22188 },
+  "electricity": 3858,
+  "freeCharging": { "until": "2029-02-10", "sessionsPerMonth": 10 }
+}

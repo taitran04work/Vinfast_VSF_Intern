@@ -494,7 +494,17 @@
         "emailInvalid": "Please enter a valid email, e.g. name@gmail.com.",
         "consentRequired": "Please accept the policy so VinFast can contact you."
       },
-      "rateLimited": "Too many submissions. Please try again in a few minutes."
+      "rateLimited": "Too many submissions. Please try again in a few minutes.",
+      "province": "Province",
+      "provincePlaceholder": "Choose a province",
+      "plan": "When you plan to buy",
+      "planPlaceholder": "Choose a time",
+      "plans": {
+        "now": "This month",
+        "1-3-months": "In 1 to 3 months",
+        "later": "After 3 months",
+        "undecided": "Not decided yet"
+      }
     }
   },
   "Content": {
@@ -750,6 +760,42 @@
           "title": "Cargo bed",
           "description": "An open bed for sports gear, camping kit or cargo: the signature of a pickup."
         }
+      },
+      "rasad": {
+        "headlight": {
+          "title": "LED headlight",
+          "description": "The LED cluster in the middle of the front lights the road clearly at night."
+        },
+        "seat": {
+          "title": "Seat",
+          "description": "Room for two, with storage underneath."
+        },
+        "wheel": {
+          "title": "Front wheel",
+          "description": "A cast wheel paired with a front disc brake."
+        },
+        "taillight": {
+          "title": "Tail",
+          "description": "The high-mounted tail light keeps you visible to traffic behind."
+        }
+      },
+      "vero-x": {
+        "headlight": {
+          "title": "LED headlight",
+          "description": "The LED cluster in the middle of the front lights the road clearly at night."
+        },
+        "seat": {
+          "title": "Seat",
+          "description": "Room for two, with storage underneath."
+        },
+        "wheel": {
+          "title": "Front wheel",
+          "description": "A cast wheel paired with a front disc brake."
+        },
+        "taillight": {
+          "title": "Tail",
+          "description": "The high-mounted tail light keeps you visible to traffic behind."
+        }
       }
     }
   },
@@ -984,7 +1030,14 @@
       "newsletter": "I want to receive offers from VinFast",
       "consent": "I agree to VinFast's <link>personal data protection policy</link>",
       "success": "Test drive booked",
-      "successText": "Your {model} test drive on {date}, {timeslot} has been recorded. VinFast will contact you to confirm."
+      "successText": "Your {model} test drive on {date}, {timeslot} has been recorded. VinFast will contact you to confirm.",
+      "addressHint": "Fill this in if you want a test drive at home.",
+      "license": "You need a driving licence to take a test drive.",
+      "hotline": "Need help? Call",
+      "chooseModel": "Choose a model",
+      "searchPlaceholder": "Search, e.g. VF 8, Evo",
+      "noModel": "No matching vehicle. Try a shorter name, such as “VF 8” or “Evo”.",
+      "viewColor": "Colour shown"
     },
     "service": {
       "metaTitle": "Book a maintenance service",
@@ -1268,6 +1321,34 @@
         "q": "How do I place a {name} deposit online?",
         "a": "Press “Deposit now”, choose the version, colour and pickup point, then pay the deposit. A VinFast consultant will contact you about paperwork and a handover date."
       }
+    },
+    "fuel": {
+      "title": "Compare fuel costs",
+      "subtitle": "Enter how you drive to see how much {name} saves against a petrol or diesel car.",
+      "km": "Distance per month (km)",
+      "fuel": "Compare with a car running on",
+      "petrol": "Petrol",
+      "diesel": "Diesel",
+      "car": {
+        "petrol": "Petrol car",
+        "diesel": "Diesel car"
+      },
+      "litres": "Fuel use (litres/100 km)",
+      "fuelPrice": "Fuel price: {price}/litre",
+      "free": "Include free charging until {until} (up to {count} sessions a month at V-GREEN stations)",
+      "saving": "Saved over 5 years",
+      "extra": "Extra cost over 5 years",
+      "chartTitle": "Cost per year (million VND)",
+      "year": "Year {year}",
+      "tableLabel": "Fuel and charging costs",
+      "perMonth": "Per month",
+      "firstYear": "First year",
+      "fiveYears": "5 years",
+      "diff": "Saving",
+      "afterFree": "Once free charging ends, electricity costs about {price} a month.",
+      "kwhNote": "Estimated use is {kwh} kWh/100 km, from battery capacity and published range; real use is usually higher.",
+      "kwhAssumed": "Battery capacity is not published yet, so {kwh} kWh/100 km is assumed.",
+      "priceNote": "Charging price {electricity}/kWh. Fuel price as of {date}, kept constant for 5 years. For reference only."
     }
   },
   "Compare": {
@@ -1457,8 +1538,6 @@
       "term": "Loan term",
       "months": "{count} months",
       "downPayment": "Down payment",
-      "rateNote": "{rate} a year fixed for the first {fixed} months, then floating at about {floating} a year.",
-      "supportNote": "Support package: you pay {rate} a year for the first {months} months and VinFast pays the difference.",
       "result": "Estimate",
       "loanPrice": "Price to finance",
       "downPaymentAmount": "Down payment ({percent}%)",
@@ -1479,7 +1558,37 @@
         "payment": "You pay",
         "closing": "Closing balance",
         "total": "Total"
-      }
+      },
+      "decreaseDown": "Decrease down payment",
+      "increaseDown": "Increase down payment",
+      "fixedFor": "Fixed for {months} months, then about {rate}",
+      "packageHint": {
+        "standard": "At the rate of the bank you choose",
+        "vinfastSupport": "You pay {rate} a year for the first {months} months"
+      },
+      "highest": "Highest (month {month})",
+      "last": "Final month",
+      "yearTotal": "Total paid per year",
+      "chartNote": "In millions of VND. Select a year to see its 12 months.",
+      "year": "Year {year}",
+      "youInterest": "Interest you pay",
+      "byYear": "By year",
+      "byMonth": "By month",
+      "viewResult": "View details",
+      "appraisal": "Apply for a loan assessment",
+      "yearCol": "Year",
+      "years": "{count} yr",
+      "rate": "Interest rate (% a year)",
+      "rateHint": "Applies to the first {months} months. You can adjust it.",
+      "rateReset": "Back to {bank}'s rate ({rate})",
+      "decreaseRate": "Decrease interest rate",
+      "increaseRate": "Increase interest rate",
+      "chartNoteMonth": "In millions of VND. Hover or tap a bar for details.",
+      "monthTotal": "Monthly payments in year {year}",
+      "month": "Month {month}",
+      "yearOf": "Year {year}/{count}",
+      "prevYear": "Previous year",
+      "nextYear": "Next year"
     }
   },
   "Admin": {

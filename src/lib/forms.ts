@@ -8,7 +8,16 @@ import { api } from "@/lib/api/client";
 
 export type LeadField = "name" | "phone" | "email" | "consent";
 export type LeadErrorCode = "nameRequired" | "phoneInvalid" | "emailInvalid" | "consentRequired";
-export type LeadValues = { name: string; phone: string; email: string; model: string };
+/** Kế hoạch sở hữu xe, lưu trong payload.purchaseTime của lead */
+export const PURCHASE_PLANS = ["now", "1-3-months", "later", "undecided"] as const;
+export type LeadValues = {
+  name: string;
+  phone: string;
+  email: string;
+  model: string;
+  province: string;
+  plan: string;
+};
 export type FormStatus = "idle" | "success" | "invalid" | "error" | "rateLimited";
 
 export type LeadState = {
@@ -22,7 +31,14 @@ export type NewsletterState = { status: FormStatus; email: string };
 
 const PHONE_RE = /^0\d{9}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const EMPTY_LEAD: LeadValues = { name: "", phone: "", email: "", model: "" };
+export const EMPTY_LEAD: LeadValues = {
+  name: "",
+  phone: "",
+  email: "",
+  model: "",
+  province: "",
+  plan: "",
+};
 
 const text = (v: FormDataEntryValue | null, max: number) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
@@ -37,6 +53,8 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
     phone: text(formData.get("phone"), 20),
     email: text(formData.get("email"), 254),
     model: text(formData.get("model"), 60),
+    province: text(formData.get("province"), 40),
+    plan: text(formData.get("plan"), 40),
   };
   const phone = values.phone.replace(/[\s.-]/g, "").replace(/^\+84/, "0");
   const consent = formData.get("consent") === "on";
@@ -55,6 +73,8 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
       phone,
       email: values.email,
       modelSlug: values.model || null,
+      provinceCode: values.province || null,
+      purchaseTime: values.plan || null,
       consent,
       website: text(formData.get("website"), 255) || null,
       source: currentPath(),

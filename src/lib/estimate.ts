@@ -60,8 +60,8 @@ export type LoanPackage = {
   maxTermMonths: number;
   types: ("car" | "scooter")[];
   /** Gói hỗ trợ: khách chỉ trả lãi này (%/năm) trong `supportMonths` tháng đầu, VinFast trả phần chênh */
-  customerRate?: number;
-  supportMonths?: number;
+  customerRate?: number | null;
+  supportMonths?: number | null;
 };
 
 export type LoanConfig = {
@@ -232,7 +232,7 @@ export function loanSchedule(input: LoanInput): LoanResult {
     const principal = month === termMonths ? balance : basePrincipal;
     const interest = Math.round((balance * rate) / 1200);
     const supported =
-      pkg?.customerRate !== undefined && month <= (pkg.supportMonths ?? 0)
+      pkg?.customerRate != null && month <= (pkg.supportMonths ?? 0)
         ? Math.max(0, rate - pkg.customerRate)
         : 0;
     const support = Math.min(interest, Math.round((balance * supported) / 1200));
@@ -257,5 +257,93 @@ export function loanSchedule(input: LoanInput): LoanResult {
     totalSupport,
     totalPayable: loanAmount + totalInterest - totalSupport,
     rows,
+  };
+}
+
+export type LoanYear = {
+  year: number;
+  principal: number;
+  interest: number;
+  support: number;
+  payment: number;
+  closing: number;
+};
+
+/** Gộp lịch trả nợ theo từng năm vay (12 tháng), cho biểu đồ và bảng rút gọn */
+export function loanByYear(rows: LoanRow[]): LoanYear[] {
+  const years: LoanYear[] = [];
+  for (const r of rows) {
+    const i = Math.floor((r.month - 1) / 12);
+    const y = (years[i] ??= {
+      year: i + 1,
+      principal: 0,
+      interest: 0,
+      support: 0,
+      payment: 0,
+      closing: 0,
+    });
+    y.principal += r.principal;
+    y.interest += r.interest;
+    y.support += r.support;
+    y.payment += r.payment;
+    y.closing = r.closing;
+  }
+  return years;
+}
+
+// --- So sánh chi phí nhiên liệu (F-13) ---
+
+export type FuelKind = "petrol" | "diesel";
+
+export type EnergyConfig = {
+  /** Ngày áp dụng giá, cũng là mốc bắt đầu tính */
+  asOf: string;
+  /** đồng/lít */
+  fuels: Record<FuelKind, number>;
+  /** đồng/kWh tại trạm sạc */
+  electricity: number;
+  freeCharging: { until: string; sessionsPerMonth: number };
+};
+
+export type FuelInput = {
+  kmPerMonth: number;
+  fuel: FuelKind;
+  /** Mức tiêu thụ của xe xăng/dầu, lít/100 km */
+  litresPer100: number;
+  /** Điện năng tiêu thụ của xe điện, kWh/100 km */
+  kwhPer100: number;
+  /** Áp dụng chính sách miễn phí sạc */
+  freeCharging: boolean;
+};
+
+/** Số tháng trọn vẹn từ ngày `from` đến ngày `to` (yyyy-mm-dd); không âm */
+export function monthsBetween(from: string, to: string): number {
+  const [y1, m1, d1] = from.split("-").map(Number);
+  const [y2, m2, d2] = to.split("-").map(Number);
+  return Math.max(0, (y2 - y1) * 12 + (m2 - m1) - (d2 < d1 ? 1 : 0));
+}
+
+/**
+ * Chi phí nhiên liệu và tiền điện từng năm trong `years` năm, giá giữ nguyên. Trong thời gian miễn phí
+ * sạc tiền điện bằng 0; các tháng sau tính theo đơn giá trạm sạc.
+ */
+export function fuelComparison(input: FuelInput, energy: EnergyConfig, years = 5) {
+  const hundredKm = input.kmPerMonth / 100;
+  const fuelMonth = hundredKm * input.litresPer100 * energy.fuels[input.fuel];
+  const paidMonth = hundredKm * input.kwhPer100 * energy.electricity;
+  const freeMonths = input.freeCharging ? monthsBetween(energy.asOf, energy.freeCharging.until) : 0;
+  const byYear = Array.from({ length: years }, (_, i) => {
+    const free = Math.min(12, Math.max(0, freeMonths - i * 12));
+    return { fuel: Math.round(fuelMonth * 12), electric: Math.round(paidMonth * (12 - free)) };
+  });
+  const total = (k: "fuel" | "electric") => byYear.reduce((s, y) => s + y[k], 0);
+  return {
+    freeMonths,
+    /** Tiền điện mỗi tháng khi hết miễn phí */
+    paidMonth: Math.round(paidMonth),
+    month: { fuel: Math.round(fuelMonth), electric: freeMonths > 0 ? 0 : Math.round(paidMonth) },
+    year: byYear[0],
+    total: { fuel: total("fuel"), electric: total("electric") },
+    byYear,
   };
 }

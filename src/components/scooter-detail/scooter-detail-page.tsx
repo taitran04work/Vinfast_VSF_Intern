@@ -1,5 +1,16 @@
 import Image from "next/image";
-import { ArrowRight, BatteryCharging, Calculator, MapPin, Wrench } from "lucide-react";
+import {
+  ArrowRight,
+  BatteryCharging,
+  Calculator,
+  Disc3,
+  Gauge,
+  MapPin,
+  Package,
+  Smartphone,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -7,6 +18,8 @@ import { SectionNav } from "@/components/car-detail/section-nav";
 import { SpecTabs } from "@/components/car-detail/spec-tabs";
 import { StickyCta } from "@/components/car-detail/sticky-cta";
 import { sectionScroll } from "@/components/listing/constants";
+import { LEAD_FORM_ID, LeadForm } from "@/components/listing/lead-form";
+import { HeroVehicle } from "@/components/three/hero-vehicle";
 import {
   Accordion,
   AccordionContent,
@@ -15,15 +28,17 @@ import {
 } from "@/components/ui/accordion";
 import { buttonVariants } from "@/components/ui/button";
 import { scooterGroups, type Spec } from "@/data/home";
-import type { CatalogVehicle } from "@/lib/catalog/types";
+import { listingImages, scooterCatalog } from "@/data/listing";
+import { scooterFeatures, type ScooterFeature } from "@/data/scooter-details";
+import type { CatalogVehicle, Province } from "@/lib/catalog/types";
 import { formatNumber, formatVnd, shortPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { ScooterColorPicker } from "./scooter-color-picker";
 
 const HERO_ID = "tong-quan";
-const END_ID = "dat-xe";
 const SECTION = {
   colors: "mau-sac",
+  features: "tinh-nang",
   specs: "thong-so",
   services: "tien-ich",
   faq: "cau-hoi",
@@ -31,6 +46,15 @@ const SECTION = {
 } as const;
 
 type Loc = { vi: string; en: string };
+
+const FEATURE_ICONS: Record<ScooterFeature["icon"], typeof Zap> = {
+  motor: Zap,
+  battery: BatteryCharging,
+  brake: Disc3,
+  modes: Gauge,
+  trunk: Package,
+  screen: Smartphone,
+};
 
 /** Chữ riêng của trang xe máy (không thêm key vào messages/*.json) */
 const TEXT = {
@@ -41,10 +65,12 @@ const TEXT = {
     basic: { vi: "Gọn nhẹ, tiết kiệm mỗi ngày.", en: "Light, efficient, every day." },
   } as Record<string, Loc>,
   nav: {
+    "tinh-nang": { vi: "Tính năng", en: "Features" },
     "tien-ich": { vi: "Sạc & dịch vụ", en: "Charging & service" },
     "cau-hoi": { vi: "Câu hỏi", en: "FAQ" },
     "mau-xe-khac": { vi: "Mẫu xe khác", en: "Other models" },
   } as Record<string, Loc>,
+  featuresTitle: { vi: "Tính năng nổi bật", en: "Highlights" },
   servicesTitle: { vi: "Sạc, đổi pin & dịch vụ", en: "Charging, battery swap & service" },
   services: [
     {
@@ -110,14 +136,16 @@ const fill = (s: string, vars: Record<string, string | number>) =>
 
 /**
  * Trang chi tiết xe máy điện /xe-may-dien/[slug]: hero, thanh tab dính, chọn màu, thông số, sạc & dịch
- * vụ, câu hỏi thường gặp, mẫu xe khác cùng phân khúc, dải CTA cuối và thanh CTA dính.
+ * vụ, câu hỏi thường gặp, mẫu xe khác cùng phân khúc, dải CTA cuối, form tư vấn và thanh CTA dính.
  */
 export function ScooterDetailPage({
   model,
   related,
+  provinces,
 }: {
   model: CatalogVehicle;
   related: CatalogVehicle[];
+  provinces: Province[];
 }) {
   const t = useTranslations("CarDetail");
   const tc = useTranslations("Common");
@@ -140,6 +168,7 @@ export function ScooterDetailPage({
 
   // Thông số nổi bật: lấy từ dữ liệu trang chủ (có cờ "khoảng", "2 pin"), không có thì từ catalog
   const stats = keyStats(model);
+  const features = scooterFeatures[model.slug] ?? [];
   const statLabel = (s: Spec) => th(`specs.${s.label}`);
   const statUnit = (s: Spec) => (s.unit ? th(`units.${s.unit}`) : "");
   const statValue = (s: Spec) =>
@@ -147,6 +176,7 @@ export function ScooterDetailPage({
 
   const navItems = [
     { id: SECTION.colors, label: t(`nav.${SECTION.colors}`) },
+    ...(features.length ? [{ id: SECTION.features, label: l(TEXT.nav[SECTION.features]!) }] : []),
     { id: SECTION.specs, label: t(`nav.${SECTION.specs}`) },
     { id: SECTION.services, label: l(TEXT.nav[SECTION.services]!) },
     { id: SECTION.faq, label: l(TEXT.nav[SECTION.faq]!) },
@@ -224,18 +254,14 @@ export function ScooterDetailPage({
         <p className="mt-2 font-medium text-ink">{priceFrom}</p>
         <div className="mt-6">{cta()}</div>
 
-        <div className="relative mx-auto mt-6 aspect-[16/10] w-full max-w-[880px]">
-          {model.image && (
-            <Image
-              src={model.image}
-              alt={t("imageAlt", { name: model.name })}
-              fill
-              priority
-              sizes="(min-width: 1024px) 880px, 100vw"
-              className="object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.12)]"
-            />
-          )}
-        </div>
+        <HeroVehicle
+          slug={model.slug}
+          image={model.image}
+          alt={t("imageAlt", { name: model.name })}
+          sizes="(min-width: 1024px) 880px, 100vw"
+          className="mx-auto mt-6 aspect-[4/3] w-full max-w-[880px] sm:aspect-[16/10]"
+          imageClassName="drop-shadow-[0_30px_30px_rgba(0,0,0,0.12)]"
+        />
 
         {stats.length > 0 && (
           <dl className="mx-auto mt-4 grid max-w-[880px] grid-cols-3 divide-x divide-line rounded-sm bg-white/70 py-5 backdrop-blur-sm">
@@ -268,6 +294,24 @@ export function ScooterDetailPage({
           />
         </div>
       </Section>
+
+      {features.length > 0 && (
+        <Section id={SECTION.features} className="border-t border-line">
+          <SectionTitle title={l(TEXT.featuresTitle)} />
+          <ul className="mx-auto mt-8 grid max-w-[1200px] gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((f) => {
+              const Icon = FEATURE_ICONS[f.icon];
+              return (
+                <li key={f.icon} className="border-t border-line-strong pt-5">
+                  <Icon aria-hidden className="size-7 text-brand" strokeWidth={1.5} />
+                  <h3 className="mt-3 text-lg font-semibold text-ink">{l(f.title)}</h3>
+                  <p className="mt-1 text-body">{l(f.body)}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+      )}
 
       <Section id={SECTION.specs} className="bg-surface">
         <SectionTitle title={t(`nav.${SECTION.specs}`)} />
@@ -317,7 +361,11 @@ export function ScooterDetailPage({
           ))}
         </Accordion>
         <p className="mt-8 text-center text-muted">
-          {t("stillQuestions")} {t("orHotline")}{" "}
+          {t("stillQuestions")}{" "}
+          <a href={`#${LEAD_FORM_ID}`} className="text-brand hover:underline">
+            {t("askConsultant")}
+          </a>{" "}
+          {t("orHotline")}{" "}
           <a href="tel:1900232389" className="font-semibold text-ink hover:text-brand">
             1900 23 23 89
           </a>
@@ -356,10 +404,7 @@ export function ScooterDetailPage({
         </Section>
       )}
 
-      <section
-        id={END_ID}
-        className={cn("bg-navy px-4 py-16 text-center text-white md:py-24", sectionScroll)}
-      >
+      <section className="bg-navy px-4 py-16 text-center text-white md:py-24">
         <p className="text-3xl font-semibold md:text-5xl">
           {l(TEXT.ctaTitle)} {model.name}
         </p>
@@ -367,12 +412,19 @@ export function ScooterDetailPage({
         <div className="mt-8">{cta(true)}</div>
       </section>
 
+      <LeadForm
+        models={scooterCatalog.map((c) => ({ value: c.slug, label: c.name }))}
+        background={listingImages.leadBackground}
+        defaultModel={scooterCatalog.some((c) => c.slug === model.slug) ? model.slug : ""}
+        provinces={provinces}
+      />
+
       <StickyCta
         slug={model.slug}
         name={model.name}
         price={priceFrom}
         heroId={HERO_ID}
-        endId={END_ID}
+        endId={LEAD_FORM_ID}
         depositPath="/dat-coc/xe-may-dien"
       />
     </main>

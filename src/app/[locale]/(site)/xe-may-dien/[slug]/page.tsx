@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ScooterDetailPage } from "@/components/scooter-detail/scooter-detail-page";
 import type { AppLocale } from "@/i18n/routing";
-import { getModel, getModels } from "@/lib/catalog";
+import { getModel, getModels, getProvinces } from "@/lib/catalog";
 
 /**
  * Trang chi tiết xe máy điện. Mọi xe máy trong danh mục lúc build được prerender; slug lạ: proxy.ts chuyển
@@ -57,7 +57,7 @@ async function ScooterRoute({
     ...others.filter((m) => m.group === model.group),
     ...others.filter((m) => m.group !== model.group),
   ].slice(0, 4);
-  return <ScooterDetailPage model={model} related={related} />;
+  return <ScooterDetailPage model={model} related={related} provinces={getProvinces()} />;
 }
 
 function ScooterDetailSkeleton() {

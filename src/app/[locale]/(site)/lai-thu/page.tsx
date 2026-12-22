@@ -25,18 +25,24 @@ export default async function Page({ params }: PageProps<"/[locale]/lai-thu">) {
   const models = vehicles.map((m) => ({
     slug: m.slug,
     name: m.name,
+    type: m.type === "car" ? ("car" as const) : ("scooter" as const),
+    image: m.image,
   }));
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10 sm:py-14">
-      <h1 className="text-3xl font-semibold text-ink">{t("title")}</h1>
-      <p className="mt-2 mb-8 text-body">{t("description")}</p>
-      <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-sm bg-surface" />}>
-        <TestDriveForm
-          models={models}
-          provinces={getProvinces()}
-          timeslots={getBookingConfig().timeslots}
-        />
-      </Suspense>
+    // data-motion-skip: form tương tác, không để hiệu ứng cuộn đụng vào phần tử React đang đổi
+    <main data-motion-skip className="flex-1 bg-surface-2">
+      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:py-12">
+        <h1 className="text-center heading-section">{t("title")}</h1>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-body">{t("description")}</p>
+        <p className="mx-auto mt-1 mb-8 max-w-2xl text-center text-sm text-muted">{t("license")}</p>
+        <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-lg bg-surface" />}>
+          <TestDriveForm
+            models={models}
+            provinces={getProvinces()}
+            timeslots={getBookingConfig().timeslots}
+          />
+        </Suspense>
+      </div>
     </main>
   );
 }

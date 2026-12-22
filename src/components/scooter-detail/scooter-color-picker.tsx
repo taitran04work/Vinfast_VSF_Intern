@@ -5,7 +5,9 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { VehicleViewer } from "@/components/three/vehicle-viewer";
 import { buttonVariants } from "@/components/ui/button";
+import { vehicles3D } from "@/data/vehicles-3d";
 import type { CatalogColor } from "@/lib/catalog/types";
 import { formatVnd } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -19,7 +21,7 @@ const TEXT = {
 } as const;
 
 /**
- * Chọn màu xe máy điện: ảnh xe cố định (chưa có ảnh theo từng màu), ô màu đổi tên màu đang chọn và
+ * Chọn màu xe máy điện: xe có model 3D thì đổi màu ngay trên model, xe khác dùng ảnh cố định. Ô màu đổi tên màu đang chọn và
  * truyền màu sang trang đặt cọc (?exterior=). Radio thật nên dùng được bằng bàn phím.
  */
 export function ScooterColorPicker({
@@ -40,27 +42,37 @@ export function ScooterColorPicker({
   const locale = useLocale() as AppLocale;
   const [selected, setSelected] = useState(colors[0]?.slug ?? "");
   const color = colors.find((c) => c.slug === selected) ?? colors[0];
+  const model3D = vehicles3D[slug];
   const total = price + (color?.surcharge ?? 0);
 
   return (
     <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-      <div className="relative">
-        <div
-          aria-hidden
-          className="absolute inset-x-[10%] bottom-[6%] h-[12%] rounded-[50%] bg-black/10 blur-2xl"
+      {model3D ? (
+        <VehicleViewer
+          vehicle={model3D}
+          colorId={color?.slug ?? ""}
+          className="aspect-[4/3] rounded-lg"
+          sizes="(min-width: 1024px) 55vw, 100vw"
         />
-        <div className="relative aspect-[4/3] w-full">
-          {image && (
-            <Image
-              src={image}
-              alt={t("imageAlt", { name })}
-              fill
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="object-contain"
-            />
-          )}
+      ) : (
+        <div className="relative">
+          <div
+            aria-hidden
+            className="absolute inset-x-[10%] bottom-[6%] h-[12%] rounded-[50%] bg-black/10 blur-2xl"
+          />
+          <div className="relative aspect-[4/3] w-full">
+            {image && (
+              <Image
+                src={image}
+                alt={t("imageAlt", { name })}
+                fill
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                className="object-contain"
+              />
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       <div>
         <fieldset>

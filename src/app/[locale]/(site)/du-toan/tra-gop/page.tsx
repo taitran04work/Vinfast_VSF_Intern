@@ -27,12 +27,15 @@ export default async function Page({ params }: PageProps<"/[locale]/du-toan/tra-
     loans: await getLoanConfig(),
   };
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:py-10">
-      <h1 className="text-3xl font-semibold text-ink">{t("title")}</h1>
-      <p className="mt-2 mb-6 text-body">{t("description")}</p>
-      <Suspense fallback={<LoanEstimator {...props} />}>
-        <LoanEstimatorFromParams {...props} />
-      </Suspense>
+    // data-motion-skip: công cụ cập nhật liên tục, hiệu ứng cuộn sẽ ghi đè con số React đang hiển thị
+    <main data-motion-skip className="flex-1 bg-surface-2">
+      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:py-12">
+        <h1 className="text-center heading-section">{t("title")}</h1>
+        <p className="mx-auto mt-3 mb-8 max-w-2xl text-center text-body">{t("description")}</p>
+        <Suspense fallback={<LoanEstimator {...props} />}>
+          <LoanEstimatorFromParams {...props} />
+        </Suspense>
+      </div>
     </main>
   );
 }
